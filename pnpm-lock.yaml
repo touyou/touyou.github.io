@@ -14,7 +14,7 @@ overrides:
   picomatch@2: '>=2.3.2'
   picomatch@4: '>=4.0.4'
   rollup@>=4.0.0 <4.59.0: '>=4.59.0'
-  tar@>=7.0.0 <7.5.8: '>=7.5.8'
+  tar@>=7.0.0 <7.5.24: '>=7.5.24 <8.0.0'
   undici@>=7.0.0 <7.24.0: '>=7.24.0 <8.0.0'
   vite@>=7.0.0 <7.3.2: '>=7.3.2'
   yaml@>=2.0.0 <2.8.3: '>=2.8.3'
@@ -2992,8 +2992,8 @@ packages:
     engines: {node: '>=14.0.0'}
     hasBin: true
 
-  tar@7.5.22:
-    resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
   thenify-all@1.6.0:
@@ -4481,7 +4481,7 @@ snapshots:
       minipass-pipeline: 1.2.4
       p-map: 7.1.1
       ssri: 12.0.0
-      tar: 7.5.22
+      tar: 7.5.24
       unique-filename: 4.0.0
 
   call-bind-apply-helpers@1.0.2:
@@ -6385,7 +6385,7 @@ snapshots:
       - tsx
       - yaml
 
-  tar@7.5.22:
+  tar@7.5.24:
     dependencies:
       '@isaacs/fs-minipass': 4.0.1
       chownr: 3.0.0
