@@ -30,11 +30,11 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 export const metadata: Metadata = {
   title: "Toreta — 公式カードリストを、そのままコレクション帳に",
   description:
-    "トレーディングカードゲームの公式カードリストの URL を貼るだけで、持っているカードとほしいカードを記録できる iPhone アプリ。",
+    "トレーディングカードゲームの公式カードリストの URL を貼るだけで、持っているカードとほしいカードを記録できる iPhone・iPad アプリ。",
   // 紹介画像は public/og/toreta.png（ページの絵を 1200×630 で撮ったもの）
   openGraph: {
     title: "Toreta",
-    description: "公式カードリストを、そのままコレクション帳に。トレーディングカードの所持枚数を記録する iPhone アプリ。",
+    description: "公式カードリストを、そのままコレクション帳に。トレーディングカードの所持枚数を記録する iPhone・iPad アプリ。",
     url: "https://www.touyou.dev/toreta",
     siteName: "touyou.dev",
     locale: "ja_JP",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Toreta",
-    description: "公式カードリストを、そのままコレクション帳に。トレーディングカードの所持枚数を記録する iPhone アプリ。",
+    description: "公式カードリストを、そのままコレクション帳に。トレーディングカードの所持枚数を記録する iPhone・iPad アプリ。",
     images: ["https://www.touyou.dev/og/toreta.png"],
   },
 };
@@ -67,7 +67,7 @@ const steps = [
   },
   {
     title: "自動で読み取る",
-    body: "ページのつくりを調べて、カードの番号・名前・画像・レアリティがどこにあるかを見つけます。対応する iPhone では、端末内の言語モデルも判断に使います。",
+    body: "ページの中からカードの番号・名前・画像・レアリティを見つけます。",
     visual: (
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-xs">
         {[
@@ -251,7 +251,7 @@ export default function ToretaPage() {
                 <Phrases phrases={["公式カードリストを、", "そのまま", "コレクション帳に。"]} />
               </h1>
               <p className="max-w-2xl text-[clamp(17px,2.2vw,21px)] leading-[1.7] text-neutral-600">
-                Toreta は、カードゲームの公式サイトにあるカードリストを取り込んで、持っているカードとほしいカードを記録する iPhone アプリです。
+                Toreta は、カードゲームの公式サイトにあるカードリストを取り込んで、持っているカードとほしいカードを記録する iPhone・iPad アプリです。
               </p>
             </div>
             <div className="flex flex-col items-center gap-3">

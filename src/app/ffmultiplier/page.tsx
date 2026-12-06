@@ -118,10 +118,10 @@ export default function FFMultiplierPage() {
             答えを入れて DONE を押すと、すぐに次の問題が出ます。間違えると点が減るので、速さと正確さの両方が必要です。
           </FFHeading>
           <div className="grid gap-4 md:grid-cols-3">
-            <FFCard tone="dark" title="正解で 10 点" body="答えが合っていれば 10 点入ります。">
+            <FFCard tone="dark" title="正解で 10 点">
               <PointChip text="10" label="プラス 10 点" tone="green" />
             </FFCard>
-            <FFCard tone="dark" title="間違えると 5 点減る" body="答えが違っていると 5 点減り、続けて正解した数も 0 に戻ります。">
+            <FFCard tone="dark" title="間違えると 5 点減る" body="続けて正解した数も 0 に戻ります。">
               <PointChip text="-5" label="マイナス 5 点" tone="red" />
             </FFCard>
             <FFCard tone="dark" title="続けて正解すると増える" body="5 問続けて正解するごとに、1 問の点が 5 点ずつ増えます。いちばん多くて 1 問 25 点です。">
