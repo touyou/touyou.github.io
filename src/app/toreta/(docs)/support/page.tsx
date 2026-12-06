@@ -12,7 +12,7 @@ export default function ToretaSupportPage() {
   return (
     <>
       <h1>Toreta サポート</h1>
-      <p>Toreta は、トレーディングカードゲームの公式カードリストを取り込んで、持っているカードやほしいカードを記録する iPhone アプリです。</p>
+      <p>Toreta は、トレーディングカードゲームの公式カードリストを取り込んで、持っているカードやほしいカードを記録する iPhone・iPad アプリです。</p>
 
       <h2>お問い合わせ</h2>
       <p>
