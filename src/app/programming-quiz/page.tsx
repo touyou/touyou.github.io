@@ -120,7 +120,6 @@ export default function ProgrammingQuizPage() {
           </div>
           <div className="flex flex-col items-center gap-3">
             <QuizDemo />
-            <span className="text-xs text-neutral-500">選択肢を押して、そのまま解けます</span>
           </div>
         </section>
 

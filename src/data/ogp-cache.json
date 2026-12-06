@@ -249,9 +249,9 @@
     "description": "Steady card scanning for iOS: settle, hold and de-duplicate what VisionKit's live text scanner reads. - touyou/ToreScan"
   },
   "https://graphica.touyou.dev": {
-    "title": "GRAPHICA — ことばから生まれるジェネラティブアート",
+    "title": "GRAPHICA — Generative art, from words",
     "image": "https://graphica.touyou.dev/opengraph-image.png",
-    "description": "コードは書かない。ことばを置くだけ。あなたの一文を AI が WebGL のジェネラティブアートに変換して共有するギャラリー。"
+    "description": "No code. Just words. A gallery where AI turns a single sentence of yours into WebGL generative art."
   },
   "https://white-box.work": {
     "title": "WHITEBOX — DX・AI活用の羅針盤",

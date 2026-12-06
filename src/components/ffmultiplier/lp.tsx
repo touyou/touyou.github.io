@@ -88,7 +88,7 @@ export function FFCard({
   children,
 }: {
   title: string;
-  body: ReactNode;
+  body?: ReactNode;
   tone?: Tone;
   figureClassName?: string;
   children: ReactNode;
@@ -102,7 +102,7 @@ export function FFCard({
     >
       <div className="flex flex-col gap-1.5">
         <h3 className={cn("text-[20px] font-bold", HEADING_FONT)}>{title}</h3>
-        <p className={cn("text-[15px] leading-[1.8]", tone === "dark" ? "text-neutral-400" : "text-neutral-600")}>{body}</p>
+        {body && <p className={cn("text-[15px] leading-[1.8]", tone === "dark" ? "text-neutral-400" : "text-neutral-600")}>{body}</p>}
       </div>
       <div className={cn("mt-auto flex w-full items-center justify-center", figureClassName)}>{children}</div>
     </div>

@@ -61,13 +61,13 @@ type Item = { title: string | string[]; body: string; color: PadColor; visual?: 
 const steps: Item[] = [
   {
     title: "1. 録音する",
-    body: "「録音」を押すとパネルが開きます。REC で録り始め、STOP で止めて、PLAY で聞き直せます。名前を付けて SAVE を押すと、一覧に加わります。",
+    body: "「録音」のパネルで録って、名前を付けて保存します。",
     color: "red",
     visual: <MiniRecordPanel />,
   },
   {
     title: "2. 割り当てる",
-    body: "「編集」に切り替えて、一覧から音を選び、パッドを押します。そのパッドに別の音があったときは、前の音の割り当てが外れます。",
+    body: "「編集」で音を選び、パッドを押して割り当てます。",
     color: "yellow",
     visual: (
       <DarkScreen className="flex w-full flex-col gap-2">
@@ -91,7 +91,7 @@ const steps: Item[] = [
   },
   {
     title: "3. 鳴らす",
-    body: "「再生」に戻して、パッドを押せば鳴ります。パッドには、割り当てた音の名前が出ます。",
+    body: "「再生」に戻して、パッドを押せば鳴ります。",
     color: "green",
     visual: (
       <DarkScreen className="w-52">
@@ -150,7 +150,7 @@ const playFeatures: Item[] = [
 
 const privacyPoints: Item[] = [
   { title: ["アカウント登録は", "ありません"], body: "サインインも、メールアドレスの入力もいりません。", color: "red" },
-  { title: ["録音は", "端末の中に"], body: "録った音と一覧は、お使いの端末の中に保存されます。開発者に送られることはありません。", color: "green" },
+  { title: ["録音は", "端末の中に"], body: "録った音と一覧は、iPhone・iPad 版も Android 版も端末の中に保存されます。開発者に送られることはありません。", color: "green" },
   { title: ["広告も解析も", "ありません"], body: "広告やアクセス解析の仕組みは入っていません。", color: "blue" },
 ];
 
@@ -297,7 +297,7 @@ export default function CheckitoutPage() {
         </CkBand>
 
         <CkBand tone="raised">
-          <CkHeading title={["録音は、", "端末の中だけに。"]}>iPhone・iPad 版も Android 版も、録った音を端末の外へ送りません。</CkHeading>
+          <CkHeading title={["録音は、", "端末の中だけに。"]} />
           <ul className="grid gap-4 sm:grid-cols-3">
             {privacyPoints.map((point) => (
               <li key={point.color} className="flex">

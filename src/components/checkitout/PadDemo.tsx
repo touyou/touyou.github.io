@@ -182,7 +182,7 @@ export function PadDemo() {
                     if (event.detail === 0) trigger(pad.index);
                   }}
                   className={cn(
-                    "relative flex aspect-square touch-manipulation select-none items-end overflow-hidden rounded-[10px] border-[3px] p-1 outline-none focus-visible:ring-2 focus-visible:ring-white motion-safe:transition-transform motion-safe:duration-75",
+                    "relative flex aspect-square touch-manipulation select-none items-end overflow-hidden rounded-[10px] border-[3px] p-1 outline-none focus-visible:ring-2 focus-visible:ring-white hover:brightness-125 motion-safe:transition motion-safe:duration-75",
                     on && "motion-safe:scale-95",
                   )}
                   style={{ borderColor: PAD_COLORS[pad.color], background: on ? PAD_FILL_PRESSED : PAD_FILL, boxShadow: glow(pad.color, on ? 2 : 1) }}
@@ -222,11 +222,8 @@ export function PadDemo() {
           {looping ? "リズムを止める" : "リズムを流す"}
         </button>
         <p className="flex max-w-sm flex-col gap-1 text-xs leading-[1.7] text-white/55">
-          <span>
-            <Phrases phrases={["パッドを押すと", "音が鳴ります。"]} />
-            <span className="hidden sm:inline">
-              <Phrases phrases={["キーボードの", "1〜4・Q〜R・A〜F・Z〜V", "でも鳴らせます。"]} />
-            </span>
+          <span className="hidden sm:inline">
+            <Phrases phrases={["キーボードの", "1〜4・Q〜R・A〜F・Z〜V", "でも鳴らせます。"]} />
           </span>
           <span>
             <Phrases phrases={["このページの音は", "ブラウザで合成したもので、", "アプリに入っている", "音とは違います。"]} />
