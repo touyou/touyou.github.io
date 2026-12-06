@@ -276,7 +276,6 @@ export default function ToretaPage() {
               />
               <PhoneMockup className="relative w-full text-left" />
             </div>
-            <span className="text-xs text-neutral-400">カードを押すと、1 枚ずつ増えます</span>
           </div>
         </section>
 

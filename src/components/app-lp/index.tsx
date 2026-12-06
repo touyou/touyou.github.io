@@ -103,10 +103,6 @@ export function Tile({
   );
 }
 
-export function TapHint({ dark = false }: { dark?: boolean }) {
-  return <span className={cn("text-xs", dark ? "text-neutral-500" : "text-neutral-400")}>押して試せます</span>;
-}
-
 /** 青い丸ボタン型のリンク */
 export function PillLink({ href, children, size = "lg" }: { href: string; children: ReactNode; size?: "sm" | "lg" }) {
   return (
