@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { TapHint, Tile } from "@/components/app-lp";
+import { Tile } from "@/components/app-lp";
 
 import { cn } from "@/lib/utils";
 
@@ -47,7 +47,7 @@ export function WidgetCard({
             <button
               type="button"
               onClick={() => onToggle?.(i)}
-              className="flex w-full items-center gap-2.5 py-1.5 text-left"
+              className="flex w-full items-center gap-2.5 rounded-lg py-1.5 text-left hover:bg-black/[0.04]"
               aria-pressed={done[i]}
             >
               <CheckCircle done={done[i]} className="h-5 w-5" />
@@ -66,7 +66,6 @@ function WidgetTile() {
     <Tile title="ウィジェット" body="ホーム画面に今日のやることを表示します。チェックはその場でつけられます。" className="md:col-span-2">
       <div className="flex flex-col items-center gap-3">
         <WidgetCard done={done} onToggle={(i) => setDone((d) => d.map((v, j) => (j === i ? !v : v)))} />
-        <TapHint />
       </div>
     </Tile>
   );
@@ -89,7 +88,7 @@ export function ControlPad({
       <button
         type="button"
         onClick={onAdd}
-        className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white/15 text-3xl font-light text-white backdrop-blur motion-safe:transition motion-safe:active:scale-90"
+        className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white/15 text-3xl font-light text-white backdrop-blur hover:bg-white/25 motion-safe:transition motion-safe:active:scale-90"
         aria-label="やることを追加"
       >
         +
@@ -97,7 +96,7 @@ export function ControlPad({
       <button
         type="button"
         onClick={onComplete}
-        className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white text-[#1d1d1f] motion-safe:transition motion-safe:active:scale-90"
+        className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white text-[#1d1d1f] hover:bg-neutral-200 motion-safe:transition motion-safe:active:scale-90"
         aria-label="いちばん急ぎのやることを完了"
       >
         <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
@@ -120,7 +119,6 @@ function ControlTile() {
     <Tile title="コントロールセンター" body="ワンタップで追加したり、未完了の数を見たり、いちばん急ぎのものを完了にしたりできます。" dark>
       <div className="flex flex-col items-center gap-3">
         <ControlPad count={count} onAdd={() => setCount((c) => c + 1)} onComplete={() => setCount((c) => Math.max(0, c - 1))} />
-        <TapHint dark />
       </div>
     </Tile>
   );
@@ -180,14 +178,14 @@ export function LockScreen({
           <button
             type="button"
             onClick={onComplete}
-            className="rounded-full bg-white/20 py-1.5 text-[12px] font-semibold text-white motion-safe:transition motion-safe:active:scale-95"
+            className="rounded-full bg-white/20 py-1.5 text-[12px] font-semibold text-white hover:bg-white/30 motion-safe:transition motion-safe:active:scale-95"
           >
             {state === "done" ? t.undo : t.complete}
           </button>
           <button
             type="button"
             onClick={onSnooze}
-            className="rounded-full bg-white/20 py-1.5 text-[12px] font-semibold text-white motion-safe:transition motion-safe:active:scale-95"
+            className="rounded-full bg-white/20 py-1.5 text-[12px] font-semibold text-white hover:bg-white/30 motion-safe:transition motion-safe:active:scale-95"
           >
             {state === "snoozed" ? t.undo : t.snooze}
           </button>
@@ -207,7 +205,6 @@ function LiveActivityTile() {
           onComplete={() => setState(state === "done" ? "active" : "done")}
           onSnooze={() => setState(state === "snoozed" ? "active" : "snoozed")}
         />
-        <TapHint dark />
       </div>
     </Tile>
   );

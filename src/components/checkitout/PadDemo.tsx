@@ -222,11 +222,8 @@ export function PadDemo() {
           {looping ? "リズムを止める" : "リズムを流す"}
         </button>
         <p className="flex max-w-sm flex-col gap-1 text-xs leading-[1.7] text-white/55">
-          <span>
-            <Phrases phrases={["パッドを押すと", "音が鳴ります。"]} />
-            <span className="hidden sm:inline">
-              <Phrases phrases={["キーボードの", "1〜4・Q〜R・A〜F・Z〜V", "でも鳴らせます。"]} />
-            </span>
+          <span className="hidden sm:inline">
+            <Phrases phrases={["キーボードの", "1〜4・Q〜R・A〜F・Z〜V", "でも鳴らせます。"]} />
           </span>
           <span>
             <Phrases phrases={["このページの音は", "ブラウザで合成したもので、", "アプリに入っている", "音とは違います。"]} />

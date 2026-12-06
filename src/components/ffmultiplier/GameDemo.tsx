@@ -139,7 +139,7 @@ export function GameDemo() {
 
   const status = finished
     ? `時間切れです。${answered} 問に答えて、${score} 点でした。`
-    : (feedback?.message ?? (playing ? "" : "スタートを押すと始まります。"));
+    : (feedback?.message ?? "");
 
   return (
     <div className="flex w-full flex-col items-center gap-5" onKeyDown={onKeyDown}>

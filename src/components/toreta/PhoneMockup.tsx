@@ -50,7 +50,7 @@ export function PhoneMockup({ className }: { className?: string }) {
               onClick={() => {
                 setCounts((c) => c.map((v, j) => (j === i ? v + 1 : v)));
               }}
-              className="relative motion-safe:transition-transform motion-safe:active:scale-95"
+              className="relative rounded-md hover:brightness-95 motion-safe:transition motion-safe:active:scale-95"
               aria-label={`${card.name}を 1 枚追加（いま ${counts[i]} 枚）`}
             >
               <TradingCard card={{ ...card, owned: counts[i] }} />
