@@ -67,7 +67,7 @@ const steps = [
   },
   {
     title: "自動で読み取る",
-    body: "ページから、カードの番号・名前・画像・レアリティを見つけます。",
+    body: "ページの中からカードの番号・名前・画像・レアリティを見つけます。",
     visual: (
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-xs">
         {[
