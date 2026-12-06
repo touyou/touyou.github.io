@@ -95,7 +95,7 @@ export default function IntentoEnglishPage() {
               "How many todos do I have in Intento",
               "Complete my most urgent todo in Intento",
             ].map((phrase) => (
-              <li key={phrase} className="rounded-full bg-white px-5 py-2.5 text-[15px] shadow-sm ring-1 ring-black/5">
+              <li key={phrase} className="rounded-full bg-white px-5 py-2.5 text-[15px] ring-1 ring-black/10">
                 &ldquo;{phrase}&rdquo;
               </li>
             ))}

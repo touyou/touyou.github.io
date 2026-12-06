@@ -335,7 +335,7 @@ function ShortcutsTile() {
               <span
                 key={i}
                 aria-hidden={i >= SHORTCUT_ACTIONS.length}
-                className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-[13px] font-medium shadow-sm ring-1 ring-black/5"
+                className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-[13px] font-medium ring-1 ring-black/10"
               >
                 {action}
               </span>
@@ -347,12 +347,12 @@ function ShortcutsTile() {
   );
 }
 
-/** ショートカットの「25」。紹介ページとストア画像で同じ色にする */
+/** ショートカットの「25」。紹介ページとストア画像で同じ見た目にする */
 export function ShortcutsCount({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "bg-gradient-to-br from-[#FF2D55] via-[#AF52DE] to-[#0A84FF] bg-clip-text text-[96px] font-bold leading-none tracking-tighter text-transparent",
+        "text-[96px] font-bold leading-none tracking-tighter text-neutral-900",
         className,
       )}
     >
