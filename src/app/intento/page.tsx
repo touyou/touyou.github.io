@@ -135,7 +135,7 @@ export default function IntentoPage() {
         </Band>
 
         <Band>
-          <Heading title={["データは、", "あなたの iCloud の", "中だけに。"]}>アカウント登録はありません。広告もトラッキングもありません。</Heading>
+          <Heading title={["データは、", "あなたの iCloud の", "中だけに。"]} />
           <ul className="grid gap-4 sm:grid-cols-3">
             {[
               ["アカウント登録なし", "サインインも、メールアドレスの入力もいりません。"],

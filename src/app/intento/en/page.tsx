@@ -127,7 +127,7 @@ export default function IntentoEnglishPage() {
         </Band>
 
         <Band>
-          <Heading title={["Your todos stay", "in your iCloud."]}>No account, no ads, no tracking.</Heading>
+          <Heading title={["Your todos stay", "in your iCloud."]} />
           <ul className="grid gap-4 sm:grid-cols-3">
             {[
               ["No account", "No sign-in, no email address."],
