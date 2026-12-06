@@ -182,7 +182,7 @@ export function PadDemo() {
                     if (event.detail === 0) trigger(pad.index);
                   }}
                   className={cn(
-                    "relative flex aspect-square touch-manipulation select-none items-end overflow-hidden rounded-[10px] border-[3px] p-1 outline-none focus-visible:ring-2 focus-visible:ring-white motion-safe:transition-transform motion-safe:duration-75",
+                    "relative flex aspect-square touch-manipulation select-none items-end overflow-hidden rounded-[10px] border-[3px] p-1 outline-none focus-visible:ring-2 focus-visible:ring-white hover:brightness-125 motion-safe:transition motion-safe:duration-75",
                     on && "motion-safe:scale-95",
                   )}
                   style={{ borderColor: PAD_COLORS[pad.color], background: on ? PAD_FILL_PRESSED : PAD_FILL, boxShadow: glow(pad.color, on ? 2 : 1) }}
