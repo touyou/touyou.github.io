@@ -46,7 +46,7 @@ function ScoreRow({ rank, score, title }: { rank: number; score: number; title: 
       <span className="w-5 shrink-0 text-right text-[11px] tabular-nums text-white/60">{rank}</span>
       <span className="min-w-0 flex-1 truncate text-[13px]">{title}</span>
       <span className="flex shrink-0 items-baseline gap-0.5">
-        <span className="text-[17px] font-bold tabular-nums">{score}</span>
+        <span className="text-[17px] font-bold tabular-nums">{score.toLocaleString("en-US")}</span>
         <span className="text-[10px] text-white/60">pt</span>
       </span>
     </li>
