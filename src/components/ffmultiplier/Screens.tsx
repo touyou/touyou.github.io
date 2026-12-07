@@ -39,6 +39,20 @@ export function PointChip({ text, label, tone }: { text: string; label: string; 
   );
 }
 
+/** Local Score と Online Ranking の 1 行（アプリの ScoreRow と同じ並び） */
+function ScoreRow({ rank, score, title }: { rank: number; score: number; title: string }) {
+  return (
+    <li className="flex items-baseline gap-2.5 border-t border-white/15 px-4 py-2">
+      <span className="w-5 shrink-0 text-right text-[11px] tabular-nums text-white/60">{rank}</span>
+      <span className="min-w-0 flex-1 truncate text-[13px]">{title}</span>
+      <span className="flex shrink-0 items-baseline gap-0.5">
+        <span className="text-[17px] font-bold tabular-nums">{score}</span>
+        <span className="text-[10px] text-white/60">pt</span>
+      </span>
+    </li>
+  );
+}
+
 /** Local Score 画面（茶色の地に、点数と日付の一覧） */
 export function LocalScoreScreen() {
   const rows = [
@@ -52,12 +66,7 @@ export function LocalScoreScreen() {
       <div className="py-3 text-center text-[14px] font-bold">Local Score</div>
       <ul className="flex flex-col pb-3" aria-hidden>
         {rows.map(([rank, score, date]) => (
-          <li key={rank} className="flex flex-col gap-0.5 border-t border-white/15 px-5 py-2 text-[13px]">
-            <span className="font-semibold">
-              {rank}. {score} points
-            </span>
-            <span className="pl-4 text-[11px] text-white/75">date: {date}</span>
-          </li>
+          <ScoreRow key={rank} rank={rank} score={score} title={date} />
         ))}
       </ul>
     </div>
@@ -85,12 +94,7 @@ export function OnlineRankingScreen() {
       </div>
       <ul className="flex flex-col pt-2" aria-hidden>
         {rows.map(([rank, score, name]) => (
-          <li key={rank} className="flex flex-col gap-0.5 px-5 py-1.5 text-[13px]">
-            <span className="font-semibold">
-              {rank}. {score} points
-            </span>
-            <span className="pl-4 text-[11px] text-white/85">{name}</span>
-          </li>
+          <ScoreRow key={rank} rank={rank} score={score} title={name} />
         ))}
       </ul>
       <div className="mt-2 bg-[#F9F8F5] py-1.5 text-center text-[11px] text-[#555555]" aria-hidden>
