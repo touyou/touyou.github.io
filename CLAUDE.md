@@ -1,108 +1,40 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+touyou (Fujii Yosuke) のポートフォリオサイト。Next.js(App Router)+ React + Tailwind CSS。
+各アプリの紹介ページと規約は `src/app/<app>/`、全アプリ共通のプレスキットは `src/app/press/` に置いている。
 
-## Project Overview
+バージョンとスクリプトは `package.json`、ディレクトリ構成は `src/` を見る。ここには
+読んでも分からない前提とルールだけを書く。
 
-This is a personal portfolio website for touyou (Fujii Yosuke), built with Next.js 16 and React 19.
+## 前提
 
-## Tech Stack
+- `pnpm` を使う。確認は `pnpm lint` / `pnpm test:run` / `pnpm build`
+- typed routes が有効(`next.config.ts`)。存在しないパスへの `<Link href>` は型エラーになる
+- トップページは `export const dynamic = "force-dynamic"` で毎回描画している
+- `@/*` は `./src/*`
+- クラス名の結合は `cn()`(`clsx` + `tailwind-merge`)
 
-- **Framework**: Next.js 16.1 (App Router, Turbopack)
-- **Language**: TypeScript 5.9
-- **UI**: React 19, Tailwind CSS 3.4
-- **Package Manager**: pnpm 9.15
-- **Node.js**: 24 (LTS)
+## CSS / Tailwind
 
-## Development Commands
-
-```bash
-# Install dependencies
-pnpm install
-
-# Start development server (with Turbopack)
-pnpm dev
-
-# Build for production
-pnpm build
-
-# Start production server
-pnpm start
-
-# Run linting
-pnpm lint
-
-# Run tests (watch mode)
-pnpm test
-
-# Run tests once
-pnpm test:run
-
-# Run tests with coverage
-pnpm test:coverage
-```
-
-## Project Structure
-
-```
-src/
-├── app/              # Next.js App Router pages and layouts
-│   ├── layout.tsx    # Root layout with metadata
-│   ├── page.tsx      # Home page component
-│   └── globals.css   # Global styles (Tailwind)
-├── components/
-│   ├── common/       # Shared components
-│   └── ui/           # UI primitives (Button, Card, Badge)
-└── lib/
-    └── utils.ts      # Utility functions (cn for classNames)
-```
-
-## Architecture Notes
-
-- Uses Next.js App Router with typed routes enabled
-- UI components are built with Radix UI primitives and styled with Tailwind CSS
-- The `cn()` utility combines `clsx` and `tailwind-merge` for conditional class handling
-- Static site with dynamic rendering for the home page (`export const dynamic = "force-dynamic"`)
-
-## Code Style
-
-- ESLint 9 with flat config (`eslint.config.mjs`)
-- Prettier for formatting
-- TypeScript strict mode enabled
-
-## CSS/Tailwind Rules
-
-- **Use parent `gap` instead of child `margin` for spacing**: When laying out multiple elements (sections, cards, etc.), use `flex` or `grid` with `gap-*` on the parent container rather than adding `mt-*` or `mb-*` to each child element. This keeps spacing consistent and easier to maintain.
+- **余白は子の margin ではなく親の `gap` で取る**: セクションやカードを並べるときは、親を `flex` / `grid` にして `gap-*` を付け、子に `mt-*` / `mb-*` を付けない。並びの間隔が 1 か所で揃う
   ```tsx
-  // Good: Parent controls spacing
+  // よい: 親が間隔を持つ
   <div className="flex flex-col gap-6">
     <Section />
     <Section />
   </div>
 
-  // Avoid: Each child has its own margin
+  // 避ける: 子がそれぞれ margin を持つ
   <div>
     <Section className="mt-6" />
     <Section className="mt-6" />
   </div>
   ```
 
-## Testing
+## テスト
 
-- **Framework**: Vitest with jsdom environment
-- **Testing Library**: React Testing Library
-- **Test files**: Located alongside source files as `*.test.ts` or `*.test.tsx`
-- **Coverage**: Configured for `src/lib/**/*.ts`
-
-When adding new utility functions or logic-heavy code, write tests following TDD principles:
-1. Write the test first
-2. Run the test to see it fail
-3. Implement the minimum code to pass
-4. Refactor if needed
-
-## Path Aliases
-
-- `@/*` maps to `./src/*`
+Vitest + React Testing Library(jsdom)。テストは対象の隣に `*.test.ts(x)` で置く。
+ロジックを持つ関数を足すときは、先にテストを書き、`pnpm test:run` で落ちることを確かめてから実装する。
 
 ## 共通の運用ルール（全リポジトリ共通）
 
