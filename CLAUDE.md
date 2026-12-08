@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 touyou (Fujii Yosuke) のポートフォリオサイト。Next.js(App Router)+ React + Tailwind CSS。
-各アプリの紹介ページ・規約・プレスキットもここに置いている(`src/app/<app>/`)。
+各アプリの紹介ページと規約は `src/app/<app>/`、全アプリ共通のプレスキットは `src/app/press/` に置いている。
 
 バージョンとスクリプトは `package.json`、ディレクトリ構成は `src/` を見る。ここには
 読んでも分からない前提とルールだけを書く。
@@ -34,7 +34,7 @@ touyou (Fujii Yosuke) のポートフォリオサイト。Next.js(App Router)+ R
 ## テスト
 
 Vitest + React Testing Library(jsdom)。テストは対象の隣に `*.test.ts(x)` で置く。
-ロジックを持つ関数を足すときは、先にテストを書いてから実装する。
+ロジックを持つ関数を足すときは、先にテストを書き、`pnpm test:run` で落ちることを確かめてから実装する。
 
 ## 共通の運用ルール（全リポジトリ共通）
 
