@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { SpeakerDeckTalk } from "@/lib/speakerdeck";
-import { cardBase } from "@/lib/bento-utils";
+import { cardBase, safeHref } from "@/lib/bento-utils";
 
 interface SpeakerDeckSectionProps {
   talks: SpeakerDeckTalk[];
@@ -23,7 +23,7 @@ function formatDate(dateStr: string): string {
 function SpeakerDeckCard({ talk }: { talk: SpeakerDeckTalk }) {
   return (
     <a
-      href={talk.url}
+      href={safeHref(talk.url)}
       target="_blank"
       rel="noreferrer"
       className={`${cardBase} flex flex-col group min-w-[280px] md:min-w-0 snap-start`}

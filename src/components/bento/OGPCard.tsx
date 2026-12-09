@@ -1,5 +1,5 @@
 import type { BentoLink, OGPData } from "@/lib/bento-types";
-import { cardBase } from "@/lib/bento-utils";
+import { cardBase, safeHref } from "@/lib/bento-utils";
 import { githubRepoCard } from "@/lib/github-card";
 import { OGPImage } from "./OGPImage";
 
@@ -13,7 +13,7 @@ export function OGPCard({ link, ogpData }: OGPCardProps) {
 
   return (
     <a
-      href={link.url}
+      href={safeHref(link.url)}
       target="_blank"
       rel="noreferrer"
       className={`${cardBase} flex flex-col group col-span-2`}

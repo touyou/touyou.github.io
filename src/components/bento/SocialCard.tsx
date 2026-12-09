@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { BentoLink, SocialPlatform } from "@/lib/bento-types";
-import { getFaviconUrl, platformColors, cardBase } from "@/lib/bento-utils";
+import { getFaviconUrl, platformColors, cardBase, safeHref } from "@/lib/bento-utils";
 
 interface SocialCardProps {
   link: BentoLink;
@@ -13,7 +13,7 @@ export function SocialCard({ link }: SocialCardProps) {
 
   return (
     <a
-      href={link.url}
+      href={safeHref(link.url)}
       target="_blank"
       rel={platform === "fedibird" ? "me noreferrer" : "noreferrer"}
       className={`${cardBase} flex items-center gap-3 p-4 group ${hoverColor}`}

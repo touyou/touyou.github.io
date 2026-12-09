@@ -9,6 +9,7 @@
 import ogs from "open-graph-scraper";
 import * as fs from "fs";
 import * as path from "path";
+import { isYouTubeUrl } from "../src/lib/bento-utils";
 
 interface OGPData {
   title: string;
@@ -43,11 +44,6 @@ function extractYouTubeVideoId(url: string): string | null {
     }
   }
   return null;
-}
-
-// Check if URL is YouTube
-function isYouTubeUrl(url: string): boolean {
-  return url.includes("youtube.com") || url.includes("youtu.be");
 }
 
 // Fetch YouTube data using oEmbed API (no API key required)

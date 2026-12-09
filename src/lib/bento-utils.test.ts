@@ -5,6 +5,8 @@ import {
   getFaviconUrl,
   platformColors,
   cardBase,
+  safeHref,
+  hasHost,
 } from "./bento-utils";
 
 describe("isYouTubeUrl", () => {
@@ -23,6 +25,51 @@ describe("isYouTubeUrl", () => {
     expect(isYouTubeUrl("https://vimeo.com/123456")).toBe(false);
     expect(isYouTubeUrl("https://example.com")).toBe(false);
     expect(isYouTubeUrl("https://github.com/youtube")).toBe(false);
+  });
+
+  it("returns false when youtube.com only appears outside the host", () => {
+    expect(isYouTubeUrl("https://evil.example/?u=youtube.com")).toBe(false);
+    expect(isYouTubeUrl("https://youtube.com.evil.example/watch")).toBe(false);
+    expect(isYouTubeUrl("not a url youtu.be")).toBe(false);
+  });
+
+  it("returns true for subdomains of youtube.com", () => {
+    expect(isYouTubeUrl("https://m.youtube.com/watch?v=abc123")).toBe(true);
+  });
+});
+
+describe("hasHost", () => {
+  it("matches the host itself and its subdomains only", () => {
+    expect(hasHost("https://opengraph.githubassets.com/x", "opengraph.githubassets.com")).toBe(true);
+    expect(hasHost("https://a.example.com/", "example.com")).toBe(true);
+    expect(hasHost("https://notexample.com/", "example.com")).toBe(false);
+    expect(hasHost("https://evil.example/opengraph.githubassets.com", "opengraph.githubassets.com")).toBe(false);
+    expect(hasHost("::", "example.com")).toBe(false);
+  });
+});
+
+describe("safeHref", () => {
+  it("keeps http, https and mailto links", () => {
+    expect(safeHref("https://touyou.dev/")).toBe("https://touyou.dev/");
+    expect(safeHref("http://example.com/a")).toBe("http://example.com/a");
+    expect(safeHref("mailto:a@example.com")).toBe("mailto:a@example.com");
+  });
+
+  it("keeps same-site paths and fragments", () => {
+    expect(safeHref("/bento")).toBe("/bento");
+    expect(safeHref("#")).toBe("#");
+  });
+
+  it("drops protocol-relative URLs", () => {
+    expect(safeHref("//evil.example/")).toBeUndefined();
+    expect(safeHref("/\\evil.example/")).toBeUndefined();
+  });
+
+  it("drops script and other schemes", () => {
+    expect(safeHref("javascript:alert(1)")).toBeUndefined();
+    expect(safeHref(" JavaScript:alert(1)")).toBeUndefined();
+    expect(safeHref("data:text/html,<script>alert(1)</script>")).toBeUndefined();
+    expect(safeHref("not a url")).toBeUndefined();
   });
 });
 

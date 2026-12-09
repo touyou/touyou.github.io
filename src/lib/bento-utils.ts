@@ -1,8 +1,30 @@
 import type { SocialPlatform } from "./bento-types";
 
-// Check if URL is YouTube
+// 部分一致だと https://evil.example/?u=youtube.com も通るので、ホスト名で比べる
+export function hasHost(url: string, host: string): boolean {
+  try {
+    const hostname = new URL(url).hostname.toLowerCase();
+    return hostname === host || hostname.endsWith(`.${host}`);
+  } catch {
+    return false;
+  }
+}
+
 export function isYouTubeUrl(url: string): boolean {
-  return url.includes("youtube.com") || url.includes("youtu.be");
+  return hasHost(url, "youtube.com") || hasHost(url, "youtu.be");
+}
+
+// プレビューや外部の投稿から来た URL を href に入れる前に、javascript: などを落とす
+const SAFE_HREF_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
+
+export function safeHref(url: string): string | undefined {
+  if (/^(#|\/(?![\/\\]))/.test(url)) return url;
+  try {
+    const parsed = new URL(url);
+    return SAFE_HREF_PROTOCOLS.has(parsed.protocol) ? parsed.href : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 // Extract YouTube video ID from URL

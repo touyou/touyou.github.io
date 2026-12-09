@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { BentoLink } from "@/lib/bento-types";
-import { getFaviconUrl, cardBase } from "@/lib/bento-utils";
+import { getFaviconUrl, cardBase, safeHref } from "@/lib/bento-utils";
 
 interface SimpleLinkCardProps {
   link: BentoLink;
@@ -11,7 +11,7 @@ export function SimpleLinkCard({ link }: SimpleLinkCardProps) {
 
   return (
     <a
-      href={link.url}
+      href={safeHref(link.url)}
       target="_blank"
       rel="noreferrer"
       className={`${cardBase} flex items-center gap-3 p-4 hover:bg-gray-50`}

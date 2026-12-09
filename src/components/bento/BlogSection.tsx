@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { BlogPost } from "@/lib/hatena-blog";
-import { cardBase } from "@/lib/bento-utils";
+import { cardBase, safeHref } from "@/lib/bento-utils";
 
 interface BlogSectionProps {
   posts: BlogPost[];
@@ -23,7 +23,7 @@ function formatDate(dateStr: string): string {
 function BlogCard({ post }: { post: BlogPost }) {
   return (
     <a
-      href={post.url}
+      href={safeHref(post.url)}
       target="_blank"
       rel="noreferrer"
       className={`${cardBase} flex flex-col group min-w-[280px] md:min-w-0 snap-start`}

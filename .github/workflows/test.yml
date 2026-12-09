@@ -9,6 +9,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # main への push ではカバレッジのバッジをコミットするので書き込みが要る
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
