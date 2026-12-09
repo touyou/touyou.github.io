@@ -58,6 +58,8 @@ describe("safeHref", () => {
   it("keeps same-site paths and fragments", () => {
     expect(safeHref("/bento")).toBe("/bento");
     expect(safeHref("#")).toBe("#");
+    expect(safeHref("./?view=all")).toBe("./?view=all");
+    expect(safeHref("?q=1")).toBe("?q=1");
   });
 
   it("drops protocol-relative URLs", () => {
@@ -69,11 +71,15 @@ describe("safeHref", () => {
     expect(safeHref("javascript:alert(1)")).toBeUndefined();
     expect(safeHref(" JavaScript:alert(1)")).toBeUndefined();
     expect(safeHref("data:text/html,<script>alert(1)</script>")).toBeUndefined();
-    expect(safeHref("not a url")).toBeUndefined();
+    expect(safeHref("java\tscript:alert(1)")).toBeUndefined();
   });
 });
 
 describe("extractYouTubeVideoId", () => {
+  it("accepts an uppercase host and keeps the id's case", () => {
+    expect(extractYouTubeVideoId("https://WWW.YOUTUBE.COM/watch?v=dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
+  });
+
   it("extracts video ID from youtube.com/watch URLs", () => {
     expect(
       extractYouTubeVideoId("https://www.youtube.com/watch?v=dQw4w9WgXcQ")

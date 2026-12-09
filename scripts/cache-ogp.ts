@@ -33,7 +33,7 @@ interface BlogPostsData {
 // Extract YouTube video ID from various URL formats
 function extractYouTubeVideoId(url: string): string | null {
   const patterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/i,
     /youtube\.com\/watch\?.*v=([a-zA-Z0-9_-]{11})/,
   ];
 
