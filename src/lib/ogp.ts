@@ -1,5 +1,6 @@
 import ogs from "open-graph-scraper";
 import type { OGPData } from "./bento-types";
+import { hasHost, isYouTubeUrl } from "./bento-utils";
 
 import ogpCacheJson from "@/data/ogp-cache.json";
 
@@ -59,18 +60,13 @@ async function fetchYouTubeOEmbed(url: string): Promise<OGPData | null> {
   }
 }
 
-// Check if URL is YouTube
-function isYouTubeUrl(url: string): boolean {
-  return url.includes("youtube.com") || url.includes("youtu.be");
-}
-
 // OGP image hosts whose URLs rotate or expire (e.g. GitHub's hash-based
 // opengraph URLs change whenever the repo updates, so a previously cached URL
 // 404s). These must NOT be served from the cache-first path — freezing a stale
 // URL is exactly what breaks the thumbnail. Always re-fetch a fresh URL.
 function isVolatileImageHost(imageUrl: string | null): boolean {
   if (!imageUrl) return false;
-  return imageUrl.includes("opengraph.githubassets.com");
+  return hasHost(imageUrl, "opengraph.githubassets.com");
 }
 
 // GitHub のカード画像は URL から組み立てられる（先頭の区切りは何でもよい）。

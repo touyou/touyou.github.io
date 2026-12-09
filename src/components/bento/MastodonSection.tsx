@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useLayoutEffect } from "react";
 import Image from "next/image";
 import type { MastodonPost, MastodonCard as MastodonCardType } from "@/lib/mastodon";
 import { fetchMastodonPostsClient } from "@/lib/mastodon-client";
+import { safeHref } from "@/lib/bento-utils";
 import { MastodonEmptyState } from "./MastodonEmptyState";
 
 interface MastodonSectionProps {
@@ -47,6 +48,17 @@ function decodeEntities(text: string): string {
   );
 }
 
+// 1 回の置換だと "<scr<b>ipt" のような入れ子からタグが組み上がるので、変わらなくなるまで外す
+function stripTags(html: string): string {
+  let previous: string;
+  let current = html;
+  do {
+    previous = current;
+    current = current.replace(/<[^>]*>/g, "");
+  } while (current !== previous);
+  return current;
+}
+
 type ContentSegment = { type: "text"; text: string } | { type: "link"; href: string; text: string };
 
 function parseContent(html: string): { segments: ContentSegment[]; plainText: string } {
@@ -62,18 +74,18 @@ function parseContent(html: string): { segments: ContentSegment[]; plainText: st
 
   while ((match = linkPattern.exec(normalized)) !== null) {
     if (match.index > lastIndex) {
-      const before = normalized.slice(lastIndex, match.index).replace(/<[^>]*>/g, "");
+      const before = stripTags(normalized.slice(lastIndex, match.index));
       const decoded = decodeEntities(before);
       if (decoded) segments.push({ type: "text", text: decoded });
     }
-    const linkText = decodeEntities(match[2].replace(/<[^>]*>/g, ""));
+    const linkText = decodeEntities(stripTags(match[2]));
     const href = decodeEntities(match[1]);
     if (linkText) segments.push({ type: "link", href, text: linkText });
     lastIndex = match.index + match[0].length;
   }
 
   if (lastIndex < normalized.length) {
-    const remaining = normalized.slice(lastIndex).replace(/<[^>]*>/g, "");
+    const remaining = stripTags(normalized.slice(lastIndex));
     const decoded = decodeEntities(remaining);
     if (decoded) segments.push({ type: "text", text: decoded });
   }
@@ -89,7 +101,7 @@ function PostContent({ segments }: { segments: ContentSegment[] }) {
         seg.type === "link" ? (
           <a
             key={i}
-            href={seg.href}
+            href={safeHref(seg.href)}
             target="_blank"
             rel="noreferrer"
             className="text-blue-500 hover:text-blue-600 underline underline-offset-2"
@@ -114,7 +126,7 @@ function LinkPreviewCard({ card }: { card: MastodonCardType }) {
 
   return (
     <a
-      href={card.url}
+      href={safeHref(card.url)}
       target="_blank"
       rel="noreferrer"
       className="block mt-2 rounded-lg border border-gray-200 overflow-hidden hover:border-gray-300 transition-colors bg-gray-50"
@@ -182,7 +194,7 @@ function MediaThumbnail({
   if (isVideo && media.url) {
     return (
       <a
-        href={media.url}
+        href={safeHref(media.url)}
         target="_blank"
         rel="noreferrer"
         aria-label={media.description ?? "動画を再生"}
@@ -264,7 +276,7 @@ function MastodonPostCard({ post, compact, "data-post": dataPost }: { post: Mast
 
           {/* Timestamp */}
           <a
-            href={post.url}
+            href={safeHref(post.url)}
             target="_blank"
             rel="noreferrer"
             className={`block text-gray-500 hover:text-gray-700 text-xs transition-colors ${hasBottomContent ? "mt-2" : ""}`}

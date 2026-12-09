@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { cardBase } from "@/lib/bento-utils";
+import { cardBase, safeHref } from "@/lib/bento-utils";
 import type { YouTubeVideoData } from "@/lib/bento-types";
 
 interface YouTubeSectionProps {
@@ -73,7 +73,7 @@ function YouTubeThumbnail({ videoId }: { videoId: string }) {
 function YouTubeLinkCard({ video }: { video: YouTubeVideoData }) {
   return (
     <a
-      href={video.url}
+      href={safeHref(video.url)}
       target="_blank"
       rel="noreferrer"
       className={`${cardBase} group block`}

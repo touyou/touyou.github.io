@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import type { BentoData, BentoLink } from "@/lib/bento-types";
 import initialBentoData from "@/data/bento-links.json";
+import { safeHref } from "@/lib/bento-utils";
 import { ImageGallery } from "@/components/bento/ImageGallery";
 import { SocialCard } from "@/components/bento/SocialCard";
 import { SimpleLinkCard } from "@/components/bento/SimpleLinkCard";
@@ -23,7 +24,7 @@ function isImageSection(links: BentoLink[]): boolean {
 function OGPCardPreview({ link }: { link: BentoLink }) {
   return (
     <a
-      href={link.url}
+      href={safeHref(link.url)}
       target="_blank"
       rel="noreferrer"
       className="col-span-2 bg-white rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] overflow-hidden hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-300"
@@ -58,6 +59,8 @@ export default function BentoPreviewPage() {
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
+      // 編集画面（同じオリジン）以外からのデータは描画しない
+      if (event.origin !== window.location.origin) return;
       if (event.data?.type === "bento-preview-update" && event.data?.data) {
         setData(event.data.data);
       }
