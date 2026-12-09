@@ -18,9 +18,13 @@ export function isYouTubeUrl(url: string): boolean {
 const SAFE_HREF_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
 
 export function safeHref(url: string): string | undefined {
-  if (/^(#|\/(?![\/\\]))/.test(url)) return url;
+  // スキームを持たない相対参照（/a・./a・?q・#x）はそのまま返す。// で始まるものは別ホストになるので通さない
+  if (/^[/\\]{2}/.test(url.trim())) return undefined;
   try {
-    const parsed = new URL(url);
+    const parsed = new URL(url, "https://relative.invalid/");
+    if (parsed.origin === "https://relative.invalid" && !/^[a-z][a-z0-9+.-]*:/i.test(url.trim())) {
+      return url;
+    }
     return SAFE_HREF_PROTOCOLS.has(parsed.protocol) ? parsed.href : undefined;
   } catch {
     return undefined;
@@ -30,7 +34,7 @@ export function safeHref(url: string): string | undefined {
 // Extract YouTube video ID from URL
 export function extractYouTubeVideoId(url: string): string | null {
   const match = url.match(
-    /(?:youtube\.com\/(?:watch\?.*v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+    /(?:youtube\.com\/(?:watch\?.*v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i
   );
   return match?.[1] ?? null;
 }
