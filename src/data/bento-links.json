@@ -310,6 +310,11 @@
           "url": "https://white-box.work",
           "title": "WHITEBOX — DX・AI活用の羅針盤",
           "cardType": "ogp"
+        },
+        {
+          "url": "https://goodpatch.com/advent-calendar",
+          "title": "Goodpatch Advent Calendar 2026",
+          "cardType": "ogp"
         }
       ]
     },
