@@ -18,6 +18,7 @@ export function isYouTubeUrl(url: string): boolean {
 const SAFE_HREF_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
 
 export function safeHref(url: string): string | undefined {
+  if (/^(#|\/(?![\/\\]))/.test(url)) return url;
   try {
     const parsed = new URL(url);
     return SAFE_HREF_PROTOCOLS.has(parsed.protocol) ? parsed.href : undefined;

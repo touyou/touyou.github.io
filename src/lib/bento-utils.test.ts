@@ -55,6 +55,16 @@ describe("safeHref", () => {
     expect(safeHref("mailto:a@example.com")).toBe("mailto:a@example.com");
   });
 
+  it("keeps same-site paths and fragments", () => {
+    expect(safeHref("/bento")).toBe("/bento");
+    expect(safeHref("#")).toBe("#");
+  });
+
+  it("drops protocol-relative URLs", () => {
+    expect(safeHref("//evil.example/")).toBeUndefined();
+    expect(safeHref("/\\evil.example/")).toBeUndefined();
+  });
+
   it("drops script and other schemes", () => {
     expect(safeHref("javascript:alert(1)")).toBeUndefined();
     expect(safeHref(" JavaScript:alert(1)")).toBeUndefined();
