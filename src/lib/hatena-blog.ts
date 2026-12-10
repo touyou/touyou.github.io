@@ -70,7 +70,7 @@ export async function fetchHatenaBlogPosts(): Promise<BlogPost[]> {
 export function getFallbackBlogPosts(): BlogPost[] {
   const cache = ogpCache as Record<
     string,
-    { title: string; image?: string; description?: string }
+    { title: string; image?: string | null; description?: string }
   >;
 
   const posts: BlogPost[] = blogPostsData.posts.map((post) => {
@@ -79,7 +79,7 @@ export function getFallbackBlogPosts(): BlogPost[] {
       title: cachedData?.title || post.url.split("/").pop() || "Untitled",
       url: post.url,
       pubDate: new Date(post.pubDate).toISOString(),
-      thumbnail: cachedData?.image,
+      thumbnail: cachedData?.image ?? undefined,
     };
   });
 
