@@ -1,6 +1,10 @@
 {
   "posts": [
     {
+      "url": "https://goodpatch-tech.hatenablog.com/entry/lean_design_system",
+      "pubDate": "2026-12-09"
+    },
+    {
       "url": "https://goodpatch-tech.hatenablog.com/entry/iosdc2026_speaker_blog",
       "pubDate": "2026-09-14"
     },
@@ -115,10 +119,6 @@
     {
       "url": "https://goodpatch-tech.hatenablog.com/entry/dev_training_2022_02",
       "pubDate": "2022-05-18"
-    },
-    {
-      "url": "https://goodpatch-tech.hatenablog.com/entry/engineer_communication_elementary",
-      "pubDate": "2021-12-02"
     }
   ]
 }
