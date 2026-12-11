@@ -279,11 +279,13 @@
     "description": "2026年9月9日に米Appleが折りたたみ式の新型スマートフォン「iPhone Duo」を発表すると、悲鳴に似た投稿がSNS上に相次いだ。独自の6種類の画面表示や、ツールバーの画面側面への移動など、専用の対応を迫られるWebデザイナーが懸念の声をあげたのだ。事業者に求められる対応と、今後期待できる新しいUIデザインについて解説する。"
   },
   "https://goodpatch.com/advent-calendar": {
-    "title": "",
-    "image": null
+    "title": "Goodpatch Advent Calendar 2026",
+    "image": "https://goodpatch.com/advent-calendar/site-card",
+    "description": "Goodpatch のメンバーが 12 月 1 日から 25 日まで、毎日ひとつずつ記事を届けるアドベントカレンダー。"
   },
   "https://goodpatch-tech.hatenablog.com/entry/lean_design_system": {
-    "title": "",
-    "image": null
+    "title": "形式証明をデザインシステムに活かせるのか？ - Goodpatch Tech Blog",
+    "image": "https://cdn.image.st-hatena.com/image/scale/ac9158a3f4e8485d3b76c9eca5253b6cfe8539ce/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Ft%2Ftouyou_Gp%2F20261127%2F20261127114326.png",
+    "description": "こんにちは！デザインエンジニアの藤井（touyou）です。 この記事はGoodpatch Advent Calendar 2026の10日目の記事になります。 最近嫌なことではあるのですが、セキュリティインシデントが多発していますよね。あまりにも追うべきものが多すぎて、自分はもう人間が追い切るのは無理だなと悟り、Claudeのローカルルーチンに対応を任せることにしました。 誰でもそのセットアップができるようにスキルにまとめているので、もしよければご活用ください。 github.com そんなセキュリティの話題を追っている中で、予想外のところにスポットライトが当たっているなと感じています。 それ…"
   }
 }
