@@ -2,7 +2,7 @@
 
 iTunes Lookup API の currentVersionReleaseDate が窓の中にあるアプリだけを拾う。
 定期実行は GitHub 側で何時間も遅れ、間隔が 24 時間からずれる。窓を固定の HOURS にすると
-二重投稿か取りこぼしになるので、前回の定期実行が始まった時刻から今までを窓にする。
+二重投稿か取りこぼしになるので、前回の定期実行で収集した時刻から今までを窓にする。
 """
 
 import json
@@ -14,7 +14,8 @@ from datetime import datetime, timedelta, timezone
 LOOKUP = "https://itunes.apple.com/lookup?id={id}&country=jp&lang=ja_jp"
 MAX_NOTES = 1200
 MAX_WINDOW_HOURS = 72
-RUNS = "https://api.github.com/repos/{repo}/actions/workflows/{workflow}/runs?event=schedule&per_page=20"
+COLLECT_STEP = "devnull_appstore.py"
+LOOKBACK_RUNS = 5
 
 
 def lookup(app_id: int) -> dict | None:
@@ -23,23 +24,34 @@ def lookup(app_id: int) -> dict | None:
     return results[0] if results else None
 
 
-def previous_run_created_at(runs: list[dict], current_id: int) -> datetime | None:
-    # cancelled や skipped の回は prepare が走っていないので窓の起点にしない
-    for run in runs:
-        if run["id"] == current_id or run.get("conclusion") not in ("success", "failure"):
+def collected_at(jobs: list[dict]) -> datetime | None:
+    # 窓の起点は前回この収集ステップが走った時刻。checkout で落ちた回などは収集していないので使わない
+    for job in jobs:
+        if job.get("name") != "prepare":
             continue
-        return datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+        for step in job.get("steps") or []:
+            if COLLECT_STEP in step.get("name", "") and step.get("conclusion") == "success":
+                return datetime.fromisoformat(step["started_at"].replace("Z", "+00:00"))
     return None
 
 
-def fetch_runs() -> list[dict]:
-    url = RUNS.format(repo=os.environ["GITHUB_REPOSITORY"], workflow=os.environ["WORKFLOW_FILE"])
-    req = urllib.request.Request(url, headers={
+def previous_collection(runs: list[dict], current_id: int, fetch_jobs) -> datetime | None:
+    for run in runs[:LOOKBACK_RUNS]:
+        if run["id"] == current_id or run.get("status") != "completed":
+            continue
+        when = collected_at(fetch_jobs(run["id"]))
+        if when:
+            return when
+    return None
+
+
+def github_get(path: str) -> dict:
+    req = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}", headers={
         "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
         "Accept": "application/vnd.github+json",
     })
     with urllib.request.urlopen(req, timeout=20) as res:
-        return json.load(res).get("workflow_runs") or []
+        return json.load(res)
 
 
 def window_start(now: datetime) -> datetime:
@@ -48,7 +60,12 @@ def window_start(now: datetime) -> datetime:
     if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
         return fallback
     try:
-        previous = previous_run_created_at(fetch_runs(), int(os.environ["GITHUB_RUN_ID"]))
+        runs = github_get(f"actions/workflows/{os.environ['WORKFLOW_FILE']}/runs?event=schedule&per_page=10")
+        previous = previous_collection(
+            runs.get("workflow_runs") or [],
+            int(os.environ["GITHUB_RUN_ID"]),
+            lambda run_id: github_get(f"actions/runs/{run_id}/jobs").get("jobs") or [],
+        )
     except Exception as error:
         print(f"::warning::前回の実行を取得できなかったので直近 {hours:g} 時間を見る: {error}")
         return fallback
