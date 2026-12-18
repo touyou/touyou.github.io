@@ -45,9 +45,9 @@
     "description": "AWS Dev Day 2021のブレイクアウトセッションで土田と二人で登壇させていただいた資料になります。（※ 一部公開用に改変しております。）\n\nAmplifyというAWSサーバーレス技術を用いて、いかに小さなチームで、短期間でオンライン劇場ZAを作り上げたのか、そしてそれによってどのような体験&hellip;"
   },
   "https://www.wantedly.com/companies/lifeistech/post_articles/109109": {
-    "title": "【メンターインタビュー全文 Vol.11】常にここで成長して、還元し続けたい | Life is Tech ! Leaders Blog",
-    "image": "https://www.wantedly.com/post_articles/109109/ogp_image",
-    "description": "Life is Tech ! では、春休みや夏休みなどの長期休暇に中高生向けのITキャンプを開催しています！アプリ開発、ゲーム開発、デザイン、映像制作、3DCG、音楽制作など、全17コースのデジ..."
+    "title": "弊社サービスへの不正アクセスに関するお知らせ",
+    "image": null,
+    "description": "弊社サービスにおいて、第三者による不正アクセスを確認いたしました。被害の拡大を防ぐため、現在、Wantedly を含む弊社の全サービスを一時停止しております。"
   },
   "https://github.com/touyou/NeumorphismTab": {
     "title": "GitHub - touyou/NeumorphismTab: Custom TabBarController with Neumorphism.",

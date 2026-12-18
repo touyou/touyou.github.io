@@ -2,7 +2,7 @@ name: /dev/null App Store
 
 # App Store に新しいバージョンが出たら dev-null.sh/@touyou に投稿する。対象は .github/devnull/apps.json。
 # apps.json の name が投稿の見出しになる。リポジトリ名ではなくホーム画面のアプリ名(CFBundleDisplayName)を書く。
-# 毎日 1 回、直近 24 時間に配信されたものを拾う(スクリプト側の HOURS と cron の間隔を揃える)。
+# 毎日 1 回、前回の定期実行で収集した時刻から今までに配信されたものを拾う(手動実行は hours の窓)。
 # リポジトリ変数 DEVNULL_ENABLED=true とシークレット DEVNULL_SSH_KEY が揃うまでは投稿しない。
 
 on:
@@ -25,6 +25,9 @@ jobs:
   prepare:
     if: vars.DEVNULL_ENABLED == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       posts: ${{ steps.collect.outputs.posts }}
     steps:
@@ -35,6 +38,8 @@ jobs:
         env:
           APPS_FILE: .github/devnull/apps.json
           HOURS: ${{ inputs.hours || '24' }}
+          WORKFLOW_FILE: devnull-appstore.yml
+          GH_TOKEN: ${{ github.token }}
           HAS_KEY: ${{ secrets.DEVNULL_SSH_KEY != '' && !inputs.dry_run }}
         run: python3 .github/scripts/devnull_appstore.py
 
@@ -43,6 +48,8 @@ jobs:
     if: needs.prepare.outputs.posts != '[]' && needs.prepare.outputs.posts != ''
     runs-on: ubuntu-latest
     strategy:
+      # 1 本の失敗で残りの告知を取り消さない
+      fail-fast: false
       max-parallel: 1
       matrix:
         post: ${{ fromJSON(needs.prepare.outputs.posts) }}
@@ -59,7 +66,18 @@ jobs:
           else
             echo "::warning::スクリーンショットを取得できなかったので画像なしで投稿する"
           fi
-      - uses: nunomaduro/dev-null.sh/.github/actions/commit@8bec9b18939ae627b256eec89f83fbb368b0f228 # production
+      - id: post
+        continue-on-error: true
+        uses: nunomaduro/dev-null.sh/.github/actions/commit@8bec9b18939ae627b256eec89f83fbb368b0f228 # production
+        with:
+          body: ${{ matrix.post.body }}
+          images: ${{ steps.image.outputs.path }}
+          ssh-key: ${{ secrets.DEVNULL_SSH_KEY }}
+      # dev-null.sh への接続が一時的に切れることがあるので、少し待って 1 回だけやり直す
+      - if: steps.post.outcome == 'failure'
+        run: sleep 60
+      - if: steps.post.outcome == 'failure'
+        uses: nunomaduro/dev-null.sh/.github/actions/commit@8bec9b18939ae627b256eec89f83fbb368b0f228 # production
         with:
           body: ${{ matrix.post.body }}
           images: ${{ steps.image.outputs.path }}

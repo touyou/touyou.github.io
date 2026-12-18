@@ -50,3 +50,6 @@ StoreImages/
 public/store-shots/
 # Apple Design Resources の端末枠。利用規約で再配布できないのでコミットしない
 public/store-bezels/
+
+# Python
+__pycache__/
