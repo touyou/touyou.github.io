@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { CheckitoutIcon } from "@/components/checkitout/CheckitoutIcon";
 import { CkDocsShell, CkNav } from "@/components/checkitout/lp";
 
-/** チェケラのサポートとプライバシーポリシーの共通レイアウト。紹介ページと同じ暗い地・ナビゲーション・書体にそろえる */
+/** チェケラのサポート・プライバシーポリシー・利用規約の共通レイアウト。紹介ページと同じ暗い地・ナビゲーション・書体にそろえる */
 export default function CheckitoutDocsLayout({ children }: { children: ReactNode }) {
   return (
     <CkDocsShell
@@ -16,6 +16,9 @@ export default function CheckitoutDocsLayout({ children }: { children: ReactNode
           <Link href="/checkitout/privacy">
             プライバシー
           </Link>
+          <Link href="/checkitout/terms">
+            規約
+          </Link>
         </CkNav>
       }
       footer={
@@ -23,6 +26,7 @@ export default function CheckitoutDocsLayout({ children }: { children: ReactNode
           <Link href="/checkitout">チェケラ</Link>
           <Link href="/checkitout/support">サポート</Link>
           <Link href="/checkitout/privacy">プライバシーポリシー</Link>
+          <Link href="/checkitout/terms">利用規約</Link>
           <Link href="/">touyou.dev</Link>
         </>
       }
