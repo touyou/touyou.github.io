@@ -92,38 +92,3 @@ export function StatusFlow({ steps, current, outside }: { steps: string[]; curre
     </div>
   );
 }
-
-function FlowArrow() {
-  return (
-    <svg viewBox="0 0 40 24" aria-hidden className="h-6 w-10 shrink-0 rotate-90 text-[#127C91] md:rotate-0">
-      <path d="M2 12h33m-9-9 9 9-9 9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/** 情報源 → 端末 → iCloud。どこを通るかを文ではなく並びで見せる */
-export function DataFlow({ sources, sourcesLabel, device, deviceBody, cloud, cloudBody }: { sources: string[]; sourcesLabel: string; device: string; deviceBody: string; cloud: string; cloudBody: string }) {
-  const box = "flex w-full flex-col items-center justify-center gap-2 rounded-[24px] border border-[#BFD5DB] bg-white px-6 py-7 text-center";
-  return (
-    <div className="flex flex-col items-center gap-4 md:flex-row md:items-stretch">
-      <div className={box}>
-        <p className="text-[13px] text-neutral-500">{sourcesLabel}</p>
-        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[17px] font-bold">
-          {sources.map((source) => (
-            <li key={source}>{source}</li>
-          ))}
-        </ul>
-      </div>
-      <span className="flex items-center"><FlowArrow /></span>
-      <div className={cn(box, "border-[#127C91] bg-[#EAF5F7]")}>
-        <p className="text-[19px] font-bold">{device}</p>
-        <p className="text-[14px] leading-[1.7] text-neutral-600">{deviceBody}</p>
-      </div>
-      <span className="flex items-center"><FlowArrow /></span>
-      <div className={box}>
-        <p className="text-[19px] font-bold">{cloud}</p>
-        <p className="text-[14px] leading-[1.7] text-neutral-600">{cloudBody}</p>
-      </div>
-    </div>
-  );
-}

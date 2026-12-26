@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>frames</title>
+<style>html,body{margin:0;background:#666;overflow:hidden}#r{display:flex;gap:10px;align-items:flex-start}.c{overflow:hidden;position:relative;flex:none;background:#fff}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}</style>
+<div id="r"></div><p id="s">loading</p>
+<script>
+// u=paths(,) w=幅 z=倍率 y=開始位置 n=列数 vh=表示の高さ dark=1 fold=1(1 画面ぶんだけ)
+const q=new URLSearchParams(location.search),w=+(q.get("w")||390),z=+(q.get("z")||1),y=+(q.get("y")||0),n=+(q.get("n")||4),V=+(q.get("vh")||992),fold=q.has("fold"),h=+(q.get("h")||844);
+const r=document.getElementById("r"),s=document.getElementById("s"),ch=fold?h*z:V;
+const cols=[];q.get("u").split(",").forEach(u=>{for(let i=0;i<(fold?1:n);i++)cols.push([u,y+i*ch/z])});
+setTimeout(()=>cols.forEach(([u,off])=>{const c=document.createElement("div");c.className="c";c.style.width=w*z+"px";c.style.height=ch+"px";
+const f=document.createElement("iframe");f.src=u;f.style.width=w+"px";f.style.height=h+"px";f.style.transform=`scale(${z})`;c.append(f);r.append(c);
+f.onload=async()=>{const d=f.contentDocument;d.documentElement.setAttribute("aria-hidden","true");await d.fonts.ready;
+d.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");
+if(fold)f.contentWindow.scrollTo({top:off,behavior:"instant"});else{f.style.height=d.documentElement.scrollHeight+"px";f.style.transform=`translateY(${-off*z}px) scale(${z})`;}
+const st=d.createElement("style");st.textContent="vercel-live-feedback{display:none!important}";d.head.append(st);document.title+=` ${u} h=${d.documentElement.scrollHeight} sw=${d.documentElement.scrollWidth}`;}}),3000);
+</script>
