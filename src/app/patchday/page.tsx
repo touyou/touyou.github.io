@@ -85,7 +85,7 @@ const copy: PatchdayCopy = {
     note: "期限の日数は「設定」›「期限のルール」で、社内のルールに合わせられます。",
   },
   watch: {
-    title: ["使っている製品だけを、", "残す。"],
+    title: ["使う製品だけを、", "残す。"],
     body: "製品やベンダーをウォッチすると、それだけが並びます。関係のないものは、詳細からその場でミュートできます。",
     productsLabel: "JVN と KEV に加えて、NVD から拾う製品（一部）",
     products: ["Chrome", "Firefox", "Acrobat Reader", "Java", "iOS", "macOS", "Xcode", "Node.js", "Git", "OpenSSL"],

@@ -76,7 +76,7 @@ function SectionTitle({ title, lang, children, align = "left", dark = false }: {
 function Section({ children, className, inner }: { children: ReactNode; className?: string; inner?: string }) {
   return (
     <section className={className}>
-      <div className={cn("mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-20 sm:py-28", inner)}>{children}</div>
+      <div className={cn("mx-auto flex w-full max-w-5xl flex-col gap-12 px-6 py-20 sm:py-28", inner)}>{children}</div>
     </section>
   );
 }
@@ -127,7 +127,7 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
 
       <main id="main" tabIndex={-1} className="flex flex-col outline-none">
         <section className={cn("overflow-hidden text-white", HERO_BACKGROUND)}>
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] gap-14 px-6 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:pt-24">
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)] gap-14 px-6 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:pt-24">
             <div className="flex flex-col items-start gap-8 lg:pb-28">
               <div className="flex items-center gap-3.5">
                 <PatchdayIcon className="h-14 w-14 ring-1 ring-white/20" alt="" />
@@ -158,14 +158,14 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
           </SectionTitle>
           <div className="flex flex-col gap-5">
             <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-              <div className="flex flex-col justify-between gap-10 rounded-[28px] bg-[#183160] p-7 text-white sm:p-9">
+              <div className="flex flex-col justify-between gap-10 rounded-[28px] bg-[#183160] p-6 text-white sm:p-9">
                 <div className="flex flex-col gap-2">
                   <h3 className="text-2xl font-bold tracking-tight">{copy.deadlines.exploited.title}</h3>
                   <p className="text-[16px] leading-[1.8] text-white/75">{copy.deadlines.exploited.body}</p>
                 </div>
                 <VulnerabilityCard row={copy.deadlines.exploited.row} />
               </div>
-              <div className="flex flex-col justify-between gap-10 rounded-[28px] bg-[#EEF4F6] p-7 sm:p-9">
+              <div className="flex flex-col justify-between gap-10 rounded-[28px] bg-[#EEF4F6] p-6 sm:p-9">
                 <div className="flex flex-col gap-2">
                   <h3 className="text-2xl font-bold tracking-tight">{copy.deadlines.published.title}</h3>
                   <p className="text-[16px] leading-[1.8] text-neutral-600">{copy.deadlines.published.body}</p>
@@ -173,7 +173,7 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
                 <DeadlineBars labels={copy.deadlines.published.severity} days={copy.deadlines.published.days} />
               </div>
             </div>
-            <div className="flex flex-col gap-6 rounded-[28px] bg-[#EEF4F6] p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <div className="flex flex-col gap-6 rounded-[28px] bg-[#EEF4F6] p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
               <div className="flex max-w-[26em] flex-col gap-2">
                 <h3 className="text-2xl font-bold tracking-tight">{copy.deadlines.releases.title}</h3>
                 <p className="text-[16px] leading-[1.8] text-neutral-600">{copy.deadlines.releases.body}</p>
@@ -230,7 +230,7 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
           </div>
         </Section>
 
-        <Section className={cn("text-white", HERO_BACKGROUND)} inner="max-w-5xl">
+        <Section className={cn("text-white", HERO_BACKGROUND)} inner="max-w-4xl">
           <SectionTitle title={copy.learn.title} lang={lang} align="center" dark>
             {copy.learn.body}
           </SectionTitle>
@@ -240,19 +240,19 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
         <Section>
           <SectionTitle title={copy.anywhere.title} lang={lang} />
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <div className="flex flex-col gap-8 overflow-hidden rounded-[28px] bg-[#EEF4F6] pt-7 sm:pt-9">
-              <div className="flex max-w-[34em] flex-col gap-2 px-7 sm:px-9">
+            <div className="flex flex-col gap-8 overflow-hidden rounded-[28px] bg-[#EEF4F6] pt-6 sm:pt-9">
+              <div className="flex max-w-[34em] flex-col gap-2 px-6 sm:px-9">
                 <h3 className="text-2xl font-bold tracking-tight">{copy.anywhere.wide.title}</h3>
                 <p className="text-[16px] leading-[1.8] text-neutral-600">{copy.anywhere.wide.body}</p>
               </div>
-              {/* 詳細の列が見えるよう、右端をそろえて左をはみ出させる */}
-              <div className="flex max-h-[420px] justify-end overflow-hidden pl-7 pr-7 sm:pr-9">
-                <MacWindow shot={copy.hero.mac} className="w-[760px] max-w-none shrink-0 rounded-b-none" />
+              {/* 詳細の列が見えるよう、右端をそろえて左と下をはみ出させる */}
+              <div className="relative min-h-[380px] flex-1">
+                <MacWindow shot={copy.hero.mac} className="absolute right-6 top-0 w-[860px] sm:right-9" />
               </div>
             </div>
             <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
               {copy.anywhere.tiles.map((tile) => (
-                <div key={tile.title} className="flex flex-col justify-between gap-7 rounded-[28px] bg-[#EEF4F6] p-7 sm:p-9">
+                <div key={tile.title} className="flex flex-col justify-between gap-7 rounded-[28px] bg-[#EEF4F6] p-6 sm:p-9">
                   <div className="flex flex-col gap-2">
                     <h3 className="text-2xl font-bold tracking-tight">{tile.title}</h3>
                     <p className="text-[16px] leading-[1.8] text-neutral-600">{tile.body}</p>
@@ -284,7 +284,7 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
         </Section>
 
         <section className={cn("text-white", HERO_BACKGROUND)}>
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 py-24 text-center">
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-6 py-24 text-center">
             <PatchdayIcon className="h-20 w-20 ring-1 ring-white/20" alt="" />
             <h2 className="text-[clamp(30px,5vw,44px)] font-bold leading-[1.2] tracking-tight [text-wrap:balance]">
               <Lines lines={copy.closing.title} lang={lang} />
@@ -296,7 +296,7 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
       </main>
 
       <footer className="bg-[#F5F5F7]">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-8 text-xs leading-[1.8] text-neutral-500">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-6 py-8 text-xs leading-[1.8] text-neutral-500">
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {copy.footer.links.map((link) => (
               <Link key={link.href} href={link.href} className="hover:text-neutral-900">
