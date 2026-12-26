@@ -88,7 +88,7 @@ const copy: PatchdayCopy = {
   },
   learn: {
     title: ["Learn to read", "the severity."],
-    body: "The Learn tab has five lessons on reading advisories. Change the conditions of an attack and watch the severity move.",
+    body: "The Learn tab has five lessons on reading advisories. Change the conditions of an attack and watch the severity move. Available on iPhone and iPad for now.",
     demo: {
       label: "Change the conditions to see the severity move",
       metrics: {
