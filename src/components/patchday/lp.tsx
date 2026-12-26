@@ -83,7 +83,7 @@ function Section({ children, className, inner }: { children: ReactNode; classNam
 
 /** 濃い地の上に置く 2 つの入手ボタン。塗りは iPhone 側だけにして主役を 1 つに保つ */
 function StoreButtons({ copy, className }: { copy: PatchdayCopy; className?: string }) {
-  const base = "flex min-h-12 items-center justify-center rounded-full px-7 text-[17px] font-semibold transition-colors";
+  const base = "flex min-h-12 items-center justify-center rounded-full px-6 text-[16px] font-semibold transition-colors";
   return (
     <div className={cn("flex flex-wrap gap-3", className)}>
       <a href={copy.appStore} className={cn(base, "bg-white text-[#183160] hover:bg-[#E4F1F4]")}>
@@ -134,7 +134,7 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
                 <p className="text-2xl font-bold">Patchday</p>
               </div>
               <div className="flex flex-col gap-5">
-                <h1 className="text-[clamp(36px,5.6vw,58px)] font-bold leading-[1.18] tracking-[-0.02em] [font-feature-settings:'palt'] [text-wrap:balance]">
+                <h1 className={cn("font-bold leading-[1.18] tracking-[-0.02em] [font-feature-settings:'palt'] [text-wrap:balance]", lang === "en" ? "text-[clamp(34px,4.6vw,46px)]" : "text-[clamp(36px,5.6vw,58px)]")}>
                   <Lines lines={copy.hero.title} lang={lang} />
                 </h1>
                 <p className="max-w-[34em] text-[clamp(17px,1.8vw,19px)] leading-[1.8] text-white/85">{copy.hero.body}</p>
