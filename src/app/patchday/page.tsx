@@ -69,7 +69,7 @@ const copy: PatchdayCopy = {
     exploited: {
       title: "悪用が確認されたもの",
       body: "CISA KEV の脆弱性です。米国の CISA が示す期限をそのまま使います。",
-      row: { label: "悪用確認", cve: "CVE-2026-88779", date: "10月7日(水)", overdue: true, title: "Citrix NetScaler", vendor: "KEV への追加日 10月4日" },
+      row: { label: "悪用確認", cve: "CVE-2026-88779", date: "10月7日", overdue: true, title: "Citrix NetScaler", vendor: "KEV への追加日 10月4日" },
     },
     published: {
       title: "公表されたもの",

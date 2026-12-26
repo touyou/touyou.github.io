@@ -54,7 +54,7 @@ const copy: PatchdayCopy = {
     exploited: {
       title: "Known to be exploited",
       body: "Entries in CISA KEV use the due date CISA publishes.",
-      row: { label: "Exploited", cve: "CVE-2026-88779", date: "Wed, Oct 7", overdue: true, title: "Citrix NetScaler", vendor: "Added to KEV Oct 4" },
+      row: { label: "Exploited", cve: "CVE-2026-88779", date: "Oct 7", overdue: true, title: "Citrix NetScaler", vendor: "Added to KEV Oct 4" },
     },
     published: {
       title: "Newly published",
