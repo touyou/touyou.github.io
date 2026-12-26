@@ -123,7 +123,7 @@ function StoreButton() {
   );
 }
 
-const NOTE = "無料（アプリ内課金あり）・iPhone・iPad・iOS 27 以降";
+const NOTE = "無料（アプリ内課金あり）・iPhone・iPad・iOS\u00a027\u00a0以降";
 
 export default function ToretaPage() {
   return (
@@ -224,7 +224,7 @@ export default function ToretaPage() {
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="flex flex-col justify-between gap-10 rounded-[32px] bg-white p-6 sm:p-10">
               <PanelText title="ホーム画面とロック画面に">収集率と、「ねらい」のカードがいくつそろったかを、シリーズごとに置けます。</PanelText>
-              <div className={cn("flex flex-1 items-center justify-center rounded-[24px] px-4 py-10 sm:px-6", NIGHT)}>
+              <div className={cn("flex flex-1 items-center justify-center rounded-[24px] px-3 py-10 sm:px-6", NIGHT)}>
                 <Widgets />
               </div>
             </div>
@@ -254,7 +254,7 @@ export default function ToretaPage() {
         </Section>
 
         <Section>
-          <Title phrases={["記録は、", "あなたの端末と iCloud に。"]} center>
+          <Title phrases={["記録は、", "あなたの端末と\u00a0", "iCloud に。"]} center>
             アカウントも、開発者のサーバーもありません。記録が開発者に送られることはなく、広告やアクセス解析の SDK も入っていません。
           </Title>
           <DataFlow

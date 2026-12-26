@@ -76,7 +76,7 @@ export function ImportFlow() {
     <ol className="grid grid-cols-[minmax(0,1fr)] gap-12 rounded-[32px] bg-[#F1F0FA] p-6 py-10 sm:p-10 lg:grid-cols-3 lg:gap-10">
       {steps.map((step, i) => (
         <li key={step.title} className="flex flex-col gap-6">
-          <div className="flex h-[170px] items-center justify-center">{step.visual}</div>
+          <div className="flex items-center justify-center lg:h-[170px]">{step.visual}</div>
           <div className="flex flex-col gap-2">
             <h3 className="flex items-center gap-3 text-xl font-bold tracking-tight">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5146D9] text-[15px] tabular-nums text-white">{i + 1}</span>
@@ -132,14 +132,14 @@ function Ring({ percent, className, track, color, children }: { percent: number;
 export function Widgets() {
   return (
     <div role="img" aria-label="ホーム画面のウィジェットに収集率 69%、36 種中 25 種、ねらい 6 種中 2 種と出ている" className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-      <div className="flex w-full max-w-[360px] items-center gap-5 rounded-[26px] bg-white p-5 text-[#1d1d1f] shadow-[0_20px_40px_-20px_rgba(10,8,50,0.7)]">
-        <Ring percent={69} track="#DDDAF6" color={ACCENT} className="h-[104px] w-[104px] shrink-0">
+      <div className="flex w-full max-w-[360px] items-center gap-4 rounded-[26px] bg-white p-4 sm:gap-5 sm:p-5 text-[#1d1d1f] shadow-[0_20px_40px_-20px_rgba(10,8,50,0.7)]">
+        <Ring percent={69} track="#DDDAF6" color={ACCENT} className="h-[92px] w-[92px] shrink-0 sm:h-[104px] sm:w-[104px]">
           <span className="text-[24px] font-bold">69%</span>
           <span className="text-[13px] text-neutral-600">25 / 36</span>
         </Ring>
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex flex-col gap-0.5">
-            <span className="text-[13px] font-semibold text-[#4338C2]">スターライト・クロニクル</span>
+            <span className="truncate text-[13px] font-semibold text-[#4338C2]">スターライト・クロニクル</span>
             <span className="text-[16px] font-bold leading-snug">第1弾「はじまりの星」</span>
           </div>
           <div className="flex flex-col gap-1.5">
