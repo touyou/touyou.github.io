@@ -134,7 +134,7 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
                 <p className="text-2xl font-bold">Patchday</p>
               </div>
               <div className="flex flex-col gap-5">
-                <h1 className={cn("font-bold leading-[1.18] tracking-[-0.02em] [font-feature-settings:'palt'] [text-wrap:balance]", lang === "en" ? "text-[clamp(34px,4.6vw,46px)]" : "text-[clamp(36px,5.6vw,58px)]")}>
+                <h1 className={cn(lang === "en" ? "text-[clamp(34px,4.6vw,46px)]" : "text-[clamp(36px,5.6vw,58px)]", "font-bold leading-[1.18] tracking-[-0.02em] [font-feature-settings:'palt'] [text-wrap:balance]")}>
                   <Lines lines={copy.hero.title} lang={lang} />
                 </h1>
                 <p className="max-w-[34em] text-[clamp(17px,1.8vw,19px)] leading-[1.8] text-white/85">{copy.hero.body}</p>
