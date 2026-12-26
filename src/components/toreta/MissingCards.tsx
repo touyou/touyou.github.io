@@ -86,7 +86,7 @@ export function MissingCards() {
         ))}
       </ul>
 
-      <div className="flex min-h-[248px] flex-col gap-4 rounded-[28px] bg-white p-6 sm:p-7 lg:col-start-1">
+      <div className="flex min-h-[248px] flex-col gap-4 rounded-[28px] bg-white p-6 sm:p-7 lg:col-start-1 lg:self-start">
         <div className="flex min-h-9 items-center justify-between gap-4">
           <h3 className="whitespace-nowrap text-[17px] font-bold">{missing.length > 0 ? `足りないカード ${missing.length} 種` : "コンプリート"}</h3>
           <button

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Phrases } from "@/components/app-lp";
 import { cn } from "@/lib/utils";
 
 import { SampleCard } from "./SampleCard";
@@ -140,7 +141,9 @@ export function Widgets() {
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex flex-col gap-0.5">
             <span className="truncate text-[13px] font-semibold text-[#4338C2]">スターライト・クロニクル</span>
-            <span className="text-[16px] font-bold leading-snug">第1弾「はじまりの星」</span>
+            <span className="text-[16px] font-bold leading-snug">
+              <Phrases phrases={["第1弾", "「はじまりの星」"]} />
+            </span>
           </div>
           <div className="flex flex-col gap-1.5">
             <span className="text-[14px] tabular-nums">★ ねらい 2 / 6</span>
