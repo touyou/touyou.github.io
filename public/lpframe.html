@@ -11,5 +11,5 @@ const f=document.createElement("iframe");f.src=u;f.style.width=w+"px";f.style.he
 f.onload=async()=>{const d=f.contentDocument;d.documentElement.setAttribute("aria-hidden","true");await d.fonts.ready;
 d.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");
 if(fold)f.contentWindow.scrollTo({top:off,behavior:"instant"});else{f.style.height=d.documentElement.scrollHeight+"px";f.style.transform=`translateY(${-off*z}px) scale(${z})`;}
-setTimeout(()=>d.querySelectorAll("vercel-live-feedback").forEach(e=>e.remove()),1500);document.title+=` ${u} h=${d.documentElement.scrollHeight} sw=${d.documentElement.scrollWidth}`;}}),3000);
+const st=d.createElement("style");st.textContent="vercel-live-feedback{display:none!important}";d.head.append(st);document.title+=` ${u} h=${d.documentElement.scrollHeight} sw=${d.documentElement.scrollWidth}`;}}),3000);
 </script>
