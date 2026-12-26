@@ -88,13 +88,13 @@ export function MissingCards() {
 
       <div className="flex min-h-[248px] flex-col gap-4 rounded-[28px] bg-white p-6 sm:p-7 lg:col-start-1">
         <div className="flex min-h-9 items-center justify-between gap-4">
-          <h3 className="text-[17px] font-bold">{missing.length > 0 ? `足りないカード ${missing.length} 種` : "コンプリート"}</h3>
+          <h3 className="whitespace-nowrap text-[17px] font-bold">{missing.length > 0 ? `足りないカード ${missing.length} 種` : "コンプリート"}</h3>
           <button
             type="button"
             onClick={() => setCounts(INITIAL)}
-            className={cn("rounded-full border border-[#C9C5EC] px-3.5 py-1.5 text-[14px] font-medium text-[#4338C2] hover:bg-[#F1F0FA]", !changed && "invisible")}
+            className={cn("shrink-0 rounded-full border border-[#C9C5EC] px-3.5 py-1.5 text-[14px] font-medium text-[#4338C2] hover:bg-[#F1F0FA]", !changed && "invisible")}
           >
-            はじめに戻す
+            元に戻す
           </button>
         </div>
         {missing.length > 0 ? (

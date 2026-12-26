@@ -180,7 +180,7 @@ export default function ToretaPage() {
         </Section>
 
         <Section>
-          <Title phrases={["URL を貼るだけ。", "一覧は Toreta が", "作ります。"]}>作品ごとの専用アプリではありません。公式サイトのカードリストから、集めているシリーズの一覧を作ります。</Title>
+          <Title phrases={["URL を貼るだけ。", "一覧は Toreta が作ります。"]}>作品ごとの専用アプリではありません。公式サイトのカードリストから、集めているシリーズの一覧を作ります。</Title>
           <ImportFlow />
           <p className="text-[15px] leading-[1.8] text-neutral-600">サイトのつくりによっては、取り込めないこともあります。</p>
         </Section>
@@ -224,7 +224,7 @@ export default function ToretaPage() {
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="flex flex-col justify-between gap-10 rounded-[32px] bg-white p-6 sm:p-10">
               <PanelText title="ホーム画面とロック画面に">収集率と、「ねらい」のカードがいくつそろったかを、シリーズごとに置けます。</PanelText>
-              <div className={cn("rounded-[24px] px-4 py-10 sm:px-6", NIGHT)}>
+              <div className={cn("flex flex-1 items-center justify-center rounded-[24px] px-4 py-10 sm:px-6", NIGHT)}>
                 <Widgets />
               </div>
             </div>
@@ -254,7 +254,7 @@ export default function ToretaPage() {
         </Section>
 
         <Section>
-          <Title phrases={["記録は、", "あなたの端末と", "iCloud に。"]} center>
+          <Title phrases={["記録は、", "あなたの端末と iCloud に。"]} center>
             アカウントも、開発者のサーバーもありません。記録が開発者に送られることはなく、広告やアクセス解析の SDK も入っていません。
           </Title>
           <DataFlow
@@ -271,7 +271,7 @@ export default function ToretaPage() {
 
         <Section className="bg-[#E9E7F8]" inner="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2">
           <Title phrases={["記録は無料。", "Plus は買い切り。"]}>
-            取り込みも、記録も、カメラでの読み取りも無料です。Toreta Plus にすると、カードの絵からシリーズの色を作ったり、デッキを 4 個、5 個と増やしたりできます。
+            取り込みも、記録も、カメラでの読み取りも無料です。Toreta Plus にすると、カードの絵からシリーズの色を作れて、デッキも好きなだけ増やせます。
           </Title>
           <div className="flex flex-col gap-3">
             {[
@@ -304,7 +304,7 @@ export default function ToretaPage() {
         </Section>
 
         <section className={cn("overflow-hidden text-white", NIGHT)}>
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-10 px-6 pb-24 pt-20 text-center">
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-14 px-6 pb-24 pt-20 text-center sm:gap-20">
             <CardFan nos={[4, 6, 1, 8, 10, 3, 5]} className="w-full max-w-[560px] [&>*]:w-[22%] [&>*+*]:-ml-[7%]" />
             <h2 className="text-[clamp(30px,5vw,44px)] font-bold leading-[1.2] tracking-tight">
               <Phrases phrases={["次の 1 パックを、", "もっと楽しみに。"]} />
