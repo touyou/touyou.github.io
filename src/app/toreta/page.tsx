@@ -1,29 +1,27 @@
 import type { Metadata, Viewport } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { AppNav, AppPage, Band, Faq, type FaqItem, Heading, MakerNote, Phrases, PillLink, SafeAreaColor, type Screen, ScreenStrip, Tile } from "@/components/app-lp";
-import { dummyCards } from "@/components/toreta/dummy-cards";
-import { PhoneMockup } from "@/components/toreta/PhoneMockup";
+import { AppNav, AppPage, Faq, type FaqItem, MakerNote, Phrases, SafeAreaColor } from "@/components/app-lp";
+import { DataFlow } from "@/components/app-lp/DataFlow";
+import { MissingCards } from "@/components/toreta/MissingCards";
+import { ACCENT, CardFan, ImportFlow, ScanScene, Widgets } from "@/components/toreta/parts";
+import { SampleCard } from "@/components/toreta/SampleCard";
+import { sampleCard } from "@/components/toreta/sample-cards";
 import { ToretaIcon } from "@/components/toreta/ToretaIcon";
-import { TradingCard } from "@/components/toreta/TradingCard";
 import { appStoreLink } from "@/lib/app-store";
+import { cn } from "@/lib/utils";
 
 /**
  * Toreta（iOS アプリ）の紹介ページ。
- * 権利の都合で、実在するカードゲームの名前・カード画像・ロゴは載せない。画面の例は架空カードで描く。
+ * 権利の都合で、実在するカードゲームの名前・カード画像・ロゴは載せない。画面の写真も絵も架空カードで見せる。
  * 機能の説明はアプリの実装（Toreta リポジトリ）に合わせる。機能を変えたらここも直す。
+ * 色はストア画像と同じ、夜空の紺と画面のアクセントのインディゴを使う。
  */
 
 const SUPPORT_URL = "/toreta/support";
 const APP_STORE_URL = appStoreLink("https://apps.apple.com/jp/app/id6820005190", "lp-toreta");
-
-// 機能の説明の裏づけになる画面だけ。並びは上の機能の順（記録 → デッキ → そろい具合）
-const screens: Screen[] = [
-  { src: "/toreta/screens/ja-03-card-detail.webp", alt: "Toreta の画面：カードの詳細と持っている枚数", caption: "持っている枚数を数える" },
-  { src: "/toreta/screens/ja-05-deck.webp", alt: "Toreta の画面：デッキのカードと足りない枚数", caption: "デッキに足りない枚数" },
-  { src: "/toreta/screens/ja-02-collection.webp", alt: "Toreta の画面：カードの一覧と集まり具合", caption: "シリーズのそろい具合" },
-];
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
@@ -49,158 +47,9 @@ export const metadata: Metadata = {
   },
 };
 
-const ACCENT = "#2F6BF2";
-
-const steps = [
-  {
-    title: "URL を貼る",
-    body: "カードゲームの公式サイトでカードリストのページを開き、URL をコピーして Toreta に貼り付けます。",
-    visual: (
-      <div className="flex flex-col gap-2 text-xs">
-        <span className="text-neutral-500">公式カードリストの URL</span>
-        <span className="truncate rounded-lg bg-white px-2.5 py-2 font-mono text-[11px] ring-1 ring-black/5">https://example.com/cardlist/</span>
-        <span className="self-end rounded-full px-3 py-1 font-semibold text-white" style={{ background: ACCENT }}>
-          読み込む
-        </span>
-      </div>
-    ),
-  },
-  {
-    title: "自動で読み取る",
-    body: "ページの中からカードの番号・名前・画像・レアリティを見つけます。",
-    visual: (
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-xs">
-        {[
-          ["番号", "SC1-001"],
-          ["名前", dummyCards[0].name],
-          ["レアリティ", "N"],
-          ["画像", "card/SC1-001.png"],
-        ].map(([label, value]) => (
-          <div key={label} className="contents">
-            <dt className="text-neutral-500">{label}</dt>
-            <dd className="truncate font-medium">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    ),
-  },
-  {
-    title: "確かめて追加",
-    body: "最初の数枚で、正しく読み取れているかを確かめてから追加します。違っていたら、使う項目を選び直せます。",
-    visual: (
-      <div className="flex gap-2">
-        {dummyCards.slice(0, 3).map((card) => (
-          <TradingCard key={card.number} card={{ ...card, owned: 1 }} className="w-1/3" />
-        ))}
-      </div>
-    ),
-  },
-];
-
-const features: { title: string; body: ReactNode; visual?: ReactNode }[] = [
-  {
-    title: "タップで 1 枚ずつ記録",
-    body: "クイック追加モードでは、カードをタップするたびに所持枚数が 1 枚増えます。長押しで細かく調整できます。",
-    visual: (
-      <div className="relative w-16">
-        <TradingCard card={dummyCards[4]} />
-        <span className="absolute -bottom-1.5 -right-1.5 rounded-full bg-[#2F6BF2] px-1.5 text-[11px] font-bold leading-[18px] text-white ring-2 ring-[#F5F5F7]">×3</span>
-      </div>
-    ),
-  },
-  {
-    title: "ほしいカードに「ねらい」の印",
-    body: "印を付けたカードだけを一覧で見られます。足りないカードをまとめて「ねらい」に入れることもできます。",
-    visual: (
-      <div className="flex gap-2">
-        {[dummyCards[2], dummyCards[6]].map((card) => (
-          <div key={card.number} className="relative w-14">
-            <TradingCard card={{ ...card, owned: 0 }} />
-            <span className="absolute -bottom-1.5 -right-1.5 rounded-full bg-amber-400 px-1.5 text-[11px] leading-[18px] text-white ring-2 ring-[#F5F5F7]">★</span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    title: "カメラで番号を読み取る",
-    body: (
-      <>
-        手元のカードにカメラを向けると、カード番号を読み取って記録します。映像は保存せず、端末の外へも送りません。読み取りを安定させる部分は{" "}
-        <a href="https://github.com/touyou/ToreScan" target="_blank" rel="noreferrer" className="text-[#0066CC] hover:underline">
-          ToreScan
-        </a>{" "}
-        としてオープンソースで公開しています。
-      </>
-    ),
-    visual: (
-      <div className="relative flex h-24 w-40 items-center justify-center rounded-2xl bg-[#1d1d1f]">
-        {/* ファインダーの四隅 */}
-        <span className="absolute inset-3 rounded-lg border-2 border-dashed border-white/30" />
-        <span className="rounded-md bg-[#2F6BF2] px-2 py-1 font-mono text-sm font-bold text-white">SC1-004</span>
-      </div>
-    ),
-  },
-  {
-    title: "デッキを組む",
-    body: "持っているカードからデッキを作り、必要な枚数と足りない枚数を確かめられます。",
-    visual: (
-      <div className="flex w-44 flex-col gap-1.5 text-[11px]">
-        {[
-          [dummyCards[0].name, 2, 2],
-          [dummyCards[4].name, 1, 3],
-          [dummyCards[7].name, 2, 2],
-        ].map(([name, owned, need]) => (
-          <div key={String(name)} className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 ring-1 ring-black/5">
-            <span className="truncate">{name}</span>
-            <span className={Number(owned) < Number(need) ? "font-bold text-[#D93636]" : "text-neutral-500"}>
-              {owned}/{need}
-            </span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    title: "そろい具合を見る",
-    body: "弾ごと・レアリティごとに、何種のうち何種を持っているかを表示します。",
-    visual: (
-      <div className="flex w-44 flex-col gap-2 text-[11px]">
-        {[
-          ["N", 6, 6],
-          ["R", 3, 4],
-          ["SR", 1, 2],
-        ].map(([rarity, owned, total]) => (
-          <div key={rarity} className="flex items-center gap-2">
-            <span className="w-5 font-bold">{rarity}</span>
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-300">
-              <div className="h-full rounded-full bg-[#2F6BF2]" style={{ width: `${(Number(owned) / Number(total)) * 100}%` }} />
-            </div>
-            <span className="w-8 text-right tabular-nums text-neutral-500">
-              {owned}/{total}
-            </span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    title: "公式サイトに負担をかけない",
-    body: "読み込みは少しずつ行い、画像は端末に一時保存します。同じシリーズの更新は 10 分に 1 回までです。",
-    visual: (
-      <div className="flex items-baseline gap-1 text-neutral-900">
-        <span className="text-5xl font-bold tracking-tight">10</span>
-        <span className="text-sm font-semibold text-neutral-500">分に 1 回まで</span>
-      </div>
-    ),
-  },
-];
-
-const privacyPoints = [
-  ["アカウントはありません", "ログインも、開発者のサーバーもありません。記録は端末に保存され、開発者に送られることはありません。"],
-  ["トラッキングはしません", "広告やアクセス解析の SDK は入っていません。"],
-  ["公式サイトから直接読み込みます", "カードの情報と画像は、あなたの端末が読み込みます。開発者のサーバーは経由しません。"],
-];
+const NIGHT = "bg-[radial-gradient(ellipse_at_78%_20%,#4A3FC4_0%,transparent_55%),radial-gradient(ellipse_at_10%_95%,#6A2FA8_0%,transparent_50%),linear-gradient(180deg,#211C5E,#110F36)]";
+const LINK = "text-[#4338C2] underline-offset-4 hover:underline";
+const PANEL = "flex flex-col rounded-[32px] bg-[#F1F0FA]";
 
 const faq: FaqItem[] = [
   {
@@ -209,7 +58,23 @@ const faq: FaqItem[] = [
   },
   {
     q: "料金はかかりますか？",
-    a: "カードの記録・取り込み・カメラでの読み取りは無料です。Toreta Plus は買い切りで、定期的な支払いはありません。",
+    a: (
+      <>
+        カードの記録・取り込み・カメラでの読み取り・デッキ 3 個までは無料です。Toreta Plus は買い切りで、定期的な支払いはありません。価格は
+        <Link href="/legal" className={LINK}>
+          特定商取引法に基づく表記
+        </Link>
+        に載せています。
+      </>
+    ),
+  },
+  {
+    q: "公式サイトに負担はかかりませんか？",
+    a: "間隔を空けて少しずつ読み込み、同じシリーズの更新は 10 分に 1 回までにしています。",
+  },
+  {
+    q: "英語でも使えますか？",
+    a: "使えます。端末の言語が日本語以外のときは、アプリもウィジェットも英語で表示します。",
   },
   {
     q: "カードの公式とは関係がありますか？",
@@ -217,12 +82,48 @@ const faq: FaqItem[] = [
   },
 ];
 
-const plusFeatures = [
-  ["好きな色を使う", "用意された色のほかに、自由な色をアクセントにできます。"],
-  ["カードの絵から色を作る", "シリーズのカードの絵から、そのカードゲームに合う色を提案します。"],
-  ["デッキをいくつでも", "無料では 3 個まで。Plus ならデッキを好きなだけ作れます。"],
-  ["所持リストの書き出し", "所持枚数と「ねらい」を CSV で書き出して、表計算アプリなどで使えます。"],
-];
+function Section({ children, className, inner }: { children: ReactNode; className?: string; inner?: string }) {
+  return (
+    <section className={className}>
+      <div className={cn("mx-auto flex w-full max-w-5xl flex-col gap-12 px-6 py-20 sm:py-28", inner)}>{children}</div>
+    </section>
+  );
+}
+
+function Title({ phrases, children, center = false, dark = false }: { phrases: string[]; children?: ReactNode; center?: boolean; dark?: boolean }) {
+  return (
+    <div className={cn("flex max-w-3xl flex-col gap-4", center && "mx-auto items-center text-center")}>
+      <h2 className="text-[clamp(30px,5vw,48px)] font-bold leading-[1.2] tracking-[-0.015em] [font-feature-settings:'palt']">
+        <Phrases phrases={phrases} />
+      </h2>
+      {children && <p className={cn("text-[clamp(16px,2vw,19px)] leading-[1.8]", dark ? "text-white/80" : "text-neutral-600")}>{children}</p>}
+    </div>
+  );
+}
+
+function PanelText({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
+      <p className="text-[16px] leading-[1.8] text-neutral-600">{children}</p>
+    </div>
+  );
+}
+
+/** 端末の枠を焼き込んだ画面写真 */
+function Phone({ name, alt, className, priority = false }: { name: string; alt: string; className?: string; priority?: boolean }) {
+  return <Image src={`/toreta/screens/${name}.webp`} alt={alt} width={600} height={1224} priority={priority} className={cn("h-auto drop-shadow-[0_30px_40px_rgba(10,8,50,0.35)]", className)} />;
+}
+
+function StoreButton() {
+  return (
+    <a href={APP_STORE_URL} className="flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-[17px] font-semibold text-[#2C2496] transition-colors hover:bg-[#E9E7FB]">
+      App Store で入手
+    </a>
+  );
+}
+
+const NOTE = "無料（アプリ内課金あり）・iPhone・iPad・iOS\u00a027\u00a0以降";
 
 export default function ToretaPage() {
   return (
@@ -235,133 +136,189 @@ export default function ToretaPage() {
         <Link href="/toreta/privacy" className="hidden hover:text-neutral-900 sm:inline">
           プライバシー
         </Link>
-        <PillLink href={APP_STORE_URL} size="sm">
+        <a href={APP_STORE_URL} className="rounded-full bg-[#5146D9] px-3 py-1 text-[12px] font-semibold text-white transition-colors hover:bg-[#4338C2]">
           入手
-        </PillLink>
+        </a>
       </AppNav>
 
       <main id="main" tabIndex={-1} className="flex flex-col outline-none">
-        {/* ヒーロー */}
-        <section className="flex flex-col items-center gap-14 overflow-hidden px-6 pb-24 pt-16 text-center sm:pt-24">
-          <div className="flex flex-col items-center gap-6">
-            <ToretaIcon className="h-24 w-24 sm:h-28 sm:w-28" />
-            <div className="flex flex-col items-center gap-4">
-              <p className="text-xl font-semibold text-neutral-500">Toreta</p>
-              <h1 className="text-[clamp(30px,8vw,64px)] font-bold leading-[1.15] tracking-[-0.02em] [font-feature-settings:'palt']">
-                <Phrases phrases={["公式カードリストを、", "そのまま", "コレクション帳に。"]} />
-              </h1>
-              <p className="max-w-2xl text-[clamp(17px,2.2vw,21px)] leading-[1.7] text-neutral-600">
-                Toreta は、カードゲームの公式サイトにあるカードリストを取り込んで、持っているカードとほしいカードを記録する iPhone・iPad アプリです。
-              </p>
+        <section className={cn("overflow-hidden text-white", NIGHT)}>
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)] gap-12 px-6 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-8 lg:pt-24">
+            <div className="flex flex-col items-start gap-8 lg:pb-28">
+              <div className="flex items-center gap-3.5">
+                <ToretaIcon className="h-14 w-14" />
+                <p className="text-2xl font-bold">Toreta</p>
+              </div>
+              <div className="flex flex-col gap-5">
+                <h1 className="text-[clamp(35px,5.4vw,56px)] font-bold leading-[1.2] tracking-[-0.02em] [font-feature-settings:'palt']">
+                  <Phrases phrases={["公式カードリストを、", "そのまま", "コレクション帳に。"]} />
+                </h1>
+                <p className="max-w-[30em] text-[clamp(17px,1.8vw,19px)] leading-[1.8] text-white/85">
+                  カードゲームの公式サイトにあるカードリストの URL を貼ると、カードの一覧ができます。持っている枚数を記録していけば、あと何が足りないかもわかります。
+                </p>
+              </div>
+              <div className="flex flex-col items-start gap-4">
+                <StoreButton />
+                <p className="text-[14px] leading-[1.7] text-white/75">{NOTE}</p>
+              </div>
             </div>
-            <div className="flex flex-col items-center gap-3">
-              <PillLink href={APP_STORE_URL}>App Store で入手</PillLink>
-              <span className="text-[13px] text-neutral-500">無料（アプリ内課金あり）・iOS 27 以降</span>
-            </div>
-          </div>
-          <div className="flex flex-col items-center gap-4">
-            <div className="relative w-full max-w-[280px]">
-              {/* アイコンと同じく、2 枚のカードを傾けて重ねる */}
-              <TradingCard
-                card={dummyCards[5]}
-                size="lg"
-                decorative
-                className="absolute -left-36 top-20 hidden w-44 -rotate-[14deg] opacity-90 shadow-lg md:flex"
-              />
-              <TradingCard
-                card={dummyCards[1]}
-                size="lg"
-                decorative
-                className="absolute -right-32 bottom-24 hidden w-40 rotate-[9deg] shadow-lg md:flex"
-              />
-              <PhoneMockup className="relative w-full text-left" />
+            <div className="relative h-[470px] sm:h-[600px] lg:h-auto lg:min-h-[620px]">
+              <SampleCard card={sampleCard(8)} className="absolute left-0 top-[96px] w-[34%] max-w-[170px] -rotate-[14deg] sm:left-[14%] lg:-left-2" />
+              <SampleCard card={sampleCard(6)} className="absolute left-[2%] top-[270px] w-[32%] max-w-[160px] -rotate-6 sm:left-[16%] lg:left-0 lg:top-[330px]" />
+              <SampleCard card={sampleCard(10)} className="absolute right-0 top-[40px] w-[32%] max-w-[160px] rotate-12 sm:right-[14%] lg:-right-6" />
+              <SampleCard card={sampleCard(5)} className="absolute right-[1%] top-[250px] w-[34%] max-w-[170px] rotate-6 sm:right-[15%] lg:-right-4 lg:top-[320px]" />
+              <Phone name="ja-02-collection" alt="Toreta のコレクションの画面。36 種のうち 25 種を持っていて、まだ持っていないカードは灰色で並ぶ" priority className="absolute left-1/2 top-0 w-[256px] -translate-x-1/2 sm:w-[310px]" />
             </div>
           </div>
         </section>
 
-        <Band tone="gray">
-          <Heading title={["URL を貼るだけ。", "一覧は Toreta が", "作ります。"]}>
-            作品ごとの専用アプリではありません。公式サイトのカードリストを読み取って、そのたびに一覧を作ります。
-          </Heading>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {steps.map((step, i) => (
-              <li key={step.title} className="flex">
-                <Tile
-                  title={`${i + 1}. ${step.title}`}
-                  body={step.body}
-                  className="w-full bg-white"
-                >
-                  <div className="w-full rounded-2xl bg-[#F5F5F7] p-4">{step.visual}</div>
-                </Tile>
-              </li>
-            ))}
-          </ol>
-          <p className="text-center text-sm text-neutral-500">サイトのつくりによっては、取り込めないこともあります。</p>
-        </Band>
+        <Section className="bg-[#E9E7F8]">
+          <Title phrases={["足りないカードが、", "ひと目でわかる。"]}>
+            持っているカードは色つき、まだのカードは灰色で並びます。カードを押すと、アプリの「クイック追加」と同じように 1 枚ずつ増えます。
+          </Title>
+          <MissingCards />
+        </Section>
 
-        <Band>
-          <Heading title={["持っている枚数も、", "足りないカードも、", "すぐわかる。"]} />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature) => (
-              <Tile key={feature.title} title={feature.title} body={feature.body}>
-                {/* 図の高さをそろえて、並びの中で上下にずれないようにする */}
-                <div className="flex h-28 items-center justify-center">{feature.visual}</div>
-              </Tile>
+        <Section>
+          <Title phrases={["URL を貼るだけ。", "一覧は Toreta が作ります。"]}>作品ごとの専用アプリではありません。公式サイトのカードリストから、集めているシリーズの一覧を作ります。</Title>
+          <ImportFlow />
+          <p className="text-[15px] leading-[1.8] text-neutral-600">サイトのつくりによっては、取り込めないこともあります。</p>
+        </Section>
+
+        <Section className={cn("overflow-hidden text-white", NIGHT)} inner="grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-2">
+          <div className="flex flex-col gap-6">
+            <Title phrases={["パックを開けたら、", "カメラにかざす。"]} dark>
+              カード番号を読み取って、一覧の中から見つけます。「自動追加」にすると、次々にかざすだけで記録できます。
+            </Title>
+            <p className="text-[15px] leading-[1.8] text-white/75">
+              映像は保存せず、端末の外へも送りません。読み取りを安定させる部分は{" "}
+              <a href="https://github.com/touyou/ToreScan" target="_blank" rel="noreferrer" className="text-white underline underline-offset-4">
+                ToreScan
+              </a>{" "}
+              としてオープンソースで公開しています。
+            </p>
+          </div>
+          <ScanScene />
+        </Section>
+
+        <Section>
+          <Title phrases={["デッキを組むときも、", "交換するときも。"]} />
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
+            <div className={cn(PANEL, "gap-10 overflow-hidden p-6 pb-0 sm:p-10 sm:pb-0")}>
+              <PanelText title="デッキに、あと何枚">必要な枚数と持っている枚数を並べて、足りない分を出します。足りないカードは、まとめて「ねらい」に入れられます。</PanelText>
+              <div className="mt-auto flex h-[400px] justify-center sm:h-[440px]">
+                <Phone name="ja-05-deck" alt="Toreta のデッキの画面。18 枚のうち 10 枚がそろい、足りないカードに「あと 3 枚」と出ている" className="w-[270px] self-start sm:w-[300px]" />
+              </div>
+            </div>
+            <div className={cn(PANEL, "gap-10 overflow-hidden p-6 pb-0 sm:p-10 sm:pb-0")}>
+              <PanelText title="ゆずる・もとめるのリスト">余っているカードと探しているカードを、所持枚数から選び出します。画像やテキストにして送れます。</PanelText>
+              <div className="mt-auto flex h-[400px] justify-center sm:h-[440px]">
+                <Phone name="ja-04-trade" alt="Toreta のトレードの画面。ゆずれるカードと枚数が並んでいる" className="w-[270px] self-start sm:w-[300px]" />
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        <Section className="bg-[#E9E7F8]">
+          <Title phrases={["アプリを開かなくても、", "いまの収集率。"]} />
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <div className="flex flex-col justify-between gap-10 rounded-[32px] bg-white p-6 sm:p-10">
+              <PanelText title="ホーム画面とロック画面に">収集率と、「ねらい」のカードがいくつそろったかを、シリーズごとに置けます。</PanelText>
+              <div className={cn("flex flex-1 items-center justify-center rounded-[24px] px-3 py-10 sm:px-6", NIGHT)}>
+                <Widgets />
+              </div>
+            </div>
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+              <div className="flex flex-col justify-between gap-8 rounded-[32px] bg-white p-6 sm:p-10">
+                <PanelText title="Siri に聞く">収集率や、デッキに足りないカードを答えます。</PanelText>
+                <ul className="flex flex-col items-end gap-2.5">
+                  {["Toreta で収集率を調べる", "Toreta でデッキに足りないカードを調べる"].map((phrase) => (
+                    <li key={phrase} className="rounded-[20px] rounded-br-md bg-[#5146D9] px-4 py-2.5 text-[15px] font-semibold leading-[1.6] text-white">
+                      {phrase}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-col justify-between gap-8 rounded-[32px] bg-white p-6 sm:p-10">
+                <PanelText title="Spotlight で探す">カードの名前や番号で検索して、そのまま開けます。</PanelText>
+                <div aria-hidden className="flex items-center gap-3 rounded-2xl bg-[#F1F0FA] p-3">
+                  <SampleCard card={sampleCard(3)} className="w-9 shrink-0" />
+                  <span className="flex flex-col leading-snug">
+                    <span className="text-[16px] font-bold">{sampleCard(3).name}</span>
+                    <span className="text-[13px] tabular-nums text-neutral-600">{sampleCard(3).number}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        <Section>
+          <Title phrases={["記録は、", "あなたの端末と\u00a0", "iCloud に。"]} center>
+            アカウントも、開発者のサーバーもありません。記録が開発者に送られることはなく、広告やアクセス解析の SDK も入っていません。
+          </Title>
+          <DataFlow
+            sourcesLabel="カードの情報と画像"
+            sources={["公式サイト"]}
+            device="あなたの端末"
+            deviceBody="カードの読み取りも、記録もここで"
+            cloud="あなたの iCloud"
+            cloudBody="シリーズ・枚数・ねらい・デッキを、ほかの端末と同期"
+            colors={{ strong: ACCENT, soft: "#F1F0FA", line: "#C9C5EC" }}
+          />
+          <p className="text-center text-[15px] leading-[1.8] text-neutral-600">iCloud での同期は、設定アプリの「Apple アカウント」›「iCloud」からオフにできます。</p>
+        </Section>
+
+        <Section className="bg-[#E9E7F8]" inner="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2">
+          <Title phrases={["記録は無料。", "Plus は買い切り。"]}>
+            取り込みも、記録も、カメラでの読み取りも無料です。Toreta Plus にすると、カードの絵からシリーズの色を作れて、デッキも好きなだけ増やせます。
+          </Title>
+          <div className="flex flex-col gap-3">
+            {[
+              { no: 8, title: "第1弾「はじまりの星」", color: "#A8478F", width: "69%" },
+              { no: 6, title: "第2弾「ふたつの月」", color: "#1F7FB8", width: "40%" },
+              { no: 10, title: "スターターデッキ「森の守り手」", color: "#2F7D3A", width: "100%" },
+            ].map((row) => (
+              <div key={row.no} aria-hidden className="flex items-center gap-4 rounded-[24px] bg-white p-4">
+                <SampleCard card={sampleCard(row.no)} className="w-12 shrink-0" />
+                <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+                  <span className="text-[16px] font-bold leading-snug">{row.title}</span>
+                  <span className="h-2 overflow-hidden rounded-full bg-black/10">
+                    <span className="block h-full rounded-full" style={{ width: row.width, background: row.color }} />
+                  </span>
+                </div>
+              </div>
             ))}
           </div>
-          <ScreenStrip screens={screens} label="Toreta の画面" />
-        </Band>
+        </Section>
 
-        <Band tone="gray">
-          <Heading title={["記録は、", "あなたの iPhone の", "中だけに。"]} />
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {privacyPoints.map(([title, body]) => (
-              <li key={title} className="flex">
-                <Tile title={title} body={body} className="w-full bg-white" />
-              </li>
-            ))}
-          </ul>
-          <Link href="/toreta/privacy" className="self-center text-[15px] text-[#0066CC] hover:underline">
-            プライバシーポリシー ›
-          </Link>
-        </Band>
+        <Section>
+          <Title phrases={["集めはじめる前に、", "よく聞かれること。"]} center />
+          <Faq items={faq} moreHref={SUPPORT_URL} accentClassName={LINK} />
+        </Section>
 
-        <Band>
-          <Heading title={["Toreta Plus"]}>
-            カードの記録・取り込み・カメラでの読み取りは無料で使えます。Toreta Plus は買い切りで、同じ Apple アカウントのデバイスすべてで使えます。定期的な支払いはありません。
-          </Heading>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {plusFeatures.map(([title, body]) => (
-              <li key={title} className="flex">
-                <Tile title={title} body={body} className="w-full" />
-              </li>
-            ))}
-          </ul>
-        </Band>
-
-        <Band tone="gray">
-          <Heading title={["集めはじめる前に、", "よく聞かれること。"]} />
-          <Faq items={faq} moreHref={SUPPORT_URL} />
-        </Band>
-
-        <Band>
-          <MakerNote contactHref={SUPPORT_URL}>
+        <Section className="border-t border-black/5">
+          <MakerNote contactHref={SUPPORT_URL} accentClassName={LINK}>
             個人で作っているアプリです。うまく取り込めないカードリストがあれば、その URL を送ってください。読み取れるように対応を検討します。
           </MakerNote>
-        </Band>
+        </Section>
 
-        <section className="flex flex-col items-center gap-6 bg-[#F5F5F7] px-6 py-24 text-center">
-          <ToretaIcon className="h-20 w-20" />
-          <h2 className="text-[clamp(28px,5vw,40px)] font-bold tracking-tight">
-            <Phrases phrases={["次の 1 パックを、", "もっと楽しみに。"]} />
-          </h2>
-          <PillLink href={APP_STORE_URL}>App Store で入手</PillLink>
-          <span className="text-[13px] text-neutral-500">無料（アプリ内課金あり）・iOS 27 以降</span>
+        <section className={cn("overflow-hidden text-white", NIGHT)}>
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-14 px-6 pb-24 pt-20 text-center sm:gap-20">
+            <CardFan nos={[4, 6, 1, 8, 10, 3, 5]} className="w-full max-w-[560px] [&>*]:w-[22%] [&>*+*]:-ml-[7%]" />
+            <h2 className="text-[clamp(30px,5vw,44px)] font-bold leading-[1.2] tracking-tight">
+              <Phrases phrases={["次の 1 パックを、", "もっと楽しみに。"]} />
+            </h2>
+            <div className="flex flex-col items-center gap-4">
+              <StoreButton />
+              <p className="text-[14px] leading-[1.7] text-white/75">{NOTE}</p>
+            </div>
+          </div>
         </section>
       </main>
 
       <footer className="bg-[#F5F5F7]">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 border-t border-black/10 px-6 py-8 text-xs leading-[1.8] text-neutral-500">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-6 py-8 text-xs leading-[1.8] text-neutral-500">
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/toreta/support" className="hover:text-neutral-900">
               サポート
@@ -383,7 +340,7 @@ export default function ToretaPage() {
             Toreta は個人が開発しているアプリで、各カードゲームの公式とは関係ありません。カードの名称・画像などの権利は、それぞれの権利者に帰属します。カードの情報と画像はアプリに含まれておらず、利用者が入力した公式サイトから、利用者の端末が読み込んで表示します。
           </p>
           <p>このページの画面やカードは説明のためのイメージで、カードはすべて架空のものです。</p>
-          <p>Apple、iPhone、App Store は Apple Inc. の商標です。</p>
+          <p>Apple、iPhone、iPad、Siri、Spotlight、iCloud、App Store は Apple Inc. の商標です。</p>
           <p>© 2026 touyou</p>
         </div>
       </footer>

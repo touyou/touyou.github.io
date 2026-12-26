@@ -3,11 +3,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { AppNav, AppPage, Faq, type FaqItem, type Lang, MakerNote, SafeAreaColor } from "@/components/app-lp";
+import { DataFlow } from "@/components/app-lp/DataFlow";
 import { cn } from "@/lib/utils";
 
 import { CvssDemo, type CvssDemoCopy } from "./CvssDemo";
 import type { Severity } from "./cvss";
-import { CalendarChip, DataFlow, DeadlineBars, StatusFlow, VulnerabilityCard, type VulnerabilityRow } from "./parts";
+import { CalendarChip, DeadlineBars, StatusFlow, VulnerabilityCard, type VulnerabilityRow } from "./parts";
 import { PatchdayIcon } from "./PatchdayIcon";
 
 /**
@@ -41,7 +42,7 @@ export type PatchdayCopy = {
   progress: { title: string[]; body: string; steps: string[]; outside: string; phone: Shot };
   learn: { title: string[]; body: string; demo: CvssDemoCopy };
   anywhere: { title: string[]; wide: { title: string; body: string }; tiles: { title: string; body: string; visual: ReactNode }[] };
-  privacy: { title: string[]; body: string; flow: Parameters<typeof DataFlow>[0]; sources: string };
+  privacy: { title: string[]; body: string; flow: Omit<Parameters<typeof DataFlow>[0], "colors">; sources: string };
   faq: { title: string[]; items: FaqItem[] };
   maker: string;
   closing: { title: string[]; note: string };
@@ -268,7 +269,7 @@ export function PatchdayLp({ copy }: { copy: PatchdayCopy }) {
           <SectionTitle title={copy.privacy.title} lang={lang} align="center">
             {copy.privacy.body}
           </SectionTitle>
-          <DataFlow {...copy.privacy.flow} />
+          <DataFlow {...copy.privacy.flow} colors={{ strong: "#127C91", soft: "#EAF5F7", line: "#BFD5DB" }} />
           <p className="mx-auto max-w-4xl text-center text-[13px] leading-[1.8] text-neutral-600">{copy.privacy.sources}</p>
         </Section>
 
