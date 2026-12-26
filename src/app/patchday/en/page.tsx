@@ -1,85 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import Image from "next/image";
-import Link from "next/link";
 
-import {
-  AppNav,
-  AppPage,
-  Band,
-  Faq,
-  type FaqItem,
-  Heading,
-  MakerNote,
-  PillLink,
-  SafeAreaColor,
-  type Screen,
-  ScreenStrip,
-  Tile,
-} from "@/components/app-lp";
-import { PatchdayIcon } from "@/components/patchday/PatchdayIcon";
+import { type PatchdayCopy, PatchdayLp } from "@/components/patchday/lp";
 import { appStoreLink } from "@/lib/app-store";
 
 /**
  * Patchday の英語の紹介ページ。文言は App Store の英語の説明文（Patchday リポジトリの docs/app-store/listing.md の English）に合わせる。
- * 機能を変えたら日本語のページと一緒に直す。
+ * 骨組みは components/patchday/lp.tsx。機能を変えたら日本語のページと一緒に直す。
  */
-
-const SUPPORT_URL = "/patchday/support";
 const APP_STORE_BASE = "https://apps.apple.com/us/app/id6831397385";
-const APP_STORE_URL = appStoreLink(APP_STORE_BASE, "lp-patchday-en");
-const MAC_APP_STORE_URL = appStoreLink(APP_STORE_BASE, "lp-patchday-en-mac", { platform: "mac" });
-
-const screens: Screen[] = [
-  { src: "/patchday/screens/en-02-deadlines.webp", alt: "Patchday screen: deadlines", caption: "Soonest deadline first" },
-  { src: "/patchday/screens/en-03-detail.webp", alt: "Patchday screen: a vulnerability with its CSIRT progress", caption: "Your team's progress" },
-  { src: "/patchday/screens/en-04-new.webp", alt: "Patchday screen: new vulnerabilities", caption: "New for your products" },
-];
-
-const features = [
-  {
-    title: "A calendar of deadlines",
-    body: "KEV entries use CISA's due date. JVN entries count days from publication by severity: Critical 7, High 14, Medium 30, Low 90, all adjustable.",
-  },
-  {
-    title: "Only what matters",
-    body: "Watch vendors or products, mute what doesn't apply right from a vulnerability's detail, and filter by severity, source and product type.",
-  },
-  {
-    title: "Your team's progress",
-    body: "Not Started, Announced, Discussed, Done or Not Applicable, with dated notes. Synced through your iCloud across iPhone, iPad and Mac.",
-  },
-  {
-    title: "Desktop apps and Apple's OSes too",
-    body: "iOS, macOS, Xcode, Chrome, Firefox, Acrobat Reader, Java, Node.js, Git, curl, OpenSSL and more from the NVD, grouped per product per day.",
-  },
-  {
-    title: "Planned releases on the same calendar",
-    body: "Node.js security release pre-announcements, Microsoft Patch Tuesday and Oracle Critical Patch Updates, marked separately from deadlines.",
-  },
-  {
-    title: "Widgets and Shortcuts",
-    body: "This week's count on your Home Screen and Lock Screen. Ask Siri “What's due this week in Patchday”, or record progress and add notes from Shortcuts.",
-  },
-];
-
-const faq: FaqItem[] = [
-  {
-    q: "How are deadlines decided?",
-    a: "CISA KEV entries use the due date CISA publishes. JVN and NVD entries count days from publication by severity. Both can be matched to your own policy in Settings › Deadline Rules.",
-  },
-  {
-    q: "Won't it fill up with products I don't use?",
-    a: "Mute a product or vendor from a vulnerability's detail. Watch the ones you care about, and only those show up.",
-  },
-  {
-    q: "Does my progress sync to my other devices?",
-    a: "Progress and notes sync through iCloud across the iPhone, iPad and Mac signed in to the same Apple Account. Watch and mute settings stay on each device.",
-  },
-  {
-    q: "Is it only for Japanese teams?",
-    a: "No. CISA KEV and the NVD are global, and the app is available in English. JVN adds the advisories published in Japan.",
-  },
-];
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
@@ -105,107 +33,164 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PatchdayEnglishPage() {
-  return (
-    <AppPage lang="en">
-      <SafeAreaColor top="#ffffff" bottom="#F5F5F7" />
-      <AppNav icon={<PatchdayIcon className="h-6 w-6 shadow-none" alt="Patchday icon" />} name="Patchday" home="/patchday/en">
-        <Link href="/patchday" lang="ja" hrefLang="ja" className="hover:text-neutral-900">
-          日本語
-        </Link>
-        <PillLink href={APP_STORE_URL} size="sm">
-          Get
-        </PillLink>
-      </AppNav>
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Band className="items-center text-center">
-          <PatchdayIcon className="h-28 w-28" alt="Patchday icon" />
-          <h1 className="max-w-3xl text-[clamp(36px,7vw,64px)] font-bold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]">
-            Vulnerability deadlines, in your team&apos;s hands.
-          </h1>
-          <p className="max-w-2xl text-[clamp(17px,2.2vw,21px)] leading-[1.6] text-neutral-600">
-            See CISA KEV, JVN and NVD vulnerabilities on a deadline calendar. Watch only the products you care about, and record what you announced and discussed.
-          </p>
-          <PillLink href={APP_STORE_URL}>Download on the App Store</PillLink>
-          <p className="text-sm text-neutral-500">
-            For iPhone, iPad and Mac (
-            <a href={MAC_APP_STORE_URL} className="text-[#0066CC] underline-offset-4 hover:underline">
-              View in the Mac App Store
-            </a>
-            ).
-          </p>
-        </Band>
-        <section className="pb-24">
-          <ScreenStrip screens={screens} label="Patchday screens" />
-        </section>
-        <Band tone="gray">
-          <Heading title={["What to look at,", "in deadline order."]} />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {features.map((feature) => (
-              <Tile key={feature.title} title={feature.title} body={feature.body} className="bg-white" />
+const copy: PatchdayCopy = {
+  lang: "en",
+  home: "/patchday/en",
+  iconAlt: "Patchday icon",
+  appStore: appStoreLink(APP_STORE_BASE, "lp-patchday-en"),
+  macAppStore: appStoreLink(APP_STORE_BASE, "lp-patchday-en-mac", { platform: "mac" }),
+  nav: { links: [{ href: "/patchday", label: "日本語", lang: "ja" }], get: "Get" },
+  buttons: { appStore: "Download on the App Store", macAppStore: "Mac App Store" },
+  hero: {
+    title: ["Vulnerability deadlines,", "in your team’s hands."],
+    body: "A calendar that puts each vulnerability on the day it has to be fixed. Keep only the products you use, and record what your team announced and discussed.",
+    note: "Free. For iPhone, iPad and Mac (iOS 27, iPadOS 27, macOS 27 or later)",
+    mac: { src: "/patchday/mac-calendar-en.jpg", alt: "Patchday on Mac, with product names on the days their fixes are due in November" },
+    phone: { src: "/patchday/screens/en-01-calendar.webp", alt: "The Patchday calendar on iPhone" },
+  },
+  deadlines: {
+    title: ["What to fix,", "and by when."],
+    body: "Each source gets its own deadline rule, and everything lands on one calendar.",
+    exploited: {
+      title: "Known to be exploited",
+      body: "Entries in CISA KEV use the due date CISA publishes.",
+      row: { label: "Exploited", cve: "CVE-2026-88779", date: "Wed, Oct 7", overdue: true, title: "Citrix NetScaler", vendor: "Added to KEV Oct 4" },
+    },
+    published: {
+      title: "Newly published",
+      body: "Entries from the NVD and Japan’s JVN count days from publication, by severity.",
+      severity: { critical: "Critical", high: "High", medium: "Medium", low: "Low" },
+      days: (days) => `${days} days`,
+    },
+    releases: {
+      title: "Updates on the way",
+      body: "Planned releases appear on the same calendar, marked separately from deadlines.",
+      items: ["Node.js security releases", "Microsoft Patch Tuesday", "Oracle Critical Patch Updates"],
+    },
+    note: "Match the number of days to your own policy in Settings › Deadline Rules.",
+  },
+  watch: {
+    title: ["Keep only", "the products you use."],
+    body: "Watch a product or vendor and only those show up. Mute what doesn’t apply, right from a vulnerability’s detail.",
+    productsLabel: "Followed in the NVD, on top of KEV and JVN (a selection)",
+    products: ["Chrome", "Firefox", "Acrobat Reader", "Java", "iOS", "macOS", "Xcode", "Node.js", "Git", "curl", "OpenSSL"],
+    groupTitle: "155 vulnerabilities, one row",
+    groupBody: "Products that publish dozens a day are grouped by product and day.",
+    row: { label: "Critical", cve: "CVE-2026-120931 +154", date: "Tue, Nov 10", title: "Google Chrome: 155 vulnerabilities", vendor: "Google · Chrome" },
+    phone: { src: "/patchday/screens/en-04-new.webp", alt: "The list of new vulnerabilities in Patchday" },
+  },
+  progress: {
+    title: ["Who knows,", "and what was decided."],
+    body: "Pick a status for each vulnerability and add dated notes. Your records sync through iCloud across iPhone, iPad and Mac.",
+    steps: ["Not Started", "Announced", "Discussed", "Done"],
+    outside: "Not Applicable",
+    phone: { src: "/patchday/screens/en-03-detail.webp", alt: "A vulnerability in Patchday, marked Announced, with a dated note" },
+  },
+  learn: {
+    title: ["Learn to read", "the severity."],
+    body: "The Learn tab has five lessons on reading advisories. Change the conditions of an attack and watch the severity move.",
+    demo: {
+      label: "Change the conditions to see the severity move",
+      metrics: {
+        vector: {
+          name: "Where can it be attacked from?",
+          options: [
+            { value: "network", label: "The network" },
+            { value: "local", label: "Only locally" },
+          ],
+        },
+        privileges: {
+          name: "Admin rights",
+          options: [
+            { value: "none", label: "Not needed" },
+            { value: "high", label: "Needed" },
+          ],
+        },
+        interaction: {
+          name: "A user’s action",
+          options: [
+            { value: "none", label: "Not needed" },
+            { value: "required", label: "Needed" },
+          ],
+        },
+      },
+      score: "CVSS score",
+      severity: { critical: "Critical", high: "High", medium: "Medium", low: "Low" },
+      deadline: "Deadline",
+      days: "{n} days",
+      note: "A sample made for this page. Uses the CVSS v3.1 formula with the impact set to its highest.",
+    },
+  },
+  anywhere: {
+    title: ["At your desk,", "or away from it."],
+    wide: { title: "Details beside the calendar", body: "On Mac, on iPad in landscape and on an unfolded iPhone Duo, the selected vulnerability opens on the right." },
+    tiles: [
+      {
+        title: "Ask Siri about this week",
+        body: "Siri answers with the deadlines coming up. Home Screen and Lock Screen widgets show this week’s count and the next deadline.",
+        visual: <p className="self-end rounded-[22px] rounded-br-md bg-[#127C91] px-5 py-3 text-[16px] font-semibold text-white">What’s due this week in Patchday</p>,
+      },
+      {
+        title: "Record from Shortcuts",
+        body: "Build your own routine for the work around a deadline.",
+        visual: (
+          <ul className="flex flex-wrap gap-2">
+            {["Record progress", "Add a note", "Watch or mute"].map((action) => (
+              <li key={action} className="rounded-full bg-white px-3.5 py-1.5 text-[15px] font-medium">
+                {action}
+              </li>
             ))}
-          </div>
-        </Band>
-        <Band>
-          <Heading title={["The calendar,", "with details beside it."]}>
-            Tabs on iPhone. On iPad in landscape, on Mac and on an unfolded iPhone Duo, the calendar takes the room and the selected vulnerability opens on the right.
-          </Heading>
-          <div className="mx-auto w-full max-w-[760px] overflow-hidden rounded-[14px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.4)] ring-1 ring-black/5">
-            <Image src="/patchday/mac-calendar-en.jpg" alt="Patchday's calendar and detail on Mac" width={1600} height={994} className="w-full" />
-          </div>
-        </Band>
-        <Band tone="gray">
-          <Heading title={["No server.", "No account."]}>
-            Patchday only connects to CISA, JVN, the NVD and the Node.js release feed. Your records are stored in your own iCloud and are never sent to the developer.
-          </Heading>
-          <p className="text-center text-sm text-neutral-500">
-            Sources: CISA Known Exploited Vulnerabilities Catalog / JVN and JVN iPedia (IPA, JPCERT/CC) / NIST National Vulnerability Database / Node.js Security Releases. This product uses data
-            from the NVD API but is not endorsed or certified by the NVD. Patchday is an independent app and is not affiliated with CISA, IPA, JPCERT/CC, NIST or the OpenJS Foundation.
-          </p>
-        </Band>
-        <Band>
-          <Heading title={["Before you roll it out."]} />
-          <Faq items={faq} moreHref={SUPPORT_URL} lang="en" />
-        </Band>
-        <Band tone="gray">
-          <MakerNote contactHref={SUPPORT_URL} lang="en">
-            Patchday is made by one person in Japan. If your team uses different deadline rules, or there is a product you want followed, please let me know.
-          </MakerNote>
-        </Band>
-        <section className="flex flex-col items-center gap-6 px-6 py-24 text-center">
-          <PatchdayIcon className="h-20 w-20" alt="Patchday icon" />
-          <h2 className="text-[clamp(28px,5vw,40px)] font-bold tracking-tight">Meet the next deadline, calmly.</h2>
-          <PillLink href={APP_STORE_URL}>Download on the App Store</PillLink>
-          <span className="text-[13px] text-neutral-500">
-            iOS 27, iPadOS 27, macOS 27 or later (
-            <a href={MAC_APP_STORE_URL} className="text-[#0066CC] underline-offset-4 hover:underline">
-              Mac App Store
-            </a>
-            )
-          </span>
-        </section>
-      </main>
-      <footer className="bg-[#F5F5F7]">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 border-t border-black/10 px-6 py-8 text-xs leading-[1.8] text-neutral-500">
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link href={SUPPORT_URL} className="hover:text-neutral-900">
-              Support
-            </Link>
-            <Link href="/patchday/privacy" className="hover:text-neutral-900">
-              Privacy Policy
-            </Link>
-            <Link href="/press" className="hover:text-neutral-900">
-              Press kit
-            </Link>
-            <Link href="/" className="hover:text-neutral-900">
-              touyou.dev
-            </Link>
-          </div>
-          <p>Screens are examples. The vulnerabilities shown change as the sources update. The support and privacy pages are in Japanese.</p>
-          <p>Apple, iPhone, iPad, Mac, Siri, iCloud and App Store are trademarks of Apple Inc.</p>
-          <p>© 2026 touyou</p>
-        </div>
-      </footer>
-    </AppPage>
-  );
+          </ul>
+        ),
+      },
+    ],
+  },
+  privacy: {
+    title: ["No server.", "No account."],
+    body: "Your device fetches from the sources directly. Your records are never sent to the developer.",
+    flow: {
+      sourcesLabel: "Sources",
+      sources: ["CISA", "JVN", "NVD", "Node.js"],
+      device: "Your device",
+      deviceBody: "Works out the deadlines",
+      cloud: "Your iCloud",
+      cloudBody: "Syncs only progress and notes",
+    },
+    sources:
+      "Sources: CISA Known Exploited Vulnerabilities Catalog / JVN and JVN iPedia (IPA, JPCERT/CC) / NIST National Vulnerability Database / Node.js Security Releases. This product uses data from the NVD API but is not endorsed or certified by the NVD. Patchday is an independent app and is not affiliated with CISA, IPA, JPCERT/CC, NIST or the OpenJS Foundation.",
+  },
+  faq: {
+    title: ["Before you roll it out."],
+    items: [
+      { q: "Does it cost anything?", a: "No. Every feature is free. If you like it, you can support development from inside the app. Supporting doesn’t change what the app can do." },
+      {
+        q: "Can I use our own policy instead of CISA’s due dates?",
+        a: "Yes. Switch it in Settings › Deadline Rules, and KEV entries count as Critical, since they are known to be exploited.",
+      },
+      {
+        q: "Does my progress sync to my other devices?",
+        a: "Progress and notes sync through iCloud across the iPhone, iPad and Mac signed in to the same Apple Account. Watch and mute settings stay on each device.",
+      },
+      { q: "Is it only for Japanese teams?", a: "No. CISA KEV and the NVD are global, and the app is available in English. JVN adds the advisories published in Japan." },
+    ],
+  },
+  maker: "Patchday is made by one person in Japan. If your team uses different deadline rules, or there is a product you want followed, please let me know.",
+  closing: { title: ["Meet the next deadline,", "calmly."], note: "Free. iOS 27, iPadOS 27, macOS 27 or later" },
+  footer: {
+    links: [
+      { href: "/patchday/support", label: "Support" },
+      { href: "/patchday/privacy", label: "Privacy Policy" },
+      { href: "/press", label: "Press kit" },
+      { href: "/", label: "touyou.dev" },
+    ],
+    notes: [
+      "Screens are examples. The vulnerabilities shown change as the sources update. The support and privacy pages are in Japanese.",
+      "Apple, iPhone, iPad, Mac, Siri, iCloud and App Store are trademarks of Apple Inc.",
+      "© 2026 touyou",
+    ],
+  },
+};
+
+export default function PatchdayEnglishPage() {
+  return <PatchdayLp copy={copy} />;
 }
