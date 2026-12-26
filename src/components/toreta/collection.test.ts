@@ -25,6 +25,12 @@ describe("summarize", () => {
     expect(rarities.reduce((sum, r) => sum + r.total, 0)).toBe(SAMPLE_CARDS.length);
   });
 
+  it("レアリティごとの所持は、枚数ではなく種類で数える", () => {
+    const firstRare = SAMPLE_CARDS.findIndex((card) => card.rarity === "R");
+    const { rarities } = summarize(SAMPLE_CARDS, none.map((_, i) => (i === firstRare ? 3 : 0)));
+    expect(rarities.map((r) => r.owned)).toEqual([0, 0, 1, 0]);
+  });
+
   it("1 種でも欠けていれば 100% にしない", () => {
     const many = Array.from({ length: 300 }, () => SAMPLE_CARDS[0]);
     expect(summarize(many, many.map((_, i) => (i === 0 ? 0 : 1))).percent).toBe(99);

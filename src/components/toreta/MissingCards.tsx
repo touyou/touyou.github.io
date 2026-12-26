@@ -25,12 +25,16 @@ function StarBadge() {
 export function MissingCards() {
   const [counts, setCounts] = useState<number[]>(INITIAL);
   const { owned, total, copies, percent, missing, rarities } = summarize(SAMPLE_CARDS, counts);
+  const missingLabel = missing.length > 0 ? `足りないカード ${missing.length} 種` : "コンプリート";
   const changed = counts.some((count, i) => count !== INITIAL[i]);
 
   return (
     <div role="group" aria-label="コレクションの見本" className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12">
       <div className="flex flex-col gap-5 rounded-[28px] bg-white p-6 sm:p-7">
-        <div className="flex items-end justify-between gap-4" aria-live="polite">
+        <p role="status" className="sr-only">
+          {total} 種のうち {owned} 種、{percent}%、合計 {copies} 枚。{missingLabel}
+        </p>
+        <div className="flex items-end justify-between gap-4">
           <p className="flex flex-col gap-2">
             <span className="text-[14px] text-neutral-600">持っているカード</span>
             <span className="flex items-baseline gap-1.5 tabular-nums">
@@ -88,7 +92,7 @@ export function MissingCards() {
 
       <div className="flex min-h-[248px] flex-col gap-4 rounded-[28px] bg-white p-6 sm:p-7 lg:col-start-1 lg:self-start">
         <div className="flex min-h-9 items-center justify-between gap-4">
-          <h3 className="whitespace-nowrap text-[17px] font-bold">{missing.length > 0 ? `足りないカード ${missing.length} 種` : "コンプリート"}</h3>
+          <h3 className="whitespace-nowrap max-[359px]:whitespace-normal text-[17px] font-bold">{missingLabel}</h3>
           <button
             type="button"
             onClick={() => setCounts(INITIAL)}
