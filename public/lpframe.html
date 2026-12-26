@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>frames</title>
+<style>html,body{margin:0;background:#888}#r{display:flex;gap:16px;align-items:flex-start;padding:0}iframe{border:0;display:block;background:#fff;flex:none}</style>
+<div id="r" aria-hidden="true"></div><p id="s" style="position:fixed;left:-9999px">loading</p>
+<script>
+const q=new URLSearchParams(location.search),w=+(q.get("w")||390),h=+(q.get("h")||844),y=+(q.get("y")||0),H=+(q.get("H")||0);
+const us=q.get("u").split(","),r=document.getElementById("r");let left=us.length;
+r.style.zoom=q.get("z")||1;
+us.forEach(u=>{const f=document.createElement("iframe");f.src=u;f.style.width=w+"px";f.style.height=h+"px";r.append(f);
+f.onload=async()=>{const d=f.contentDocument;await d.fonts.ready;
+if(!q.has("fold")){d.documentElement.style.setProperty("--x","0");const full=d.documentElement.scrollHeight;
+ d.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");
+ if(H){f.contentWindow.scrollTo({top:y,behavior:"instant"});}else{f.style.height=full+"px";}}
+await new Promise(z=>setTimeout(z,2500));
+const ow=d.documentElement.scrollWidth;document.getElementById("s").textContent+=` [${u} h=${d.documentElement.scrollHeight} sw=${ow}]`;
+if(--left==0)document.getElementById("s").textContent+=" ready";}});
+</script>
