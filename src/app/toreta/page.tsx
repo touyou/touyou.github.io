@@ -26,7 +26,7 @@ const APP_STORE_URL = appStoreLink("https://apps.apple.com/jp/app/id6820005190",
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
-  title: "Toreta — 公式カードリストを、そのままコレクション帳に",
+  title: "Toreta｜公式カードリストを、そのままコレクション帳に",
   description:
     "トレーディングカードゲームの公式カードリストの URL を貼るだけで、持っているカードとほしいカードを記録できる iPhone・iPad アプリ。",
   // 紹介画像は public/og/toreta.png（ページの絵を 1200×630 で撮ったもの）
@@ -220,7 +220,7 @@ export default function ToretaPage() {
         </Section>
 
         <Section className="bg-[#E9E7F8]">
-          <Title phrases={["アプリを開かなくても、", "いまの収集率。"]} />
+          <Title phrases={["アプリを開かなくても、", "収集率がわかります。"]} />
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="flex flex-col justify-between gap-10 rounded-[32px] bg-white p-6 sm:p-10">
               <PanelText title="ホーム画面とロック画面に">収集率と、「ねらい」のカードがいくつそろったかを、シリーズごとに置けます。</PanelText>
@@ -254,7 +254,7 @@ export default function ToretaPage() {
         </Section>
 
         <Section>
-          <Title phrases={["記録は、", "あなたの端末と\u00a0", "iCloud に。"]} center>
+          <Title phrases={["記録は", "あなたの端末と\u00a0", "iCloud に残ります。"]} center>
             アカウントも、開発者のサーバーもありません。記録が開発者に送られることはなく、広告やアクセス解析の SDK も入っていません。
           </Title>
           <DataFlow
@@ -293,7 +293,7 @@ export default function ToretaPage() {
         </Section>
 
         <Section>
-          <Title phrases={["集めはじめる前に、", "よく聞かれること。"]} center />
+          <Title phrases={["よくある質問"]} center />
           <Faq items={faq} moreHref={SUPPORT_URL} accentClassName={LINK} />
         </Section>
 
@@ -307,7 +307,7 @@ export default function ToretaPage() {
           <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-14 px-6 pb-24 pt-20 text-center sm:gap-20">
             <CardFan nos={[4, 6, 1, 8, 10, 3, 5]} className="w-full max-w-[560px] [&>*]:w-[22%] [&>*+*]:-ml-[7%]" />
             <h2 className="text-[clamp(30px,5vw,44px)] font-bold leading-[1.2] tracking-tight">
-              <Phrases phrases={["次の 1 パックを、", "もっと楽しみに。"]} />
+              <Phrases phrases={["次の 1 パックが、", "もっと楽しみになります。"]} />
             </h2>
             <div className="flex flex-col items-center gap-4">
               <StoreButton />
