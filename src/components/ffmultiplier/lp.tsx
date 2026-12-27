@@ -55,56 +55,21 @@ const TONE_CLASS: Record<Tone, string> = {
 export function Section({ tone = "paper", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
     <section className={TONE_CLASS[tone]}>
-      <div className={cn("mx-auto flex w-full max-w-5xl flex-col gap-12 px-6 py-24 sm:py-28", className)}>{children}</div>
+      <div className={cn("mx-auto flex w-full max-w-5xl flex-col gap-12 px-6 py-20 sm:gap-14 sm:py-28", className)}>{children}</div>
     </section>
   );
 }
 
-/** 中央寄せの見出し。title は文節ごとに渡す */
+const MUTED: Record<Tone, string> = { paper: "text-neutral-600", dark: "text-neutral-300", green: "text-[#111111]/80" };
+
+/** 左にそろえた見出し。title は文節ごとに渡す */
 export function FFHeading({ title, tone = "paper", children }: { title: string[]; tone?: Tone; children?: ReactNode }) {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
-      <h2 className={cn("text-[clamp(26px,5vw,44px)] font-bold leading-[1.25] tracking-[0.01em]", HEADING_FONT)}>
+    <div className="flex max-w-2xl flex-col items-start gap-4">
+      <h2 className={cn("text-[clamp(30px,5vw,48px)] font-bold leading-[1.25]", HEADING_FONT)}>
         <Phrases phrases={title} />
       </h2>
-      {children && (
-        <p className={cn("text-[clamp(16px,2vw,18px)] leading-[1.85]", tone === "paper" ? "text-neutral-600" : tone === "dark" ? "text-neutral-400" : "text-[#111111]/80")}>
-          {children}
-        </p>
-      )}
-    </div>
-  );
-}
-
-/**
- * 説明と図を並べるカード。図（children）は高さをそろえた枠の中で上下中央に置き、
- * 同じ行のカードどうしで図の位置と高さが変わらないようにする。figureClassName で枠の高さを決める。
- */
-export function FFCard({
-  title,
-  body,
-  tone = "paper",
-  figureClassName = "h-24",
-  children,
-}: {
-  title: string;
-  body?: ReactNode;
-  tone?: Tone;
-  figureClassName?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col gap-6 overflow-hidden rounded-[24px] p-6 sm:p-7",
-        tone === "dark" ? "bg-[#1E1E1E] text-[#F9F8F5] ring-1 ring-white/5" : "bg-white text-[#111111] ring-1 ring-black/5",
-      )}
-    >
-      <div className="flex flex-col gap-1.5">
-        <h3 className={cn("text-[20px] font-bold", HEADING_FONT)}>{title}</h3>
-        {body && <p className={cn("text-[15px] leading-[1.8]", tone === "dark" ? "text-neutral-400" : "text-neutral-600")}>{body}</p>}
-      </div>
-      <div className={cn("mt-auto flex w-full items-center justify-center", figureClassName)}>{children}</div>
+      {children && <p className={cn("text-[clamp(16px,2vw,18px)] leading-[1.85]", MUTED[tone])}>{children}</p>}
     </div>
   );
 }
@@ -125,8 +90,8 @@ export function StoreButton({
     <a
       href={href}
       className={cn(
-        "rounded-full font-bold text-white motion-safe:transition-colors",
-        variant === "dark" ? "bg-[#111111] hover:bg-[#2a2a2a]" : "bg-[#85BF5D] hover:bg-[#78B050]",
+        "rounded-full font-bold motion-safe:transition-colors",
+        variant === "dark" ? "bg-[#111111] text-white hover:bg-[#2a2a2a]" : "bg-[#85BF5D] text-[#111111] hover:bg-[#9AD071]",
         size === "lg" ? "px-7 py-3 text-[17px]" : "px-3.5 py-1 text-[12px]",
       )}
     >

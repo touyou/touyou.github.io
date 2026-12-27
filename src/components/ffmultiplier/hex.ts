@@ -42,3 +42,16 @@ export function nextProblem(previous: Problem | null, random: () => number = Mat
   }
   return { left: Math.floor(random() * 16), right: Math.floor(random() * 16) };
 }
+
+/** 答えが 16 進数でどうしてその形になるかを、10 進数を通して 1 文ずつ書く */
+export function explain({ left, right }: Problem): string[] {
+  const product = left * right;
+  const answer = answerOf({ left, right });
+  const inDecimal = `10 進数だと ${left} × ${right} = ${product}。`;
+  if (product < 10) return [inDecimal, `9 までは 16 進数でも同じなので、${answer}。`];
+  if (product < 16) return [inDecimal, `${product} は、16 進数では ${answer}。`];
+  const sixteens = Math.floor(product / 16);
+  const rest = product % 16;
+  const named = (n: number) => (n > 9 ? `${n}（${hexDigit(n)}）` : `${n} `);
+  return [inDecimal, `16 が ${named(sixteens)}個と、残りが ${named(rest).trimEnd()}。`, `並べて ${answer}。`];
+}

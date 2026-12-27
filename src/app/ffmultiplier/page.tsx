@@ -5,8 +5,9 @@ import Link from "next/link";
 import { Faq, type FaqItem, MakerNote, Phrases, SafeAreaColor } from "@/components/app-lp";
 import { FFIcon } from "@/components/ffmultiplier/FFIcon";
 import { GameDemo } from "@/components/ffmultiplier/GameDemo";
-import { FFCard, FFHeading, FFNav, FFPage, GOOGLE_PLAY_URL, HEADING_FONT, PRIVACY_URL, Section, StoreButton, SUPPORT_URL } from "@/components/ffmultiplier/lp";
-import { FTable, LocalScoreScreen, OnlineRankingScreen, PointChip, ResultCard, ShareMessage } from "@/components/ffmultiplier/Screens";
+import { FFHeading, FFNav, FFPage, GOOGLE_PLAY_URL, HEADING_FONT, PRIVACY_URL, Section, StoreButton, SUPPORT_URL } from "@/components/ffmultiplier/lp";
+import { ComboChart, LocalScoreScreen, MissToast, OnlineRankingScreen, ResultCard, ShareMessage } from "@/components/ffmultiplier/Screens";
+import { TimesTable } from "@/components/ffmultiplier/TimesTable";
 import { cn } from "@/lib/utils";
 
 /**
@@ -22,17 +23,24 @@ const faq: FaqItem[] = [
     a: "表示された 2 つの数を掛けた答えを、16 進数で入力して「DONE」を押します。制限時間は 60 秒。1 桁の答えの前に 0 は付けません（2 × 3 は「6」）。",
   },
   {
-    q: "点数はどう決まりますか？",
-    a: "正解で 10 点、間違えると 5 点減ります。5 問続けて正解するごとに 1 問の点が 5 点ずつ増え、いちばん多くて 1 問 25 点になります。",
+    q: "ランキングに載せずに遊べますか？",
+    a: "遊べます。名前を聞かれたときに「キャンセル」を押せば、点数は端末の中にだけ残ります。",
   },
   { q: "広告を消せますか？", a: "広告の収益で無料にしているため、消す方法はありません。アプリ内課金もありません。" },
   { q: "Android でも遊べますか？", a: "遊べます。Google Play で配信しています（Android 7.0 以降）。" },
 ];
 
+const phrases = [
+  ["始める", "FFMultiplier でタイムアタック"],
+  ["ハイスコアを聞く", "FFMultiplier のハイスコアは"],
+  ["ランキングを開く", "FFMultiplier のランキングを見る"],
+  ["ハイスコアを登録する", "FFMultiplier でランキングに登録"],
+];
+
 export const viewport: Viewport = { themeColor: "#F9F8F5" };
 
 export const metadata: Metadata = {
-  title: "FFMultiplier — 16進数の掛け算ゲーム",
+  title: "FFMultiplier｜16進数の掛け算ゲーム",
   description: "16 進数の掛け算に 60 秒で答えていくタイムアタックゲーム。16 進数での九九、覚えてみませんか？",
   // 紹介画像は public/og/ffmultiplier.png（ページの絵を 1200×630 で撮ったもの）
   openGraph: {
@@ -67,116 +75,133 @@ export default function FFMultiplierPage() {
       </FFNav>
 
       <main id="main" tabIndex={-1} className="flex flex-col outline-none">
-        {/* ヒーロー。App Store のスクリーンショットと同じ FFGreen の地にする */}
         <section className="bg-[#85BF5D] text-[#111111]">
-          <div className="mx-auto grid w-full max-w-5xl items-center gap-14 px-6 pb-20 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
-            <div className="flex min-w-0 flex-col items-center gap-7 text-center lg:items-start lg:text-left">
-              <div className="flex items-center gap-4">
-                <FFIcon className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
-                {/* アプリ名のロゴ。App Store のスクリーンショットに合わせて白で書く */}
-                <p className={cn("text-[clamp(30px,6vw,44px)] leading-none tracking-wide text-[#F9F8F5]", HEADING_FONT)}>FFMultiplier</p>
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 pb-16 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+            <div className="flex min-w-0 flex-col items-start gap-8">
+              <div className="flex items-center gap-3.5">
+                <FFIcon className="h-14 w-14 shrink-0" />
+                <p className={cn("text-[26px] leading-none tracking-wide", HEADING_FONT)}>FFMultiplier</p>
               </div>
-              <h1 className={cn("text-[clamp(36px,6.5vw,58px)] font-bold leading-[1.2]", HEADING_FONT)}>
-                {/* PC 幅でも 1 行に詰めず、文節ごとに 2 行で見せる */}
+              <h1 className={cn("text-[clamp(48px,10vw,104px)] font-bold leading-[1.12] tracking-[-0.02em]", HEADING_FONT)}>
                 <span className="inline-block">九九を、</span>
                 <br />
                 <span className="inline-block">F の段まで。</span>
               </h1>
-              <p className="max-w-xl text-[clamp(17px,2.2vw,20px)] leading-[1.8] text-[#111111]/80">
+              <p className="max-w-lg text-[clamp(17px,2.2vw,20px)] leading-[1.8]">
                 16&nbsp;進数の掛け算に、60&nbsp;秒で何問答えられるかを競うゲームです。16&nbsp;進数での九九、覚えてみませんか？
               </p>
-              <div className="flex flex-col items-center gap-3 lg:items-start">
-                <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+              <div className="flex flex-col items-start gap-3">
+                <div className="flex flex-wrap gap-3">
                   <StoreButton>App Store で入手</StoreButton>
                   <StoreButton href={GOOGLE_PLAY_URL}>Google Play で入手</StoreButton>
                 </div>
-                <span className="text-[13px] text-[#111111]/70">無料（広告あり）・iOS 18 以降 / Android 7.0 以降</span>
+                <p className="text-[14px]">無料（広告あり）。iOS 18 以降、Android 7.0 以降</p>
               </div>
             </div>
             <GameDemo />
           </div>
         </section>
 
-        <Section>
-          <FFHeading title={["0 から F までの、", "掛け算です。"]}>
-            問題は 0〜9 と A〜F の 2 つの数の掛け算です。答えも 16&nbsp;進数で、16 個のキーで入力します。C&nbsp;×&nbsp;5 なら 3C、F&nbsp;×&nbsp;F なら E1 です。
-          </FFHeading>
-          <div className="flex flex-col items-center gap-4">
-            <FTable />
-            <p className="text-center text-[13px] text-neutral-500">上は F の段です。いちばん大きい答えは F&nbsp;×&nbsp;F&nbsp;=&nbsp;E1 です。</p>
-          </div>
-          <div className="flex flex-col items-center gap-5 text-center">
-            <Image src="/ffmultiplier/key-visual.png" alt="FFMultiplier のロゴ" width={431} height={199} className="h-auto w-full max-w-[300px]" />
-            <p className="max-w-xl text-[15px] leading-[1.8] text-neutral-600">
-              作ったきっかけは、ある教授の「九九じゃなくて FF を覚えましょう」というひとことでした。
-            </p>
-          </div>
-        </Section>
-
         <Section tone="dark">
-          <FFHeading tone="dark" title={["60 秒で、", "何問解けるか。"]}>
-            答えを入れて DONE を押すと、すぐに次の問題が出ます。間違えると点が減るので、速さと正確さの両方が必要です。
+          <FFHeading tone="dark" title={["0 の段から、", "F の段まで。"]}>
+            16&nbsp;進数では、9 の次に A、B、C、D、E、F と続きます。段を選んで答えを押すと、どうしてその答えになるのかが出ます。
           </FFHeading>
-          <div className="grid gap-4 md:grid-cols-3">
-            <FFCard tone="dark" title="正解で 10 点">
-              <PointChip text="10" label="プラス 10 点" tone="green" />
-            </FFCard>
-            <FFCard tone="dark" title="間違えると 5 点減る" body="続けて正解した数も 0 に戻ります。">
-              <PointChip text="-5" label="マイナス 5 点" tone="red" />
-            </FFCard>
-            <FFCard tone="dark" title="続けて正解すると増える" body="5 問続けて正解するごとに、1 問の点が 5 点ずつ増えます。いちばん多くて 1 問 25 点です。">
-              <PointChip text="25" label="最大 プラス 25 点" tone="green" />
-            </FFCard>
-          </div>
+          <TimesTable />
+          <p className="max-w-2xl text-[17px] leading-[1.85] text-neutral-300">
+            F の段には覚え方があります。F&nbsp;×&nbsp;2 から先は、答えの 2 つの桁を足すと全部 F になります。九九の 9 の段で、足すと 9 になるのと同じです。
+          </p>
         </Section>
 
         <Section>
-          <FFHeading title={["ハイスコアは、", "ランキングへ。"]}>
-            遊んだ結果は日付と一緒に iPhone に残ります。ユーザー名を決めておくと、ハイスコアを出したときにオンラインランキングへ登録されます。
-          </FFHeading>
-          <div className="grid gap-4 md:grid-cols-2">
-            <FFCard title="Local Score" body="これまでの点数を、高い順に 50 件まで見られます。" figureClassName="h-[330px]">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+            <figure className="flex flex-col gap-6">
+              <blockquote className={cn("text-[clamp(30px,5vw,48px)] font-bold leading-[1.35]", HEADING_FONT)}>
+                <Phrases phrases={["「九九じゃなくて\u00a0", "FF を", "覚えましょう」"]} />
+              </blockquote>
+              <figcaption className="max-w-xl text-[17px] leading-[1.85] text-neutral-600">
+                ある教授のこのひとことがきっかけで、このゲームを作りました。FF は、16&nbsp;進数の 2 桁でいちばん大きい数です。
+              </figcaption>
+            </figure>
+            <Image src="/ffmultiplier/key-visual.png" alt="FFMultiplier のロゴ" width={431} height={199} className="h-auto w-full max-w-[380px]" />
+          </div>
+        </Section>
+
+        <section className="bg-white">
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-6 py-20 sm:gap-14 sm:py-28">
+            <FFHeading title={["続けて正解すると、", "点が増えます。"]}>
+              正解は 1 問 10 点から。5 問続けて正解するたびに 5 点ずつ増え、16 問目からは 1 問 25 点になります。20 問続けて正解すると 350 点です。
+            </FFHeading>
+            <ComboChart />
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
+              <MissToast />
+              <p className="max-w-md text-[17px] leading-[1.85] text-neutral-600">
+                間違えると 5 点減り、1 問 10 点に戻ります。正しい答えは、その場で出ます。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <Section>
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <FFHeading title={["ハイスコアは", "ランキングに載ります。"]}>
+              遊んだ点数は、日付と一緒に端末に残ります。ユーザー名を決めておくと、ハイスコアを出したときにオンラインランキングへ登録されます。上位 50 人と、自分の前後の順位を見られます。
+            </FFHeading>
+            <div className="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-5 sm:grid-cols-2">
               <LocalScoreScreen />
-            </FFCard>
-            <FFCard title="Online Ranking" body="上位 50 人と、自分の前後の順位を切り替えて見られます。" figureClassName="h-[330px]">
               <OnlineRankingScreen />
-            </FFCard>
+            </div>
+          </div>
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="lg:order-2">
+              <FFHeading title={["取れた点数を", "友だちに送れます。"]}>結果の画面からは点数を、ランキングの画面からは自分の順位を送れます。</FFHeading>
+            </div>
+            <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-end lg:order-1">
+              <ResultCard />
+              <ShareMessage />
+            </div>
           </div>
         </Section>
 
-        <Section tone="green">
-          <FFHeading tone="green" title={["点数は、", "SHARE で", "送れます。"]}>
-            ゲームが終わると結果が表示され、SHARE から点数を送れます。オンラインランキングの画面からは、自分の順位を送れます。
-          </FFHeading>
-          <div className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:items-end">
-            <ResultCard />
-            <ShareMessage />
+        <section className="bg-white">
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)] gap-10 px-6 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16">
+            <FFHeading title={["Siri に頼んで", "始められます。"]}>iPhone と iPad では、こう話しかけてください。</FFHeading>
+            <dl className="border-b border-black/10">
+              {phrases.map(([name, phrase]) => (
+                <div key={name} className="flex flex-col gap-1 border-t border-black/10 py-4">
+                  <dt className="text-[14px] text-neutral-600">{name}</dt>
+                  <dd className="text-[18px] font-bold leading-[1.5]">{phrase}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+        </section>
+
+        <Section>
+          <FFHeading title={["よくある質問"]} />
+          <Faq items={faq} moreHref={SUPPORT_URL} accentClassName="text-[#3F6F1F]" />
         </Section>
 
         <Section>
-          <FFHeading title={["挑む前に、", "ルールの確認を。"]} />
-          <Faq items={faq} moreHref={SUPPORT_URL} />
-        </Section>
-
-        <Section>
-          <MakerNote contactHref={SUPPORT_URL}>
+          <MakerNote contactHref={SUPPORT_URL} accentClassName="text-[#3F6F1F]">
             個人で作っているゲームです。ランキングの上のほうで待っています。もっと遊びやすくなる案があれば、気軽に送ってください。
           </MakerNote>
         </Section>
 
-        <section className="flex flex-col items-center gap-6 bg-[#111111] px-6 py-24 text-center text-[#F9F8F5]">
-          <FFIcon className="h-20 w-20" />
-          <h2 className={cn("text-[clamp(28px,5vw,40px)] font-bold", HEADING_FONT)}>
-            <Phrases phrases={["次のハイスコアは、", "あなたの番。"]} />
-          </h2>
-          <div className="flex flex-wrap justify-center gap-3">
-            <StoreButton variant="green">App Store で入手</StoreButton>
-            <StoreButton variant="green" href={GOOGLE_PLAY_URL}>
-              Google Play で入手
-            </StoreButton>
+        <section className="bg-[#111111] text-[#F9F8F5]">
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-start gap-8 px-6 py-24">
+            <h2 className={cn("text-[clamp(36px,7vw,72px)] font-bold leading-[1.2]", HEADING_FONT)}>
+              <Phrases phrases={["F × F は", "もう言えますか？"]} />
+            </h2>
+            <div className="flex flex-col items-start gap-3">
+              <div className="flex flex-wrap gap-3">
+                <StoreButton variant="green">App Store で入手</StoreButton>
+                <StoreButton variant="green" href={GOOGLE_PLAY_URL}>
+                  Google Play で入手
+                </StoreButton>
+              </div>
+              <p className="text-[14px] text-neutral-300">無料（広告あり）。iOS 18 以降、Android 7.0 以降</p>
+            </div>
           </div>
-          <span className="text-[13px] text-neutral-400">無料・広告が表示されます・iOS 18 以降 / Android 7.0 以降</span>
         </section>
       </main>
 
