@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { answerOf, hexDigit, nextProblem, pointsForCorrect } from "./hex";
+import { answerOf, explain, hexDigit, nextProblem, pointsForCorrect } from "./hex";
 
 describe("answerOf", () => {
   it("16 進数の大文字で返す", () => {
@@ -46,5 +46,32 @@ describe("nextProblem", () => {
   it("0〜15 の範囲で選ぶ", () => {
     expect(nextProblem(null, () => 0)).toEqual({ left: 0, right: 0 });
     expect(nextProblem(null, () => 0.9999)).toEqual({ left: 15, right: 15 });
+  });
+});
+
+describe("explain", () => {
+  it("9 までは 10 進数と同じと書く", () => {
+    expect(explain({ left: 2, right: 3 })).toEqual(["10 進数だと 2 × 3 = 6。", "9 までは 16 進数でも同じなので、6。"]);
+  });
+
+  it("10〜15 は 1 文字に置き換わると書く", () => {
+    expect(explain({ left: 3, right: 4 })).toEqual(["10 進数だと 3 × 4 = 12。", "12 は、16 進数では C。"]);
+  });
+
+  it("16 以上は、16 が何個と残りに分ける", () => {
+    expect(explain({ left: 15, right: 2 })).toEqual(["10 進数だと 15 × 2 = 30。", "16 が 1 個と、残りが 14（E）。", "並べて 1E。"]);
+  });
+});
+
+describe("ページに書いた数", () => {
+  it("F × 2 から先は、2 つの桁を足すと F になる", () => {
+    for (let right = 2; right <= 15; right++) {
+      const digits = answerOf({ left: 15, right }).split("").map((d) => parseInt(d, 16));
+      expect(digits.reduce((a, b) => a + b)).toBe(15);
+    }
+  });
+
+  it("20 問続けて正解すると 350 点", () => {
+    expect(Array.from({ length: 20 }, (_, i) => pointsForCorrect(i)).reduce((a, b) => a + b)).toBe(350);
   });
 });
