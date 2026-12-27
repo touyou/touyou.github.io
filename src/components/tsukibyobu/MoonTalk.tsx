@@ -23,7 +23,7 @@ export function MoonTalk() {
         type="button"
         onClick={() => setStory((n) => (n + 1) % STORIES.length)}
         aria-label="月に触れて、別の話を聞く"
-        className="absolute left-[60.5%] top-[22%] aspect-square w-[26%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-[#C9A55A]/70 transition hover:bg-white/10"
+        className="absolute left-[63%] top-[22%] aspect-square w-[26%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-[#C9A55A]/70 transition hover:bg-white/10"
       />
       <p
         aria-live="polite"
