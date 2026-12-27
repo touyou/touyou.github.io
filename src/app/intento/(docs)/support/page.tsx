@@ -4,7 +4,7 @@ const CONTACT_EMAIL = "contact@touyou.dev";
 
 /** Intento のサポート。操作の説明は App Store の説明文と、アプリの日本語表記に合わせる */
 export const metadata: Metadata = {
-  title: "サポート — Intento",
+  title: "サポート｜Intento",
   description: "Intento のよくある質問とお問い合わせ先。",
 };
 
