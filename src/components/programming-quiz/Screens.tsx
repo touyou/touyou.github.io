@@ -162,7 +162,7 @@ export function ThemeRoute() {
     <div className="flex flex-col gap-4 md:flex-row">
       <div className={FLOW_BOX}>
         <p className="text-[17px] font-bold">入れたテーマ</p>
-        <p className="text-[14px] leading-[1.7] text-white/75">空のままなら、AI がテーマも決めます</p>
+        <p className="text-[14px] leading-[1.7] text-white/75">空のままなら、プログラミング全般から</p>
       </div>
       <FlowArrow />
       <div className="flex flex-col gap-3 md:flex-[2.4]">
@@ -172,7 +172,7 @@ export function ThemeRoute() {
         </div>
         <div className={cn(FLOW_BOX, "bg-white/10")}>
           <p className="text-[17px] font-bold">端末の中の AI</p>
-          <p className="text-[14px] leading-[1.7] text-white/75">オフラインのとき、1 日の上限に届いたとき、iOS 26 のとき</p>
+          <p className="text-[14px] leading-[1.7] text-white/75">オフラインや、1 日の上限に届いたとき。iOS 26 でもこちら</p>
         </div>
       </div>
       <FlowArrow />

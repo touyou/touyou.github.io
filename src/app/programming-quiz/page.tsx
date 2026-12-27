@@ -118,7 +118,7 @@ export default function ProgrammingQuizPage() {
         </section>
 
         <Section>
-          <Title phrases={[`${TOTAL_QUESTIONS} 問の中から、`, `毎回ちがう ${QUESTIONS_PER_GAME} 問。`]}>ジャンルを組み合わせると、かたよらないように混ざって出ます。選択肢の並びも毎回入れ替わります。</Title>
+          <Title phrases={[`${TOTAL_QUESTIONS} 問の中から、`, `1 回に ${QUESTIONS_PER_GAME} 問。`]}>問題は毎回選び直します。ジャンルを組み合わせると、かたよらないように混ざって出ます。</Title>
           <GenreMix />
         </Section>
 
