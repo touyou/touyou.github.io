@@ -9,7 +9,7 @@ const EFFECTIVE_DATE = "2026-10-29";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
-  title: "プライバシーポリシー — 月屏風",
+  title: "プライバシーポリシー｜月屏風",
   description: "月屏風が保存するものと、その場所。",
 };
 
