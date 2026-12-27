@@ -24,7 +24,7 @@ function Section({ children, className }: { children: ReactNode; className?: str
 function Title({ phrases, lang, children }: { phrases: string[]; lang: "ja" | "en"; children?: ReactNode }) {
   return (
     <div className="flex max-w-3xl flex-col gap-4">
-      <h2 className="text-[clamp(30px,5vw,48px)] font-bold leading-[1.2] tracking-[-0.015em] [font-feature-settings:'palt']">
+      <h2 className="text-[clamp(30px,5vw,48px)] font-bold leading-[1.2] tracking-[-0.015em] [font-feature-settings:'palt'] [text-wrap:balance]">
         {lang === "en" ? phrases.join(" ") : <Phrases phrases={phrases} />}
       </h2>
       {children && <p className="text-[clamp(16px,2vw,19px)] leading-[1.8] text-neutral-600">{children}</p>}
@@ -76,7 +76,7 @@ export function IntentoLanding({ c }: { c: IntentoCopy }) {
                   <IntentoIcon className="h-14 w-14" alt="" />
                   <p className="text-2xl font-bold">Intento</p>
                 </div>
-                <h1 className="text-[clamp(34px,6.4vw,68px)] font-bold leading-[1.18] tracking-[-0.025em] [font-feature-settings:'palt']">
+                <h1 className="text-[clamp(34px,6.4vw,68px)] font-bold leading-[1.18] tracking-[-0.025em] [font-feature-settings:'palt'] [text-wrap:balance]">
                   {lang === "en" ? c.hero.title.join(" ") : <Phrases phrases={c.hero.title} />}
                 </h1>
               </div>
@@ -189,7 +189,7 @@ export function IntentoLanding({ c }: { c: IntentoCopy }) {
           <section className={SKY}>
             <div className="mx-auto flex w-full max-w-5xl flex-col items-start gap-8 px-6 py-24">
               <IntentoIcon className="h-20 w-20" alt="" />
-              <h2 className="text-[clamp(32px,6vw,56px)] font-bold leading-[1.2] tracking-[-0.02em] [font-feature-settings:'palt']">
+              <h2 className="text-[clamp(32px,6vw,56px)] font-bold leading-[1.2] tracking-[-0.02em] [font-feature-settings:'palt'] [text-wrap:balance]">
                 {lang === "en" ? c.final.join(" ") : <Phrases phrases={c.final} />}
               </h2>
               <div className="flex flex-col items-start gap-3">
