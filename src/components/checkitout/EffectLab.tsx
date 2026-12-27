@@ -38,7 +38,7 @@ export function EffectLab() {
   };
 
   return (
-    <div className="flex w-full flex-col gap-5 rounded-[32px] bg-[#1F1F21] p-5 ring-1 ring-inset ring-white/12 sm:p-7">
+    <div className="flex w-full flex-col gap-5 rounded-[32px] bg-[#1F1F21] p-5 ring-1 ring-inset ring-white/10 sm:p-7">
       <p className="text-center text-[17px] font-bold">録音</p>
       <div className="relative flex h-32 items-center gap-[2px] overflow-hidden rounded-2xl bg-[#636668] px-3 sm:h-40" role="img" aria-label={`${effect.name}の波形`}>
         {waveBars(effect, 80).map((h, i) => (

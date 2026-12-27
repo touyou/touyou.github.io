@@ -147,7 +147,7 @@ export function ShortcutActions() {
       <h3 className="text-[18px] font-bold">ショートカット App のアクション</h3>
       <ul className="flex flex-col gap-2.5">
         {ACTIONS.map(({ name, icon: Icon }) => (
-          <li key={name} className="flex min-h-14 items-center gap-3.5 rounded-2xl bg-[#1F1F21] px-4 ring-1 ring-inset ring-white/12">
+          <li key={name} className="flex min-h-14 items-center gap-3.5 rounded-2xl bg-[#1F1F21] px-4 ring-1 ring-inset ring-white/10">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#FF9F0A] text-black" aria-hidden>
               <Icon className="h-[18px] w-[18px]" />
             </span>

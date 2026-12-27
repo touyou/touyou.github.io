@@ -58,7 +58,7 @@ export function CkBand({ glow: color, side = "right", children, className }: { g
         <span
           className="pointer-events-none absolute inset-0 -z-10 opacity-[0.26]"
           // 上下の端でちょうど消える大きさにして、節の境目に光の切れ目を出さない
-          style={{ background: `radial-gradient(ellipse min(75%, 900px) 50% at ${side === "right" ? "100%" : "0%"} 50%, ${PAD_COLORS[color]}, transparent)` }}
+          style={{ background: `radial-gradient(60% 50% at ${side === "right" ? "100%" : "0%"} 50%, ${PAD_COLORS[color]}, transparent)` }}
           aria-hidden
         />
       )}

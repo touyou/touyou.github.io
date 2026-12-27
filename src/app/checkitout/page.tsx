@@ -113,13 +113,24 @@ export default function CheckitoutPage() {
 
       <main id="main" tabIndex={-1} className="flex flex-col outline-none">
         <section className="relative isolate overflow-hidden">
-          <div className="absolute left-1/2 top-0 -z-20 -translate-x-1/2" aria-hidden>
-            <div className="relative h-[900px] w-[1920px]">
-              <Confetti x={0} y={0} w={1920} h={900} count={110} unit={1.3} seed={4} avoid={[
-                  { x: 370, y: 60, w: 600, h: 640 },
-                  { x: 990, y: 640, w: 540, h: 170 },
-                ]} />
-            </div>
+          {/* 紙吹雪は、文字の後ろには舞わせない */}
+          <div className="absolute left-1/2 top-0 -z-20 h-[900px] w-[1920px] -translate-x-1/2 max-lg:hidden" aria-hidden>
+            <Confetti
+              x={0}
+              y={0}
+              w={1920}
+              h={900}
+              count={130}
+              unit={1.3}
+              seed={4}
+              avoid={[
+                { x: 370, y: 60, w: 600, h: 640 },
+                { x: 990, y: 640, w: 540, h: 170 },
+              ]}
+            />
+          </div>
+          <div className="absolute left-1/2 top-0 -z-20 h-[1200px] w-[768px] -translate-x-1/2 lg:hidden" aria-hidden>
+            <Confetti x={0} y={0} w={768} h={1200} count={90} unit={1.1} seed={7} avoid={[{ x: 0, y: 60, w: 768, h: 570 }, { x: 0, y: 980, w: 768, h: 220 }]} />
           </div>
           <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-6 pb-24 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
             <div className="flex flex-col gap-8">
