@@ -203,8 +203,8 @@ function Figure({ caption, note, className, children }: { caption: string; note:
 
 export function DeviceShapes() {
   return (
-    <div className="grid items-end gap-12 md:grid-cols-[180px_1fr_1fr] md:gap-8">
-      <Figure caption="縦長" note="上から順に" className="max-md:mx-auto max-md:max-w-[200px]">
+    <div className="grid items-end gap-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[180px_1fr_1fr]">
+      <Figure caption="縦長" note="上から順に" className="max-lg:mx-auto max-lg:max-w-[200px] sm:max-lg:col-span-2">
         <DeviceFrame radius={30} bezel={7}>
           {/* 下端の操作は、ホームインジケータの分だけ離す（この大きさでは 24px） */}
           <DarkScreen className="flex aspect-[9/19.5] flex-col gap-2 rounded-none px-2.5 pb-6 pt-7 ring-0">
