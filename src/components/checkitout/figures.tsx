@@ -159,14 +159,22 @@ export function ShortcutActions() {
   );
 }
 
-/** 端末の枠。画面の角丸は「外側の角丸 − ベゼルの太さ」にする */
-function DeviceFrame({ radius, bezel, children, className }: { radius: number; bezel: number; children: ReactNode; className?: string }) {
+/** 端末の枠。画面の角丸は「外側の角丸 − ベゼルの太さ」にする。fold を渡すと、折り目の側は枠も角丸も付けずに画面をつなげる */
+function DeviceFrame({ radius, bezel, fold, children }: { radius: number; bezel: number; fold?: "left" | "right"; children: ReactNode }) {
+  const corners = (r: number) => {
+    const left = fold === "left" ? 0 : r;
+    const right = fold === "right" ? 0 : r;
+    return `${left}px ${right}px ${right}px ${left}px`;
+  };
   return (
     <div
-      className={cn("w-full overflow-hidden bg-[#2A2A2C] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_30px_80px_-30px_rgba(0,0,0,0.9)]", className)}
-      style={{ borderRadius: radius, padding: bezel }}
+      className="w-full overflow-hidden bg-[#2A2A2C] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_30px_80px_-30px_rgba(0,0,0,0.9)]"
+      style={{
+        borderRadius: corners(radius),
+        padding: `${bezel}px ${fold === "right" ? 0 : bezel}px ${bezel}px ${fold === "left" ? 0 : bezel}px`,
+      }}
     >
-      <div className="relative h-full overflow-hidden" style={{ borderRadius: radius - bezel }}>
+      <div className="relative h-full overflow-hidden" style={{ borderRadius: corners(radius - bezel) }}>
         {children}
       </div>
     </div>
@@ -231,14 +239,14 @@ export function DeviceShapes() {
       <Figure caption="半分ひらいた iPhone Duo" note="折り目の片側に、16 個のパッド">
         <div className="flex w-full [perspective:900px]">
           <div className="w-1/2 origin-right [transform:rotateY(16deg)]">
-            <DeviceFrame radius={22} bezel={8} className="rounded-r-none pr-0">
+            <DeviceFrame radius={22} bezel={8} fold="right">
               <DarkScreen className="flex aspect-[3/4] items-center rounded-none p-3 ring-0">
                 <MiniPadGrid className="w-full" pressed={[0, 14]} />
               </DarkScreen>
             </DeviceFrame>
           </div>
           <div className="w-1/2 origin-left [transform:rotateY(-16deg)]">
-            <DeviceFrame radius={22} bezel={8} className="rounded-l-none pl-0">
+            <DeviceFrame radius={22} bezel={8} fold="left">
               <DarkScreen className="flex aspect-[3/4] rounded-none p-3 ring-0">
                 <SidePane />
               </DarkScreen>
