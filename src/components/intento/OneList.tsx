@@ -26,8 +26,8 @@ const fill = (text: string, values: Record<string, string | number>) => text.rep
 
 const SIRI = "conic-gradient(from 180deg, #5AC8FA, #AF52DE, #FF2D55, #FF9500, #5AC8FA)";
 
-/** Siri に話しかけるボタンと、それで変わる iPhone の一覧 */
-export function SayIt() {
+/** Siri に話しかけるボタンと、それで変わる iPhone の一覧。children は紹介文とストアのボタン */
+export function SayIt({ children }: { children: ReactNode }) {
   const { c, todos, act } = useList();
   const [spoken, setSpoken] = useState<string | null>(null);
   const [reply, setReply] = useState<string | null>(null);
@@ -65,8 +65,9 @@ export function SayIt() {
   };
 
   return (
-    <div className="grid w-full grid-cols-[minmax(0,1fr)] items-center gap-10 sm:grid-cols-[minmax(0,1fr)_280px] lg:gap-14">
-      <div className="flex flex-col gap-5 max-sm:order-2">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-12 md:grid-cols-[minmax(0,1fr)_300px] md:grid-rows-[auto_1fr] lg:gap-x-20">
+      <div>{children}</div>
+      <div className="flex flex-col gap-4 max-md:order-3">
         <p className="text-[15px] font-semibold text-neutral-600">{c.hero.try}</p>
         <ul className="flex flex-col items-start gap-3">
           {c.says.map((item) => (
@@ -99,7 +100,7 @@ export function SayIt() {
         </button>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[280px]">
+      <div className="relative mx-auto w-full max-w-[280px] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-[300px]">
         <PhoneList todos={todos} touched={touched} />
         <div
           role="status"

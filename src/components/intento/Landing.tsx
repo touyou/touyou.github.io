@@ -70,26 +70,25 @@ export function IntentoLanding({ c }: { c: IntentoCopy }) {
       <OneList c={c}>
         <main id="main" tabIndex={-1} className="flex flex-col outline-none">
           <section className={SKY}>
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-6 pb-20 pt-14 sm:pb-24 sm:pt-20 lg:gap-20">
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
-                <div className="flex flex-col items-start gap-7">
-                  <div className="flex items-center gap-3.5">
-                    <IntentoIcon className="h-14 w-14" alt="" />
-                    <p className="text-2xl font-bold">Intento</p>
-                  </div>
-                  <h1 className="text-[clamp(36px,6.6vw,68px)] font-bold leading-[1.15] tracking-[-0.025em] [font-feature-settings:'palt']">
-                    {lang === "en" ? c.hero.title.join(" ") : <Phrases phrases={c.hero.title} />}
-                  </h1>
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 pb-20 pt-12 sm:gap-12 sm:pb-24 sm:pt-16">
+              <div className="flex flex-col items-start gap-7">
+                <div className="flex items-center gap-3.5">
+                  <IntentoIcon className="h-14 w-14" alt="" />
+                  <p className="text-2xl font-bold">Intento</p>
                 </div>
-                <div className="flex flex-col items-start gap-6">
+                <h1 className="text-[clamp(34px,6.4vw,68px)] font-bold leading-[1.18] tracking-[-0.025em] [font-feature-settings:'palt']">
+                  {lang === "en" ? c.hero.title.join(" ") : <Phrases phrases={c.hero.title} />}
+                </h1>
+              </div>
+              <SayIt>
+                <div className="flex max-w-xl flex-col items-start gap-6">
                   <p className="text-[clamp(16px,1.8vw,18px)] leading-[1.8] text-neutral-700">{c.hero.lead}</p>
                   <div className="flex flex-col items-start gap-3">
                     <PillLink href={c.store}>{c.getIt}</PillLink>
                     <p className="text-[14px] leading-[1.7] text-neutral-600">{c.note}</p>
                   </div>
                 </div>
-              </div>
-              <SayIt />
+              </SayIt>
             </div>
           </section>
 
