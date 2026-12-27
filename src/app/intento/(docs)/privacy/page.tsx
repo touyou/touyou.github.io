@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 const LAST_UPDATED = "2026-09-10";
 
 export const metadata: Metadata = {
-  title: "プライバシーポリシー — Intento",
+  title: "プライバシーポリシー｜Intento",
   description: "Intento が保存するものと、その場所。",
 };
 

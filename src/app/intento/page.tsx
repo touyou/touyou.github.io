@@ -6,7 +6,7 @@ import { IntentoLanding } from "@/components/intento/Landing";
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
-  title: "Intento — アプリを開かなくても使えるやることリスト",
+  title: "Intento｜アプリを開かなくても使えるやることリスト",
   description:
     "やることの追加も、完了も、あと回しも、Siri に話しかければ終わります。ウィジェット、コントロールセンター、ロック画面、Apple Watch、Spotlight からも使えるやることリスト。",
   // 紹介画像は public/og/intento.png（ページの絵を 1200×630 で撮ったもの）

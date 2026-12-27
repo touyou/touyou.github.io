@@ -6,7 +6,7 @@ import { IntentoLanding } from "@/components/intento/Landing";
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
-  title: "Intento — A todo list you don't have to open",
+  title: "Intento: A todo list you don't have to open",
   description:
     "Add, complete and snooze todos just by asking Siri. The same actions work from widgets, Control Center, the Lock Screen, Apple Watch and Spotlight.",
   alternates: { languages: { ja: "https://www.touyou.dev/intento", en: "https://www.touyou.dev/intento/en" } },
