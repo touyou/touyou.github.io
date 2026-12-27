@@ -116,7 +116,7 @@ export default function FFMultiplierPage() {
           <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
             <figure className="flex flex-col gap-6">
               <blockquote className={cn("text-[clamp(30px,5vw,48px)] font-bold leading-[1.35]", HEADING_FONT)}>
-                <Phrases phrases={["「九九じゃなくて ", "FF を", "覚えましょう」"]} />
+                <Phrases phrases={["「九九じゃなくて\u00a0", "FF を", "覚えましょう」"]} />
               </blockquote>
               <figcaption className="max-w-xl text-[17px] leading-[1.85] text-neutral-600">
                 ある教授のこのひとことがきっかけで、このゲームを作りました。FF は、16&nbsp;進数の 2 桁でいちばん大きい数です。
