@@ -34,19 +34,24 @@ export function SayIt({ children }: { children: ReactNode }) {
   const [touched, setTouched] = useState<TodoId | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  // 返事を待つあいだにほかの面でチェックされても、いまの一覧で答える
+  const latest = useRef(todos);
+  useEffect(() => {
+    latest.current = todos;
+  }, [todos]);
 
   const say = (item: IntentoCopy["says"][number]) => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     const at = (ms: number, run: () => void) => timers.current.push(setTimeout(run, ms));
-    const urgent = mostUrgent(todos);
-    const target: TodoId | null = item.id === "add" ? "umbrella" : item.id === "complete" ? "dentist" : item.id === "urgent" ? urgent : null;
     const apply = () => {
+      const urgent = mostUrgent(latest.current);
+      const target: TodoId | null = item.id === "add" ? "umbrella" : item.id === "complete" ? "dentist" : item.id === "urgent" ? urgent : null;
       if (item.id === "add") act({ type: "add" });
       else if (target) act({ type: "complete", id: target });
       setTouched(target);
       const title = target ? c.todos[target].title : "";
-      setReply(item.id === "urgent" && !target ? fill(c.says[3].reply, { n: 0 }) : fill(item.reply, { n: remaining(todos).length, title }));
+      setReply(item.id === "urgent" && !target ? fill(c.says[3].reply, { n: 0 }) : fill(item.reply, { n: remaining(latest.current).length, title }));
     };
     setTouched(null);
     setReply(null);
