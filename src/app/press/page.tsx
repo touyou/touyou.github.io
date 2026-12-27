@@ -156,8 +156,8 @@ const apps: PressApp[] = [
   {
     name: "Programming Quiz",
     icon: <QuizIcon className={iconClass} />,
-    ja: "プログラミング言語の由来、iPhone アプリ開発、アルゴリズムの 3 択クイズ。好きなテーマでオンデバイス AI に問題をつくってもらうこともできます。",
-    en: "Three-choice quizzes on where programming languages got their names, iPhone app development and algorithms, plus questions made by on-device AI.",
+    ja: "プログラミング言語の由来、iPhone アプリ開発、アルゴリズムの 3 択クイズ。82 問から 1 回 10 問を出題し、好きなテーマで AI に問題をつくってもらうこともできます。",
+    en: "Three-choice quizzes on where programming languages got their names, iPhone app development and algorithms. Each round picks 10 of 82 questions, and Apple Intelligence can write new ones on a topic you choose. The app is in Japanese.",
     platforms: "iPhone・iPad（iOS / iPadOS 26 以降）",
     page: "/programming-quiz",
     appStore: appStoreLink("https://apps.apple.com/jp/app/id1089599534", "press"),
