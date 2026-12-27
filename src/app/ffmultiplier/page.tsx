@@ -40,7 +40,7 @@ const phrases = [
 export const viewport: Viewport = { themeColor: "#F9F8F5" };
 
 export const metadata: Metadata = {
-  title: "FFMultiplier — 16進数の掛け算ゲーム",
+  title: "FFMultiplier｜16進数の掛け算ゲーム",
   description: "16 進数の掛け算に 60 秒で答えていくタイムアタックゲーム。16 進数での九九、覚えてみませんか？",
   // 紹介画像は public/og/ffmultiplier.png（ページの絵を 1200×630 で撮ったもの）
   openGraph: {
@@ -143,7 +143,7 @@ export default function FFMultiplierPage() {
 
         <Section>
           <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <FFHeading title={["ハイスコアは、", "ランキングへ。"]}>
+            <FFHeading title={["ハイスコアは", "ランキングに載ります。"]}>
               遊んだ点数は、日付と一緒に端末に残ります。ユーザー名を決めておくと、ハイスコアを出したときにオンラインランキングへ登録されます。上位 50 人と、自分の前後の順位を見られます。
             </FFHeading>
             <div className="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-5 sm:grid-cols-2">
@@ -153,7 +153,7 @@ export default function FFMultiplierPage() {
           </div>
           <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="lg:order-2">
-              <FFHeading title={["取れた点数を、", "友だちに。"]}>結果の画面からは点数を、ランキングの画面からは自分の順位を送れます。</FFHeading>
+              <FFHeading title={["取れた点数を", "友だちに送れます。"]}>結果の画面からは点数を、ランキングの画面からは自分の順位を送れます。</FFHeading>
             </div>
             <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-end lg:order-1">
               <ResultCard />
@@ -190,7 +190,7 @@ export default function FFMultiplierPage() {
         <section className="bg-[#111111] text-[#F9F8F5]">
           <div className="mx-auto flex w-full max-w-5xl flex-col items-start gap-8 px-6 py-24">
             <h2 className={cn("text-[clamp(36px,7vw,72px)] font-bold leading-[1.2]", HEADING_FONT)}>
-              <Phrases phrases={["F × F は、", "もう言えますか？"]} />
+              <Phrases phrases={["F × F は", "もう言えますか？"]} />
             </h2>
             <div className="flex flex-col items-start gap-3">
               <div className="flex flex-wrap gap-3">

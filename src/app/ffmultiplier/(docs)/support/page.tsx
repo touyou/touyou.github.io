@@ -7,7 +7,7 @@ const CONTACT_EMAIL = "contact@touyou.dev";
  * 機能を変えたらここも直す。
  */
 export const metadata: Metadata = {
-  title: "サポート — FFMultiplier",
+  title: "サポート｜FFMultiplier",
   description: "FFMultiplier のよくある質問とお問い合わせ先。",
 };
 
