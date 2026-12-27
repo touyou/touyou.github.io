@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Phrases } from "@/components/app-lp";
 import { cn } from "@/lib/utils";
 
 import { CATEGORIES, CategoryGlyph, INDIGO, PlayGlyph, PURPLE, ResultMark, ShuffleGlyph, Sparkles, StarMark } from "./quiz-ui";
@@ -34,10 +35,10 @@ export function AiProgress({ theme = "再帰" }: { theme?: string }) {
   );
 }
 
-const SHORTCUTS: { title: string; phrase: string; glyph: ReactNode }[] = [
-  { title: "カテゴリ別クイズ", phrase: "Programming Quizでアルゴリズム編のクイズを始める", glyph: <PlayGlyph className="h-5 w-5" /> },
-  { title: "全カテゴリで出題", phrase: "Programming Quizでごちゃ混ぜクイズ", glyph: <ShuffleGlyph className="h-5 w-5" /> },
-  { title: "AIクイズ", phrase: "Programming QuizでAIに問題を作ってもらう", glyph: <Sparkles className="h-5 w-5" color="white" /> },
+const SHORTCUTS: { title: string[]; phrase: string; glyph: ReactNode }[] = [
+  { title: ["カテゴリ別", "クイズ"], phrase: "Programming Quizでアルゴリズム編のクイズを始める", glyph: <PlayGlyph className="h-5 w-5" /> },
+  { title: ["全カテゴリ", "で出題"], phrase: "Programming Quizでごちゃ混ぜクイズ", glyph: <ShuffleGlyph className="h-5 w-5" /> },
+  { title: ["AIクイズ"], phrase: "Programming QuizでAIに問題を作ってもらう", glyph: <Sparkles className="h-5 w-5" color="white" /> },
 ];
 
 /** ショートカット App に出る 3 つと、それを始める言い方。名前と言い方は QuizShortcuts に合わせる */
@@ -45,10 +46,12 @@ export function ShortcutList() {
   return (
     <ul className="flex flex-col gap-3">
       {SHORTCUTS.map(({ title, phrase, glyph }) => (
-        <li key={title} className="grid grid-cols-[104px_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[132px_minmax(0,1fr)]">
+        <li key={phrase} className="grid grid-cols-[104px_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[132px_minmax(0,1fr)]">
           <span className="flex min-h-[84px] flex-col justify-between gap-2 rounded-[20px] p-3.5 text-white" style={{ background: PURPLE }}>
             <span aria-hidden>{glyph}</span>
-            <span className="text-[13px] font-bold leading-snug">{title}</span>
+            <span className="text-[13px] font-bold leading-snug">
+              <Phrases phrases={title} />
+            </span>
           </span>
           <span className="text-[15px] font-semibold leading-[1.6]">「{phrase}」</span>
         </li>

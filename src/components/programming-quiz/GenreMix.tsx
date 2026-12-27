@@ -32,7 +32,7 @@ export function GenreMix() {
 
   return (
     <div className="flex flex-col gap-5">
-      <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
         {CATEGORY_IDS.map((id) => {
           const { title, color, count } = CATEGORIES[id];
           const on = selected.includes(id);
@@ -54,7 +54,7 @@ export function GenreMix() {
                   {count}
                   <span className="text-[20px] font-semibold tracking-normal text-neutral-500"> 問</span>
                 </span>
-                <span className="col-span-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px] leading-[1.7] text-neutral-600 md:flex-col">
+                <span className="col-span-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px] leading-[1.7] text-neutral-600 lg:flex-col">
                   {TOPICS[id].map((topic) => (
                     <span key={topic}>{topic}</span>
                   ))}

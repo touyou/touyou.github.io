@@ -10,10 +10,10 @@ export function Caret({ color = BRAND.magenta }: { color?: string }) {
   return <span className="ml-[0.08em] inline-block h-[0.92em] w-[0.09em] translate-y-[0.12em] rounded-[1px]" style={{ background: color }} aria-hidden />;
 }
 
-/** ワードマークの 3 色のぼかしと、等幅の記号の線画。置く側の section に relative と overflow-hidden を付ける */
-export function BrandBackdrop({ className }: { className?: string }) {
+/** ワードマークの 3 色のぼかしと、等幅の記号の線画。置く側の section に relative を付ける。中央に文字が来る所では brace を付けない */
+export function BrandBackdrop({ brace = false }: { brace?: boolean }) {
   return (
-    <div className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} aria-hidden>
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       {(
         [
           ["-left-[12%] top-[38%]", BRAND.teal, 0.3],
@@ -31,9 +31,11 @@ export function BrandBackdrop({ className }: { className?: string }) {
         [
           ["-left-[2%] top-[4%] rotate-[8deg] text-[clamp(200px,30vw,400px)]", "?", BRAND.teal],
           ["right-[2%] bottom-[2%] -rotate-[8deg] text-[clamp(140px,20vw,280px)]", "//", BRAND.green],
-          ["left-[46%] top-[6%] rotate-[8deg] text-[clamp(160px,22vw,300px)]", "{", BRAND.magenta],
+          ["left-[46%] top-[6%] hidden rotate-[8deg] lg:block text-[clamp(160px,22vw,300px)]", "{", BRAND.magenta],
         ] as const
-      ).map(([style, text, color]) => (
+      )
+        .filter(([, text]) => brace || text !== "{")
+        .map(([style, text, color]) => (
         <span
           key={text}
           className={cn(MONO, "absolute whitespace-nowrap font-bold leading-none text-transparent opacity-25", style)}

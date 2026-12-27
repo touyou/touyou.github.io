@@ -91,7 +91,7 @@ export default function ProgrammingQuizPage() {
       <main id="main" tabIndex={-1} className="flex flex-col outline-none">
         {/* 右（スマートフォンでは下）の iPhone は、その場で解ける体験版 */}
         <section className="relative overflow-hidden bg-[#F5F5F9]">
-          <BrandBackdrop />
+          <BrandBackdrop brace />
           <div className="relative mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-6 pb-20 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-8 lg:pb-24">
             <div className="flex flex-col items-start gap-8">
               <Image src="/programming-quiz/wordmark.png" alt="Programming Quiz" width={800} height={230} priority className="h-auto w-[min(300px,82%)]" />
