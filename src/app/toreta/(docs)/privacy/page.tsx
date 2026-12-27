@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const EFFECTIVE_DATE = "2026-12-26";
+const EFFECTIVE_DATE = "2026-12-27";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 /**
