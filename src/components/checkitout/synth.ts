@@ -79,7 +79,11 @@ export class PadSynth {
   playTake(effect: Effect) {
     const ctx = this.ensure();
     const t = ctx.currentTime + 0.02;
-    this.take?.gain.setTargetAtTime(0, ctx.currentTime, 0.01);
+    const previous = this.take;
+    if (previous) {
+      previous.gain.setTargetAtTime(0, ctx.currentTime, 0.01);
+      setTimeout(() => previous.disconnect(), 200);
+    }
     const take = ctx.createGain();
     take.connect(this.output!);
     this.take = take;
