@@ -77,7 +77,7 @@ export function GenreMix() {
             もう一回まぜる
           </button>
         </div>
-        <ol className="grid grid-cols-5 gap-2 sm:grid-cols-10 sm:gap-3" aria-hidden>
+        <ol className="grid grid-cols-5 gap-2 sm:grid-cols-10 sm:gap-3" aria-label="1 回分の問題のジャンルの並び">
           {Array.from({ length: QUESTIONS_PER_GAME }, (_, i) => {
             const id = game[i];
             return (
@@ -86,7 +86,12 @@ export function GenreMix() {
                 className="flex aspect-square items-center justify-center rounded-[16px] bg-white ring-1 ring-inset ring-black/10 transition-colors"
                 style={id && { background: `${CATEGORIES[id].color}26`, boxShadow: `inset 0 0 0 1.5px ${CATEGORIES[id].color}80` }}
               >
-                {id && <CategoryGlyph id={id} className="h-[46%] w-[46%]" />}
+                {id && (
+                  <>
+                    <CategoryGlyph id={id} className="h-[46%] w-[46%]" />
+                    <span className="sr-only">{CATEGORIES[id].title}</span>
+                  </>
+                )}
               </li>
             );
           })}
