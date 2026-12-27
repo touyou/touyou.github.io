@@ -27,7 +27,7 @@ const GOLD = "#C9A55A";
 export const viewport: Viewport = { themeColor: "#0B0C18" };
 
 export const metadata: Metadata = {
-  title: "月屏風 — 満ちては欠ける、てのひらの屏風",
+  title: "月屏風｜満ちては欠ける、てのひらの屏風",
   description:
     "閉じれば朔、ひらけば望。折りたたみの iPhone をひらく角度が、そのまま月の満ち欠けになる屏風絵のアプリ。ホーム画面には、今夜の空と同じ月をかけられます。通知も、広告も、ログインもありません。",
   // 紹介画像は public/og/tsukibyobu.png（byobu-render で書き出した 1200×630）
@@ -166,7 +166,7 @@ export default function TsukibyobuPage() {
               <Tonight />
             </div>
             <Words title={["今夜の空と、", "同じ月。"]}>
-              <p>ホーム画面には「今宵の月」を。いつもの屏風に、今夜の月がかかります。十六夜や有明月など、欠けていく夜も描きます。</p>
+              <p>ホーム画面には「今宵の月」を置けます。いつもの屏風に、今夜の月がかかります。十六夜や有明月など、欠けていく夜も描きます。</p>
               <p>ロック画面には、月の形と呼び名を置けます。</p>
               <p>折りたたみでない iPhone や iPad では、アプリをひらくと新月から満ちていき、今夜の月で止まります。</p>
             </Words>
