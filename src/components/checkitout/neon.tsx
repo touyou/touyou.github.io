@@ -117,17 +117,18 @@ const CONFETTI_COLORS = ["#FFFFFF", "#FFFFFF", "#FFFFFF", PAD_COLORS.red, "#FFFF
 /** avoid（Confetti の中の座標）に入る紙片は描かない。見出しに紙片が重ならないようにする */
 type Rect = { x: number; y: number; w: number; h: number };
 
-export function Confetti({ x, y, w, h, count, unit = 1, seed = 1, avoid }: { x: number; y: number; w: number; h: number; count: number; unit?: number; seed?: number; avoid?: Rect }) {
+export function Confetti({ x, y, w, h, count, unit = 1, seed = 1, avoid }: { x: number; y: number; w: number; h: number; count: number; unit?: number; seed?: number; avoid?: Rect | Rect[] }) {
   const rand = (i: number, k: number) => {
     const v = Math.sin((i + 1) * 12.9898 * seed + k * 78.233) * 43758.5453;
     return v - Math.floor(v);
   };
+  const avoided = avoid ? [avoid].flat() : [];
   return (
     <div className="pointer-events-none absolute" style={{ left: x, top: y, width: w, height: h, zIndex: 2 }} aria-hidden>
       {Array.from({ length: count }, (_, i) => {
         const px = rand(i, 1) * w;
         const py = rand(i, 2) * h;
-        if (avoid && px > avoid.x && px < avoid.x + avoid.w && py > avoid.y && py < avoid.y + avoid.h) return null;
+        if (avoided.some((r) => px > r.x && px < r.x + r.w && py > r.y && py < r.y + r.h)) return null;
         const near = rand(i, 5) > 0.82;
         const size = (near ? 1.8 : 1) * unit * (0.7 + rand(i, 3) * 0.6);
         return (

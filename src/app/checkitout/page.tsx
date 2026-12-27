@@ -6,7 +6,7 @@ import { Faq, type FaqItem, MakerNote, Phrases, SafeAreaColor } from "@/componen
 import { AssignDemo } from "@/components/checkitout/AssignDemo";
 import { CheckitoutIcon } from "@/components/checkitout/CheckitoutIcon";
 import { EffectLab } from "@/components/checkitout/EffectLab";
-import { DeviceShapes, PlayingFigures, SpokenPhrases } from "@/components/checkitout/figures";
+import { DeviceShapes, PlayingFigures, ShortcutActions, SpokenPhrases } from "@/components/checkitout/figures";
 import { CkBand, CkHeading, CkNav, CkPage, CkPillLink } from "@/components/checkitout/lp";
 import { Confetti, NeonPad } from "@/components/checkitout/neon";
 import { PadDemo } from "@/components/checkitout/PadDemo";
@@ -115,7 +115,10 @@ export default function CheckitoutPage() {
         <section className="relative isolate overflow-hidden">
           <div className="absolute left-1/2 top-0 -z-20 -translate-x-1/2" aria-hidden>
             <div className="relative h-[900px] w-[1920px]">
-              <Confetti x={0} y={0} w={1920} h={900} count={110} unit={1.3} seed={4} avoid={{ x: 290, y: 60, w: 700, h: 620 }} />
+              <Confetti x={0} y={0} w={1920} h={900} count={110} unit={1.3} seed={4} avoid={[
+                  { x: 370, y: 60, w: 600, h: 640 },
+                  { x: 990, y: 640, w: 540, h: 170 },
+                ]} />
             </div>
           </div>
           <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-6 pb-24 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
@@ -172,8 +175,10 @@ export default function CheckitoutPage() {
 
         <CkBand glow="green">
           <CkHeading title={["Siri に頼んで、", "鳴らす。録る。"]} />
-          <SpokenPhrases />
-          <p className="max-w-2xl text-[16px] leading-[1.8] text-white/70">ショートカット App では、パッドへの割り当てや、音の削除も組み込めます。iPhone・iPad 版の機能です。</p>
+          <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+            <SpokenPhrases />
+            <ShortcutActions />
+          </div>
         </CkBand>
 
         <CkBand glow="blue" side="left">

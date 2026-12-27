@@ -155,11 +155,11 @@ export function PadDemo() {
     <div className="relative flex w-full max-w-[500px] flex-col items-center gap-7">
       {/* 押したパッドの色で、後ろが光る */}
       <span
-        className="pointer-events-none absolute -inset-[22%] -z-10 opacity-40 motion-safe:transition-colors motion-safe:duration-500"
-        style={{ color: aura, background: "radial-gradient(closest-side, currentColor, transparent)" }}
+        className="pointer-events-none absolute -inset-x-[24%] -inset-y-[12%] -z-10 opacity-40 motion-safe:transition-colors motion-safe:duration-500"
+        style={{ color: aura, background: "radial-gradient(ellipse closest-side, currentColor, transparent)" }}
         aria-hidden
       />
-      <div className="grid w-full grid-cols-4 gap-[3%]" role="group" aria-label="16 個のパッド">
+      <div className="grid w-full grid-cols-4 gap-[clamp(8px,2vw,14px)]" role="group" aria-label="16 個のパッド">
         {DEMO_PADS.map((pad) => {
           const on = lit.has(pad.index);
           return (

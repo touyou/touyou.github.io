@@ -54,7 +54,7 @@ export function AssignDemo() {
   return (
     <div className="flex w-full flex-col gap-5">
       <div className="grid gap-5 rounded-[32px] p-5 ring-1 ring-inset ring-white/15 sm:grid-cols-[1.15fr_1fr] sm:gap-6 sm:p-7" style={{ background: APP_BACKGROUND }}>
-        <div className="grid grid-cols-4 gap-[3%] self-center" role="group" aria-label="割り当て先のパッド">
+        <div className="grid grid-cols-4 gap-2 self-center" role="group" aria-label="割り当て先のパッド">
           {DEMO_PADS.map(({ index, color }) => {
             const name = sounds.find((s) => s.pad === index)?.name;
             return (
