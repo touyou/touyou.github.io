@@ -122,10 +122,13 @@ export default function TsukibyobuPage() {
       <main id="main" tabIndex={-1} className="flex flex-col outline-none">
         {/* 縦書きの題を右に立て、ひらいた屏風を左に置く */}
         <section className="mx-auto grid w-full max-w-6xl gap-x-12 gap-y-8 px-6 pb-20 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-10">
-          <h1 className="flex h-[21rem] flex-col flex-wrap justify-self-end text-[clamp(36px,4.6vw,56px)] font-semibold leading-[1.6] tracking-[0.06em] [writing-mode:vertical-rl] max-lg:justify-self-start sm:h-[24rem] lg:col-start-2 lg:h-[34rem] lg:self-center">
-            <span>満ちては欠ける、</span>
-            <span>てのひらの屏風。</span>
-          </h1>
+          <div className="flex items-end justify-between lg:col-start-2 lg:self-center">
+            <TsukibyobuIcon className="h-20 w-20 lg:hidden" />
+            <h1 className="flex h-[21rem] flex-col text-[clamp(38px,4.6vw,56px)] font-semibold leading-[1.6] tracking-[0.06em] [writing-mode:vertical-rl] sm:h-[24rem] lg:h-[34rem]">
+              <span>満ちては欠ける、</span>
+              <span>てのひらの屏風。</span>
+            </h1>
+          </div>
           <Image
             src="/tsukibyobu/hero-duo-open.webp"
             alt="ひらいた iPhone Duo に、富士と湖の秋の屏風絵と満ちかけた月"
@@ -255,7 +258,7 @@ export default function TsukibyobuPage() {
 
         <section className="bg-[#090808]">
           <div className="mx-auto grid w-full max-w-6xl gap-x-20 gap-y-12 px-6 py-20 sm:py-28 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-            <h2 className="flex h-[17rem] flex-col text-[clamp(28px,4.2vw,44px)] font-semibold leading-[1.8] tracking-[0.08em] [writing-mode:vertical-rl] lg:col-start-2 lg:row-start-1 lg:h-[22rem]">
+            <h2 className="flex h-[17rem] flex-col text-[clamp(28px,4.2vw,44px)] font-semibold leading-[1.8] tracking-[0.08em] [writing-mode:vertical-rl] lg:col-start-2 lg:row-start-1 lg:h-[27rem]">
               <span>通知も、</span>
               <span>広告も、</span>
               <span>ログインもなし。</span>
