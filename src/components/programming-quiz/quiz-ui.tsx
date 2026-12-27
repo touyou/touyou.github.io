@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-
 /**
  * 画面の描き直しに使う小さな部品。
  * 色はアプリ（QuizLiT/Quiz/Models/Question.swift の QuizCategory.tint、各画面の .tint）に合わせて、iOS のシステムカラーの値を使う。
@@ -14,10 +12,13 @@ export const RED = "#FF3B30";
 export type CategoryId = "basic" | "iphone" | "algorithm";
 
 export const CATEGORIES: Record<CategoryId, { title: string; color: string; count: number }> = {
-  basic: { title: "プログラミング知識編", color: "#007AFF", count: 10 },
-  iphone: { title: "iPhoneアプリ開発編", color: GREEN, count: 10 },
-  algorithm: { title: "アルゴリズム編", color: "#FF9500", count: 7 },
+  basic: { title: "プログラミング知識編", color: "#007AFF", count: 29 },
+  iphone: { title: "iPhoneアプリ開発編", color: GREEN, count: 28 },
+  algorithm: { title: "アルゴリズム編", color: "#FF9500", count: 25 },
 };
+
+export const CATEGORY_IDS: CategoryId[] = ["basic", "iphone", "algorithm"];
+export const TOTAL_QUESTIONS = CATEGORY_IDS.reduce((sum, id) => sum + CATEGORIES[id].count, 0);
 
 /** カテゴリのアイコン（本・iPhone・点を結んだ三角形） */
 export function CategoryGlyph({ id, className }: { id: CategoryId; className?: string }) {
@@ -107,21 +108,6 @@ export function Sparkles({ className, color = PURPLE }: { className?: string; co
   );
 }
 
-/** ホーム画面のカテゴリ選択カード（HomeView の CategoryCard） */
-export function CategoryRow({ id, selected, className }: { id: CategoryId; selected: boolean; className?: string }) {
-  const { title, color } = CATEGORIES[id];
-  return (
-    <div
-      className={cn("flex items-center gap-3 rounded-[16px] bg-white px-4 py-3.5", className)}
-      style={{ boxShadow: selected ? `inset 0 0 0 2px ${color}` : undefined }}
-    >
-      <CategoryGlyph id={id} className="h-5 w-5 shrink-0" />
-      <span className="flex-1 truncate text-[13px] font-semibold">{title}</span>
-      <CheckCircle checked={selected} color={color} className="h-5 w-5 shrink-0" />
-    </div>
-  );
-}
-
 /** 再生の三角（ショートカットの play.fill） */
 export function PlayGlyph({ className }: { className?: string }) {
   return (
@@ -131,22 +117,12 @@ export function PlayGlyph({ className }: { className?: string }) {
   );
 }
 
-/** マイク（Siri の見出し用） */
-export function MicGlyph({ className }: { className?: string }) {
+/** 交差する矢印（ショートカットの shuffle） */
+export function ShuffleGlyph({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" stroke="white" strokeWidth={2} strokeLinecap="round">
-      <rect x="9" y="3" width="6" height="11" rx="3" fill="white" />
-      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
-    </svg>
-  );
-}
-
-/** iPad（iPad 対応の見出し用） */
-export function IpadGlyph({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" stroke="white" strokeWidth={2}>
-      <rect x="4.5" y="2.5" width="15" height="19" rx="2.5" />
-      <path d="M10.5 18.5h3" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" stroke="white" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 7h3.5c5 0 5.5 10 10.5 10H21M3 17h3.5c2 0 3.2-1.6 4.2-3.5M13.3 10.5c1-1.9 2.2-3.5 4.2-3.5H21" />
+      <path d="m18 4 3 3-3 3m0 4 3 3-3 3" />
     </svg>
   );
 }

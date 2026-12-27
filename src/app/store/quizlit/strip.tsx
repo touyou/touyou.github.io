@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { BRAND, Caret, MONO } from "@/components/programming-quiz/brand";
 import { AiProgress } from "@/components/programming-quiz/Screens";
 import { QuizIcon } from "@/components/programming-quiz/QuizIcon";
 import { CATEGORIES, type CategoryId, CategoryGlyph, ResultMark, Sparkles } from "@/components/programming-quiz/quiz-ui";
@@ -27,21 +28,19 @@ export const FRAME = {
 } as const;
 export type QuizDevice = keyof typeof FRAME;
 
-/** アイコンのワードマークの色（AppIcon.icon の前景から測った値） */
-export const BRAND = { teal: "#00A0BE", green: "#41B645", magenta: "#B21889", bg: "#F5F5F9", ink: "#1C1C1E" } as const;
+export { BRAND, Caret, MONO };
 
 type ScreenKey = "home" | "question" | "answered" | "result";
 type ShotSet = Record<ScreenKey, string>;
 export type QuizShots = { iphone: ShotSet; ipad: ShotSet; duoOpen?: ShotSet; duoClosed?: ShotSet };
 
 export const FONT = "font-[-apple-system,BlinkMacSystemFont,'Hiragino_Sans','Hiragino_Kaku_Gothic_ProN','Noto_Sans_JP',sans-serif]";
-export const MONO = "font-[ui-monospace,'SF_Mono',Menlo,'Hiragino_Sans',monospace]";
 // 部品はどれも同じ長い影で浮かせる。影の向きと長さをそろえると、ばらばらの部品が 1 枚の絵になる
 // box-shadow の大きなぼかしは Chrome で四角く切れて写るので、filter の drop-shadow にする
 export const FLOAT = "[filter:drop-shadow(0_28px_32px_rgba(20,30,50,0.22))_drop-shadow(0_6px_8px_rgba(20,30,50,0.12))]";
 
 const COPY = {
-  eyebrows: ["3 択クイズ", "3 ジャンル・全 27 問", "答え合わせ", "AI におまかせ出題", "結果発表", "iPad・Siri"],
+  eyebrows: ["3 択クイズ", "3 ジャンル・全 82 問", "答え合わせ", "AI におまかせ出題", "結果発表", "iPad・Siri"],
   titles: [
     ["3 択で腕だめし、", "プログラミングの知識。"],
     ["3 つのジャンルを、", "組み合わせて出題。"],
@@ -59,11 +58,6 @@ const TITLE = {
   ipad: { size: 64, eyebrow: 26, top: 150, inset: 72, width: 888 },
   duoInner: { size: 56, eyebrow: 24, top: 96, inset: 84, width: 760 },
 } as const;
-
-/** 見出しの終わりに置くカーソル。ワードマークの右端の縦線と i のマゼンタから */
-export function Caret() {
-  return <span className="ml-[0.08em] inline-block h-[0.92em] w-[0.09em] translate-y-[0.12em] rounded-[1px]" style={{ background: BRAND.magenta }} aria-hidden />;
-}
 
 /** // で始まる小見出し。ワードマークの //Quiz の緑 */
 export function Eyebrow({ children, size }: { children: ReactNode; size: number }) {
