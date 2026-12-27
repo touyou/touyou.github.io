@@ -52,12 +52,12 @@ const FACTS: [string, ReactNode][] = [
 export const viewport: Viewport = { themeColor: "#F5F5F9" };
 
 export const metadata: Metadata = {
-  title: "Programming Quiz — 3 択で試す、プログラミングの知識",
+  title: "Programming Quiz — 3 択で腕だめし、プログラミングの知識",
   description: `プログラミング言語の由来、iPhone アプリ開発、アルゴリズムの ${TOTAL_QUESTIONS} 問から、1 回 ${QUESTIONS_PER_GAME} 問の 3 択クイズに挑戦できる iPhone・iPad アプリ。好きなテーマで AI に問題をつくってもらうこともできます。`,
   // 紹介画像は public/og/programming-quiz.png（ページの絵を 1200×630 で撮ったもの）
   openGraph: {
     title: "Programming Quiz",
-    description: "3 択で試す、プログラミングの知識。",
+    description: "3 択で腕だめし、プログラミングの知識。",
     url: "https://www.touyou.dev/programming-quiz",
     siteName: "touyou.dev",
     locale: "ja_JP",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Programming Quiz",
-    description: "3 択で試す、プログラミングの知識。",
+    description: "3 択で腕だめし、プログラミングの知識。",
     images: ["https://www.touyou.dev/og/programming-quiz.png"],
   },
 };
