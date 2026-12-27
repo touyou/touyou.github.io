@@ -41,12 +41,10 @@ export function MiniPad({
 export function MiniPadGrid({
   pressed = [],
   labels = {},
-  highlight,
   className,
 }: {
   pressed?: number[];
   labels?: Record<number, string>;
-  highlight?: number;
   className?: string;
 }) {
   return (
@@ -57,7 +55,7 @@ export function MiniPadGrid({
           color={ROW_COLORS[Math.floor(i / 4)]}
           pressed={pressed.includes(i)}
           label={labels[i]}
-          className={cn("border-2", highlight === i && "ring-2 ring-white ring-offset-1 ring-offset-black")}
+          className="border-2"
         />
       ))}
     </div>
