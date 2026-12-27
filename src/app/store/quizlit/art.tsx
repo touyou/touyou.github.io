@@ -21,7 +21,7 @@ const COPY = {
   header: "3 択で腕だめし。",
   headerSub: "プログラミング知識・iPhone アプリ開発・アルゴリズム",
   search: ["好きなテーマで、", "AI が出題。"],
-  searchSub: "全 27 問の 3 択クイズに、AI のオリジナル問題も。",
+  searchSub: "全 82 問の 3 択クイズに、AI のオリジナル問題も。",
 };
 
 export function QuizStoreArt({ kind, shots }: { kind: ArtKind; shots: QuizShots }) {

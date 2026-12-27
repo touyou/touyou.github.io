@@ -9,7 +9,7 @@ import { CATEGORIES, CategoryGlyph, type CategoryId, Crown, GREEN, INDIGO, RED, 
 
 /**
  * ページの上で実際に解ける 3 問の体験版。画面のつくりはアプリの QuizView / ResultView に合わせる。
- * 問題はアプリの QuizData.swift から、時間がたっても答えが変わらないものを各カテゴリ 1 問ずつ選んでいる。
+ * 問題はアプリの QuizData.swift から、時間がたっても答えが変わらないものを各カテゴリ 1 問ずつ選んでいる。アプリは選択肢の並びを毎回入れ替えるので、ここでも正解の位置を散らす。
  * 動きは Tailwind の motion-safe でだけ付けるので、動きを減らす設定のときは切り替えだけになる。
  */
 
@@ -19,8 +19,8 @@ const QUESTIONS: Question[] = [
   {
     category: "basic",
     text: "プログラミング言語Pythonの名前の由来となったとされるGuido van Rossumの大好きな番組といえば？",
-    choices: ["空飛ぶモンティ・パイソン", "山登りモンティ・パイソン", "宇宙に行くモンティ・パイソン"],
-    answer: 0,
+    choices: ["山登りモンティ・パイソン", "空飛ぶモンティ・パイソン", "宇宙に行くモンティ・パイソン"],
+    answer: 1,
   },
   {
     category: "iphone",
@@ -31,8 +31,8 @@ const QUESTIONS: Question[] = [
   {
     category: "algorithm",
     text: "再帰関数を用いて木の根をたどるように探索するアルゴリズムといえば？",
-    choices: ["深さ優先探索", "幅優先探索", "木の根探索"],
-    answer: 0,
+    choices: ["幅優先探索", "木の根探索", "深さ優先探索"],
+    answer: 2,
   },
 ];
 
