@@ -4,14 +4,17 @@ import type { Metadata } from "next";
  * チェケラのプライバシーポリシー。iOS 版について書いてあることは、すべて iOS 版の実装（CheckItOut リポジトリ）で確かめたもの。
  * - マイク：Checkitout/Audio/AudioEngine.swift の Recorder（録音は一時フォルダの temp.wav → 保存で Documents/<UUID>.wav に移す）
  * - 一覧：Checkitout/Model/SoundData.swift（SwiftData。entitlements がなく CloudKit 同期はしない）
- * - 削除：Checkitout/Views/ContentView.swift の delete（録音ファイルも消す）
+ * - 削除：Checkitout/Services/SoundLibraryService.swift の delete（録音ファイルも消す）
+ * - エフェクト：Checkitout/Audio/VoiceEffect.swift（端末の中で処理し、一時フォルダの temp-effect.wav に書き出す）
+ * - 年齢の範囲：Services/AgeRangeRequest.swift、チップ：Services/TipJar.swift、レビューの記録：Services/ReviewPrompt.swift
+ * - Siri：CheckitoutShortcuts.swift（音の名前を updateAppShortcutParameters でシステムに渡す）
  * - 外部ライブラリは、旧版のデータを移すためだけの RealmSwift のみ（Services/Migration.swift）。通信するコードはない。
  * アプリの実装を変えたら、ここも直す。
  *
  * Android 版（dev.touyou.checkitoutandroid）のソースは手元にないため、録音を端末の中にだけ保存し、通信や広告・解析の SDK がない点は
  * 開発者の確認（2026-10-08）に基づいて「iOS 版と同じ」と書いている。操作の名前（REC / SAVE など）や一時ファイルの扱いは iOS 版の実装の話なので、そう断っている。
  */
-const EFFECTIVE_DATE = "2026-10-08";
+const EFFECTIVE_DATE = "2026-12-27";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
@@ -40,23 +43,46 @@ export default function CheckitoutPrivacyPage() {
 
       <h2>マイクの使用</h2>
       <p>
-        チェケラは、音を録音してパッドに割り当てるためにマイクを使います。マイクの使用の許可は、録音パネルを開いたときに求めます。マイクを使うのは、録音パネルで「REC」を押してから「STOP」を押すまでの間だけです。
+        チェケラは、音を録音してパッドに割り当てるためにマイクを使います。マイクの使用の許可は、録音パネルを開いたときに求めます。マイクを使うのは、録音パネルで「REC」を押してから「STOP」を押すまでの間だけです。Siri やショートカットから録音を始めるときも、開くのは録音パネルまでで、「REC」を押すまで録音しません。
       </p>
-      <p>録音中に表示する波形は、そのときの音量から作るもので、保存しません。</p>
+      <p>録音中に表示する波形は、そのときの音量から作るもので、保存しません。録った音にかけるエフェクトは、端末の中で処理します。</p>
       <p>
         マイクの許可は、iPhone・iPad では「設定」›「プライバシーとセキュリティ」›「マイク」から、Android では端末の「設定」のアプリの権限から、いつでも取り消せます。取り消しても、録音以外の機能はそのまま使えます。
       </p>
 
       <h2>端末に保存するもの</h2>
       <ul>
-        <li>「SAVE」で保存した録音（音声ファイル）</li>
+        <li>保存した録音（音声ファイル）</li>
         <li>音の名前、割り当てたパッド、一覧での並び順</li>
       </ul>
       <p>
         これらはアプリの領域の中に保存され、クラウドで同期することはありません。ただし、端末のバックアップの設定によっては、iCloud バックアップや Google のバックアップ、コンピュータへのバックアップに含まれることがあります。
       </p>
-      <p>iPhone・iPad 版では、録音したあと「SAVE」を押さなかった音が、アプリの一時フォルダに残ることがあります。この音は、次に録音したときに上書きされます。</p>
+      <p>
+        iPhone・iPad 版では、録音したあと保存しなかった音や、聞きくらべるために作ったエフェクト付きの音が、アプリの一時フォルダに残ることがあります。これらは、次に同じ操作をしたときに上書きされます。
+      </p>
+      <p>iPhone・iPad 版では、このほかに次の情報を端末の中に保存します。</p>
+      <ul>
+        <li>「触れた瞬間に鳴らす」の設定</li>
+        <li>初めて開いた日、音を保存した回数、レビューをお願いしたバージョン（お願いを出す時期を決めるため）</li>
+        <li>新機能のお知らせを最後に確認したバージョン</li>
+        <li>年齢の範囲をたずねたことの記録（もう一度たずねないため。答えは含みません）</li>
+        <li>チップの取引の番号（送った回数を表示するため）</li>
+      </ul>
       <p>iPhone・iPad 版を以前のバージョンから更新した場合は、最初の起動時に、それまでの一覧を端末の中で新しい形式に移し、古い形式のデータを削除します。</p>
+
+      <h2>Siri とショートカット（iPhone・iPad 版）</h2>
+      <p>
+        音の名前を言って鳴らせるように、一覧にある音の名前を、iPhone・iPad の Siri とショートカットの仕組みに渡します。開発者には届きません。Siri に話しかけた内容の扱いは、Apple のプライバシーポリシーをご覧ください。
+      </p>
+
+      <h2>年齢の確認（iPhone・iPad 版）</h2>
+      <p>
+        年齢の確認が法律で決まっている地域では、起動したときに、Apple の仕組みで年齢の範囲をたずねます。答えは保存せず、開発者や第三者にも送信しません。答えによって、使える機能が変わることもありません。
+      </p>
+
+      <h2>チップ（iPhone・iPad 版）</h2>
+      <p>「開発を応援する」から送るチップの支払いは、Apple が処理します。開発者が、カード番号などの支払いの情報を受け取ることはありません。</p>
 
       <h2>データの削除</h2>
       <p>

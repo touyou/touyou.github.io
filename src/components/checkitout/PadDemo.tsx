@@ -6,9 +6,7 @@ import { Phrases } from "@/components/app-lp";
 import { cn } from "@/lib/utils";
 
 import { glow, RAISED } from "./lp";
-import { MiniModeControls, SoundRow } from "./mini-ui";
 import {
-  APP_BACKGROUND,
   DEMO_PADS,
   LOOP_BPM,
   LOOP_PATTERN,
@@ -21,9 +19,9 @@ import {
 import { PadSynth } from "./synth";
 
 /**
- * ヒーローの、押して鳴らせるパッド。アプリの縦長レイアウト（ContentView.swift の PortraitLayout）を描き直したもの。
+ * ヒーローの、押して鳴らせる 16 個のパッド。並びと色はアプリの再生の画面と同じ。
  * 音はアプリに入っている音ではなく、ブラウザの中で合成したドラム・ベース・和音・メロディ。人の声は使わない。
- * 「ループ」はこのページだけのおまけで、アプリの機能ではない。
+ * 「リズムを流す」はこのページだけのおまけで、アプリの機能ではない。
  */
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -151,63 +149,48 @@ export function PadDemo() {
     };
   }, []);
 
+  const aura = PAD_COLORS[DEMO_PADS[lastPad ?? 0].color];
+
   return (
-    <div className="flex flex-col items-center gap-5">
-      {/* iPhone。中身の高さに引っぱられないよう、枠は縦横比で決めて中をはみ出させない。画面の角丸は 52 − 11 = 41px */}
-      <div className="relative aspect-[9/19.5] w-full max-w-[300px] overflow-hidden rounded-[52px] border-[11px] border-[#2A2A2C] bg-[#2A2A2C] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_30px_80px_-20px_rgba(0,0,0,0.9)]">
-        <div className="flex h-full flex-col gap-3 overflow-hidden rounded-[41px] px-4 pb-9 pt-12 text-left text-white" style={{ background: APP_BACKGROUND }}>
-          {/* アプリはステータスバーを隠すので、Dynamic Island だけを描く */}
-          <span className="absolute left-1/2 top-3 h-[24px] w-[80px] -translate-x-1/2 rounded-full bg-black" aria-hidden />
-          <p className="text-center text-[17px] font-bold tracking-wide" aria-hidden>
-            チェケラ
-          </p>
-
-          <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="16 個のパッド">
-            {DEMO_PADS.map((pad) => {
-              const on = lit.has(pad.index);
-              return (
-                <button
-                  key={pad.index}
-                  type="button"
-                  aria-label={`${pad.name}を鳴らす`}
-                  aria-keyshortcuts={pad.key.toUpperCase()}
-                  onPointerDown={(event) => {
-                    // マウス・指は押した瞬間に鳴らす（離すまで待つと遅れて聞こえる）
-                    if (event.button !== 0) return;
-                    event.preventDefault();
-                    trigger(pad.index);
-                  }}
-                  onClick={(event) => {
-                    // キーボードの Enter・スペースで押したときだけ（detail が 0）。ポインターでは onPointerDown で鳴らしている
-                    if (event.detail === 0) trigger(pad.index);
-                  }}
-                  className={cn(
-                    "relative flex aspect-square touch-manipulation select-none items-end overflow-hidden rounded-[10px] border-[3px] p-1 outline-none focus-visible:ring-2 focus-visible:ring-white hover:brightness-125 motion-safe:transition motion-safe:duration-75",
-                    on && "motion-safe:scale-95",
-                  )}
-                  style={{ borderColor: PAD_COLORS[pad.color], background: on ? PAD_FILL_PRESSED : PAD_FILL, boxShadow: glow(pad.color, on ? 2 : 1) }}
-                >
-                  <span className="truncate text-[8px] font-semibold leading-none text-white/90">{pad.name}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* 下端の操作は、ホームインジケータの分（36px）だけ画面の端から離す */}
-          {/* 音の一覧。アプリと同じく残りの高さいっぱいに広げ、入りきらない行は下をぼかして隠す（アプリではスクロールできる） */}
-          <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-hidden rounded-xl bg-white/[0.06] p-1.5 ring-1 ring-white/10 [mask-image:linear-gradient(to_bottom,black_75%,transparent)]" aria-hidden>
-            {DEMO_PADS.map((pad) => (
-              <SoundRow key={pad.index} name={pad.name} pad={pad.index} selected={lastPad === pad.index} />
-            ))}
-          </div>
-
-          <div aria-hidden>
-            <MiniModeControls mode="play" />
-          </div>
-        </div>
+    <div className="relative flex w-full max-w-[500px] flex-col items-center gap-7">
+      {/* 押したパッドの色で、後ろが光る */}
+      <span
+        className="pointer-events-none absolute -inset-[22%] -z-10 opacity-40 motion-safe:transition-colors motion-safe:duration-500"
+        style={{ color: aura, background: "radial-gradient(closest-side, currentColor, transparent)" }}
+        aria-hidden
+      />
+      <div className="grid w-full grid-cols-4 gap-[3%]" role="group" aria-label="16 個のパッド">
+        {DEMO_PADS.map((pad) => {
+          const on = lit.has(pad.index);
+          return (
+            <button
+              key={pad.index}
+              type="button"
+              aria-label={`${pad.name}を鳴らす`}
+              aria-keyshortcuts={pad.key.toUpperCase()}
+              onPointerDown={(event) => {
+                // マウス・指は押した瞬間に鳴らす（離すまで待つと遅れて聞こえる）
+                if (event.button !== 0) return;
+                event.preventDefault();
+                trigger(pad.index);
+              }}
+              onClick={(event) => {
+                // キーボードの Enter・スペースで押したときだけ（detail が 0）。ポインターでは onPointerDown で鳴らしている
+                if (event.detail === 0) trigger(pad.index);
+              }}
+              className={cn(
+                "flex aspect-square touch-manipulation select-none items-center justify-center rounded-[16%] border-[clamp(3px,1vw,5px)] p-1 text-center text-[clamp(11px,3vw,15px)] font-bold leading-tight text-white outline-none hover:brightness-125 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-safe:transition motion-safe:duration-75",
+                on && "motion-safe:scale-95",
+              )}
+              style={{ borderColor: PAD_COLORS[pad.color], background: on ? PAD_FILL_PRESSED : PAD_FILL, boxShadow: glow(pad.color, on ? 2 : 1) }}
+            >
+              {pad.name}
+            </button>
+          );
+        })}
       </div>
 
-      <div className="flex flex-col items-center gap-3">
+      <div className="flex flex-col items-center gap-3 text-center">
         <button
           type="button"
           onClick={() => {
@@ -216,17 +199,17 @@ export function PadDemo() {
             setLooping((v) => !v);
           }}
           aria-pressed={looping}
-          className="h-11 min-w-[10em] rounded-full border-2 px-5 text-[15px] font-bold hover:brightness-125 motion-safe:transition"
+          className="h-12 min-w-[10em] rounded-full border-2 px-6 text-[16px] font-bold hover:brightness-125 motion-safe:transition"
           style={{ borderColor: PAD_COLORS.green, color: PAD_COLORS.green, background: RAISED, boxShadow: glow("green", looping ? 2 : 1) }}
         >
           {looping ? "リズムを止める" : "リズムを流す"}
         </button>
-        <p className="flex max-w-sm flex-col gap-1 text-xs leading-[1.7] text-white/55">
-          <span className="hidden sm:inline">
+        <p className="flex flex-col gap-1 text-[13px] leading-[1.7] text-white/60">
+          <span className="hidden lg:inline">
             <Phrases phrases={["キーボードの", "1〜4・Q〜R・A〜F・Z〜V", "でも鳴らせます。"]} />
           </span>
           <span>
-            <Phrases phrases={["このページの音は", "ブラウザで合成したもので、", "アプリに入っている", "音とは違います。"]} />
+            <Phrases phrases={["このページの音は、", "ブラウザで合成したものです。"]} />
           </span>
         </p>
       </div>

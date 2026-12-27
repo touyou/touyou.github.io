@@ -28,7 +28,10 @@ export type Voice =
   | { kind: "clap" }
   | { kind: "bass"; frequency: number }
   | { kind: "chord"; frequencies: number[] }
-  | { kind: "bleep"; frequency: number };
+  | { kind: "bleep"; frequency: number }
+  | { kind: "cup" }
+  | { kind: "knock" }
+  | { kind: "whistle" };
 
 export type DemoPad = { index: number; color: PadColor; name: string; voice: Voice; key: string };
 

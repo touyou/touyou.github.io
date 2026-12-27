@@ -1,3 +1,4 @@
+import { ECHO, type Effect, HIT_DECAY, pitchRatio, TAKE_HITS } from "./effects";
 import type { Voice } from "./pads";
 
 /**
@@ -8,6 +9,8 @@ export class PadSynth {
   private context: AudioContext | null = null;
   private output: AudioNode | null = null;
   private noise: AudioBuffer | null = null;
+  private hall: AudioBuffer | null = null;
+  private take: GainNode | null = null;
 
   /** 操作のたびに呼ぶ。初回だけ AudioContext を作り、止まっていれば再開する */
   ensure(): AudioContext {
@@ -34,6 +37,8 @@ export class PadSynth {
     this.context = null;
     this.output = null;
     this.noise = null;
+    this.hall = null;
+    this.take = null;
   }
 
   /** when を省くとすぐに鳴らす */
@@ -60,7 +65,95 @@ export class PadSynth {
         return this.tone(ctx, out, t, voice.frequencies, { type: "sawtooth", gain: 0.12, attack: 0.02, decay: 0.9, cutoff: 1800 });
       case "bleep":
         return this.tone(ctx, out, t, [voice.frequency], { type: "square", gain: 0.16, attack: 0.003, decay: 0.28, cutoff: 3200 });
+      case "cup":
+        return this.cup(ctx, out, t, { gain: 1, ratio: 1, decay: 0.4 });
+      case "knock":
+        this.noiseHit(ctx, out, t, { type: "lowpass", frequency: 900, gain: 0.7, decay: 0.05 });
+        return this.tone(ctx, out, t, [165, 247], { type: "sine", gain: 0.5, attack: 0.002, decay: 0.12, cutoff: 1200 });
+      case "whistle":
+        return this.whistle(ctx, out, t);
     }
+  }
+
+  /** 録音の見本（コップを 4 回たたく音）を、エフェクトをかけて鳴らす。前の見本が鳴っていれば止める */
+  playTake(effect: Effect) {
+    const ctx = this.ensure();
+    const t = ctx.currentTime + 0.02;
+    this.take?.gain.setTargetAtTime(0, ctx.currentTime, 0.01);
+    const take = ctx.createGain();
+    take.connect(this.output!);
+    this.take = take;
+
+    const input = ctx.createGain();
+    input.connect(take);
+    if (effect.id === "echo") {
+      const delay = ctx.createDelay(1);
+      delay.delayTime.value = ECHO.delay;
+      const feedback = ctx.createGain();
+      feedback.gain.value = ECHO.feedback;
+      const wet = ctx.createGain();
+      wet.gain.value = ECHO.wet / (1 - ECHO.wet);
+      input.connect(delay).connect(wet).connect(take);
+      delay.connect(feedback).connect(delay);
+    }
+    if (effect.id === "hall") {
+      const reverb = ctx.createConvolver();
+      reverb.buffer = this.hallBuffer(ctx);
+      const wet = ctx.createGain();
+      wet.gain.value = 0.9;
+      input.connect(reverb).connect(wet).connect(take);
+    }
+    for (const hit of TAKE_HITS) {
+      this.cup(ctx, input, t + hit.at / effect.rate, { gain: hit.gain, ratio: pitchRatio(effect), decay: (HIT_DECAY * 2.5) / effect.rate });
+    }
+  }
+
+  /** ガラスのコップをたたいた音。倍音を整数倍からずらすと、金物やガラスらしく聞こえる */
+  private cup(ctx: AudioContext, out: AudioNode, t: number, { gain: level, ratio, decay }: { gain: number; ratio: number; decay: number }) {
+    for (const [multiple, strength] of [
+      [1, 0.5],
+      [2.76, 0.28],
+      [5.4, 0.12],
+    ]) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = 1180 * multiple * ratio;
+      gain.gain.setValueAtTime(level * strength, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + decay / Math.sqrt(multiple));
+      osc.connect(gain).connect(out);
+      osc.start(t);
+      osc.stop(t + decay + 0.05);
+    }
+  }
+
+  private whistle(ctx: AudioContext, out: AudioNode, t: number) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.setValueAtTime(1050, t);
+    osc.frequency.exponentialRampToValueAtTime(1570, t + 0.16);
+    osc.frequency.setValueAtTime(1570, t + 0.3);
+    osc.frequency.exponentialRampToValueAtTime(1250, t + 0.5);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.35, t + 0.04);
+    gain.gain.setValueAtTime(0.35, t + 0.38);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+    osc.connect(gain).connect(out);
+    osc.start(t);
+    osc.stop(t + 0.6);
+  }
+
+  /** ホールの響き。だんだん小さくなる雑音を左右で変えて作り、使い回す */
+  private hallBuffer(ctx: AudioContext): AudioBuffer {
+    if (!this.hall) {
+      const length = Math.floor(ctx.sampleRate * 2.2);
+      const buffer = ctx.createBuffer(2, length, ctx.sampleRate);
+      for (let channel = 0; channel < 2; channel++) {
+        const data = buffer.getChannelData(channel);
+        for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 3;
+      }
+      this.hall = buffer;
+    }
+    return this.hall;
   }
 
   private kick(ctx: AudioContext, out: AudioNode, t: number) {

@@ -50,70 +50,30 @@ export function CkNav({ icon, name, home, children }: { icon: ReactNode; name: s
   );
 }
 
-/** 帯。地の黒と、一段明るい黒を交互に置く */
-export function CkBand({ tone = "base", children, className }: { tone?: "base" | "raised"; children: ReactNode; className?: string }) {
+/** 節。glow を渡すと、そのパッドの色の光を片側に敷く */
+export function CkBand({ glow: color, side = "right", children, className }: { glow?: PadColor; side?: "left" | "right"; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("border-t border-white/[0.06]", tone === "raised" && "bg-white/[0.03]")}>
-      <div className={cn("mx-auto flex w-full max-w-5xl flex-col gap-12 px-6 py-24 sm:py-32", className)}>{children}</div>
+    <section className="relative isolate overflow-hidden">
+      {color && (
+        <span
+          className={cn("pointer-events-none absolute top-1/2 -z-10 h-[900px] w-[900px] -translate-y-1/2 opacity-[0.22]", side === "right" ? "-right-[380px]" : "-left-[380px]")}
+          style={{ background: `radial-gradient(closest-side, ${PAD_COLORS[color]}, transparent)` }}
+          aria-hidden
+        />
+      )}
+      <div className={cn("mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-20 sm:py-28", className)}>{children}</div>
     </section>
   );
 }
 
-/** 中央寄せの見出し。title は文節ごとに渡す。上に 4 色の短い線を置き、パッドの並びを思わせる */
-export function CkHeading({ title, children }: { title: string[]; children?: ReactNode }) {
+/** 節の見出し。title は折り返してよい位置で区切って渡す */
+export function CkHeading({ title, children, className }: { title: string[]; children?: ReactNode; className?: string }) {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
-      <ColorBars />
-      <h2 className="text-[clamp(28px,5vw,48px)] font-bold leading-[1.2] tracking-[-0.015em] [font-feature-settings:'palt']">
+    <div className={cn("flex max-w-2xl flex-col gap-5", className)}>
+      <h2 className="text-[clamp(34px,5.4vw,60px)] font-black leading-[1.16] tracking-[-0.03em] [font-feature-settings:'palt']">
         <Phrases phrases={title} />
       </h2>
-      {children && <p className="text-[clamp(16px,2vw,19px)] leading-[1.8] text-white/65">{children}</p>}
-    </div>
-  );
-}
-
-/** 赤・黄・緑・青の短い線 */
-export function ColorBars({ className }: { className?: string }) {
-  return (
-    <span className={cn("flex gap-1.5", className)} aria-hidden>
-      {(Object.keys(PAD_COLORS) as PadColor[]).map((color) => (
-        <span key={color} className="h-1 w-5 rounded-full" style={{ background: PAD_COLORS[color], boxShadow: `0 0 8px ${PAD_COLORS[color]}` }} />
-      ))}
-    </span>
-  );
-}
-
-/**
- * タイル。色はタイルの中の図（パッドなど）にだけ使い、縁は全周同じ細い線にする。
- * 一辺だけ色を付ける装飾は使わない。
- * 図（children）は高さを固定して下端に置き、本文の長さが違っても同じ行のタイルで図の位置がそろうようにする。
- */
-export function CkTile({
-  title,
-  body,
-  visualHeight = "h-40",
-  className,
-  children,
-}: {
-  /** 折り返す位置を決めたいときは文節ごとの配列で渡す */
-  title: string | string[];
-  body: ReactNode;
-  /** 図の色合いの目安。縁には使わない */
-  color?: PadColor;
-  visualHeight?: string;
-  className?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div
-      className={cn("flex w-full flex-col gap-6 overflow-hidden rounded-[24px] p-7 ring-1 ring-inset ring-white/[0.08]", className)}
-      style={{ background: RAISED }}
-    >
-      <div className="flex flex-col gap-1.5">
-        <h3 className="text-xl font-bold tracking-tight">{Array.isArray(title) ? <Phrases phrases={title} /> : title}</h3>
-        <p className="text-[15px] leading-[1.8] text-white/60">{body}</p>
-      </div>
-      {children && <div className={cn("mt-auto flex w-full items-center justify-center", visualHeight)}>{children}</div>}
+      {children && <p className="text-[clamp(17px,2vw,20px)] leading-[1.8] text-white/75">{children}</p>}
     </div>
   );
 }

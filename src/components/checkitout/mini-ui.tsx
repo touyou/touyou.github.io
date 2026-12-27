@@ -83,35 +83,6 @@ export function SoundRow({ name, pad, selected = false }: { name: string; pad: n
   );
 }
 
-/** 録音パネル。波形と、REC・STOP・PLAY・SAVE のボタン、名前の欄 */
-export function MiniRecordPanel() {
-  // 波形は固定の見本。左右対称に、中心から上下へ伸ばす
-  const bars = [2, 4, 7, 12, 18, 14, 9, 16, 22, 26, 20, 12, 8, 15, 24, 19, 10, 6, 4, 3, 5, 9, 6, 3, 2];
-  return (
-    <div className="flex w-full flex-col gap-2 rounded-2xl bg-[#1D1D1D] p-3 text-white ring-1 ring-white/10">
-      <span className="text-[12px] font-bold">録音</span>
-      <div className="flex h-14 items-center gap-[3px] overflow-hidden rounded-lg bg-[#636668] px-2">
-        {bars.map((h, i) => (
-          <span key={i} className="w-[3px] shrink-0 rounded-full bg-black" style={{ height: `${h * 2}px` }} />
-        ))}
-      </div>
-      <span className="rounded-md bg-black px-2 py-1 text-[11px] ring-1 ring-white/15">手拍子</span>
-      <div className="flex justify-between gap-1 text-[9px] font-semibold">
-        {/* REC はアプリと同じく赤。ほかのボタンは白い文字 */}
-        {["REC", "STOP", "PLAY", "SAVE"].map((label) => (
-          <span
-            key={label}
-            className="flex-1 rounded-full bg-white/10 py-1 text-center"
-            style={label === "REC" ? { color: PAD_COLORS.red, boxShadow: glow("red") } : undefined}
-          >
-            {label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** 「再生／編集」の切り替えと「録音」ボタン */
 export function MiniModeControls({ mode }: { mode: "play" | "edit" }) {
   return (
