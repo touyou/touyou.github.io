@@ -12,7 +12,7 @@ const APP_STORE_BASE = "https://apps.apple.com/jp/app/id6831397385";
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
-  title: "Patchday — 脆弱性の対応期限を、チームの手元に",
+  title: "Patchday｜脆弱性の対応期限を、チームの手元に",
   description:
     "CISA KEV・JVN・NVD の脆弱性を対応期限のカレンダーで見て、アナウンスした・話し合えた、を記録できる iPhone・iPad・Mac アプリ。",
   // 紹介画像は public/og/patchday.png（/store/patchday-og の絵を 1200×630 で撮ったもの）
@@ -85,7 +85,7 @@ const copy: PatchdayCopy = {
     note: "期限の日数は「設定」›「期限のルール」で、社内のルールに合わせられます。",
   },
   watch: {
-    title: ["使う製品だけを、", "残す。"],
+    title: ["使う製品だけを", "残せます。"],
     body: "製品やベンダーをウォッチすると、それだけが並びます。関係のないものは、詳細からその場でミュートできます。",
     productsLabel: "JVN と KEV に加えて、NVD から拾う製品（一部）",
     products: ["Chrome", "Firefox", "Acrobat Reader", "Java", "iOS", "macOS", "Xcode", "Node.js", "Git", "OpenSSL"],
@@ -102,7 +102,7 @@ const copy: PatchdayCopy = {
     phone: { src: "/patchday/screens/ja-03-detail.webp", alt: "Patchday の脆弱性の詳細。状態は「アナウンス済み」で、全社に周知したというメモがある" },
   },
   learn: {
-    title: ["深刻度の読み方も、", "アプリの中で。"],
+    title: ["深刻度の読み方も、", "アプリの中で学べます。"],
     body: "「学ぶ」タブに、脆弱性情報の読み方のレッスンが 5 本あります。攻撃の条件を変えると深刻度がどう動くかを、手を動かして確かめられます。いまは iPhone と iPad で使えます。",
     demo: {
       label: "条件を変えると深刻度が変わる見本",
@@ -174,7 +174,7 @@ const copy: PatchdayCopy = {
       "出典: CISA Known Exploited Vulnerabilities Catalog ／ JVN・JVN iPedia（IPA・JPCERT/CC）／ NIST National Vulnerability Database ／ Node.js Security Releases。Patchday は CISA・IPA・JPCERT/CC・NIST・OpenJS Foundation とは関係のない個人のアプリです。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
   },
   faq: {
-    title: ["導入の前に、", "よく聞かれること。"],
+    title: ["よくある質問"],
     items: [
       { q: "料金はかかりますか？", a: "無料で、すべての機能を使えます。気に入ってもらえたら、アプリの中から任意で開発を支援できます。支援しても機能は変わりません。" },
       {
@@ -189,7 +189,7 @@ const copy: PatchdayCopy = {
     ],
   },
   maker: "個人で作っているアプリです。チームの期限のルールや、追ってほしい製品があれば教えてください。",
-  closing: { title: ["次の期限を、", "落ち着いて。"], note: "無料・iOS 27・iPadOS 27・macOS 27 以降" },
+  closing: { title: ["次の期限に、", "落ち着いて備えられます。"], note: "無料・iOS 27・iPadOS 27・macOS 27 以降" },
   footer: {
     links: [
       { href: "/patchday/support", label: "サポート" },

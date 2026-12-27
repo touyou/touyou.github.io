@@ -4,7 +4,7 @@ const EFFECTIVE_DATE = "2026-12-22";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
-  title: "利用規約 — チェケラ",
+  title: "利用規約｜チェケラ",
   description: "チェケラを使うときの取り決め。",
 };
 

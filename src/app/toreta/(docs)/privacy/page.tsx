@@ -8,7 +8,7 @@ const CONTACT_EMAIL = "contact@touyou.dev";
  * 通信先や保存するものを変えたら、ここも直す。
  */
 export const metadata: Metadata = {
-  title: "プライバシーポリシー — Toreta",
+  title: "プライバシーポリシー｜Toreta",
   description: "Toreta が端末と iCloud に保存するものと、端末の外へ送るもの。",
 };
 

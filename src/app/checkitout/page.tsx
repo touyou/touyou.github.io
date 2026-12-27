@@ -37,7 +37,7 @@ const faq: FaqItem[] = [
 export const viewport: Viewport = { themeColor: APP_BACKGROUND };
 
 export const metadata: Metadata = {
-  title: "チェケラ — すべての音が楽器になる音楽アプリ",
+  title: "チェケラ｜すべての音が楽器になる音楽アプリ",
   description:
     "声や身の回りの音を録音して、16 個のパッドで鳴らせる音楽アプリ。みんなでつくって、みんなで楽しめます。iPhone・iPad・Android に対応。",
   // 紹介画像は public/og/checkitout.png（ページの絵を 1200×630 で撮ったもの）
@@ -186,7 +186,7 @@ export default function CheckitoutPage() {
         </CkBand>
 
         <CkBand glow="green">
-          <CkHeading title={["Siri に頼んで、", "鳴らす。録る。"]} />
+          <CkHeading title={["Siri に頼んで、", "鳴らしたり録ったり", "できます。"]} />
           <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
             <SpokenPhrases />
             <ShortcutActions />
@@ -248,7 +248,7 @@ export default function CheckitoutPage() {
           <PadWall />
           <CheckitoutIcon className="h-20 w-20 ring-1 ring-white/15" />
           <h2 className="text-[clamp(40px,8vw,84px)] font-black leading-[1.12] tracking-[-0.04em] [font-feature-settings:'palt']">
-            <Phrases phrases={["いつもの音を、", "楽器に。"]} />
+            <Phrases phrases={["身の回りの音を、", "録って鳴らして", "みてください。"]} />
           </h2>
           <StoreLinks centered />
           <span className="text-[14px] text-white/75">

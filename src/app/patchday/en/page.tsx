@@ -12,7 +12,7 @@ const APP_STORE_BASE = "https://apps.apple.com/us/app/id6831397385";
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
-  title: "Patchday — Vulnerability deadlines, in your team's hands",
+  title: "Patchday: Vulnerability deadlines, in your team's hands",
   description:
     "See CISA KEV, JVN and NVD vulnerabilities on a deadline calendar. Watch only the products you care about, and record what your CSIRT announced and discussed.",
   alternates: { languages: { ja: "https://www.touyou.dev/patchday", en: "https://www.touyou.dev/patchday/en" } },
@@ -160,7 +160,7 @@ const copy: PatchdayCopy = {
       "Sources: CISA Known Exploited Vulnerabilities Catalog / JVN and JVN iPedia (IPA, JPCERT/CC) / NIST National Vulnerability Database / Node.js Security Releases. This product uses data from the NVD API but is not endorsed or certified by the NVD. Patchday is an independent app and is not affiliated with CISA, IPA, JPCERT/CC, NIST or the OpenJS Foundation.",
   },
   faq: {
-    title: ["Before you roll it out."],
+    title: ["Common questions"],
     items: [
       { q: "Does it cost anything?", a: "No. Every feature is free. If you like it, you can support development from inside the app. Supporting doesn’t change what the app can do." },
       {
@@ -175,7 +175,7 @@ const copy: PatchdayCopy = {
     ],
   },
   maker: "Patchday is made by one person in Japan. If your team uses different deadline rules, or there is a product you want followed, please let me know.",
-  closing: { title: ["Meet the next deadline,", "calmly."], note: "Free. iOS 27, iPadOS 27, macOS 27 or later" },
+  closing: { title: ["Be ready for", "the next deadline."], note: "Free. iOS 27, iPadOS 27, macOS 27 or later" },
   footer: {
     links: [
       { href: "/patchday/support", label: "Support" },
