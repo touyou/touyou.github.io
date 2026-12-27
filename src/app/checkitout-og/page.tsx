@@ -15,7 +15,7 @@ export default function Og() {
           <p className="text-[84px] font-black leading-[1.12] tracking-[-0.04em] [font-feature-settings:'palt']"><span className="block">すべての音が、</span><span className="block">楽器になる。</span></p>
           <p className="text-[27px] font-bold text-white/75">録って、16 個のパッドで鳴らす</p>
         </div>
-        <div className="absolute left-[690px] top-[72px] grid rotate-[6deg] grid-cols-4 gap-4">
+        <div className="absolute left-[648px] top-[66px] grid rotate-[6deg] grid-cols-4 gap-4">
           {ROWS.flatMap((color, r) => Array.from({ length: 4 }, (_, c) => <NeonPad key={`${r}${c}`} color={color} size={112} pressed={[1, 6, 11, 12].includes(r * 4 + c)} />))}
         </div>
       </div>

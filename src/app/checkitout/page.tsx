@@ -12,6 +12,7 @@ import { Confetti, NeonPad } from "@/components/checkitout/neon";
 import { PadDemo } from "@/components/checkitout/PadDemo";
 import { APP_BACKGROUND, type PadColor } from "@/components/checkitout/pads";
 import { appStoreLink } from "@/lib/app-store";
+import { cn } from "@/lib/utils";
 
 /**
  * チェケラ（CheckItOut リポジトリの iOS / iPadOS アプリ。Android 版もある）の紹介ページ。
@@ -82,9 +83,9 @@ function PadWall() {
   );
 }
 
-function StoreLinks() {
+function StoreLinks({ centered = false }: { centered?: boolean }) {
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className={cn("flex flex-wrap gap-3", centered && "justify-center")}>
       <CkPillLink href={APP_STORE_URL} color="blue">
         App Store で入手
       </CkPillLink>
@@ -249,7 +250,7 @@ export default function CheckitoutPage() {
           <h2 className="text-[clamp(40px,8vw,84px)] font-black leading-[1.12] tracking-[-0.04em] [font-feature-settings:'palt']">
             <Phrases phrases={["いつもの音を、", "楽器に。"]} />
           </h2>
-          <StoreLinks />
+          <StoreLinks centered />
           <span className="text-[14px] text-white/75">
             <Phrases phrases={["無料・", "iPhone・iPad", "（iOS 26・iPadOS 26 以降）", "/ Android"]} />
           </span>
