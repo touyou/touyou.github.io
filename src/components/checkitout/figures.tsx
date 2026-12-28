@@ -1,10 +1,10 @@
-import { Grid2x2, type LucideIcon, Mic, Trash2, Volume2 } from "lucide-react";
+import { ArrowDown, FileAudio, FileDown, Grid2x2, type LucideIcon, Mic, Share, Trash2, Volume2 } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 import { DarkScreen, MiniModeControls, MiniPad, MiniPadGrid, SoundRow } from "./mini-ui";
-import { PAD_COLORS, type PadColor } from "./pads";
+import { DEMO_PADS, PAD_COLORS, type PadColor } from "./pads";
 
 /** 1 つのパッドの音を、左から右へ流れる帯で描く。cut は途中で切れて次が頭から鳴る音 */
 type Clip = { start: number; length: number; cut?: boolean };
@@ -70,6 +70,81 @@ export function PlayingFigures() {
           <TouchFigure />
         </Panel>
       </div>
+      <div className="lg:col-span-2">
+        <Panel title="iPad では、キーボードでも鳴らせる" body="16 個のキーが、画面のパッドと同じ並びです。">
+          <KeyboardFigure />
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+const KEY_ROWS = [0, 4, 8, 12].map((first) => DEMO_PADS.slice(first, first + 4));
+
+/** パッドに当たる 16 個のキー。実際のキーボードと同じく、段ごとに少しずつ右へずらす */
+function KeyboardFigure() {
+  return (
+    <div className="mx-auto flex w-full max-w-[400px] flex-col gap-2" role="img" aria-label="キーボードの 1234、QWER、ASDF、ZXCV のキーに、パッドの 4 色を付けた図">
+      {KEY_ROWS.map((row, r) => (
+        <div key={row[0].key} className="grid w-[86%] grid-cols-4 gap-2" style={{ marginLeft: `${r * 4.5}%` }}>
+          {row.map(({ key, color }) => (
+            <span
+              key={key}
+              className="flex h-12 items-center justify-center rounded-lg border-2 bg-white/[0.06] text-[18px] font-bold sm:h-14"
+              style={{ borderColor: PAD_COLORS[color] }}
+            >
+              {key.toUpperCase()}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** 音声ファイルの取り込みと、音の共有。文言と並びはアプリの歯車のメニューと一覧のスワイプに合わせる */
+export function SoundFileFigures() {
+  return (
+    <div className="grid gap-5 lg:grid-cols-2">
+      <Panel title="音声ファイルを取り込む" body="歯車のボタンの「ファイルから取り込む」で選びます。まとめて選べます。">
+        <div className="flex flex-col items-center gap-3" role="img" aria-label="音声ファイルを 2 つ選ぶと、音の一覧に加わる図">
+          <div className="flex w-full flex-wrap justify-center gap-2.5">
+            {["雨の音.mp3", "ギター.wav"].map((name) => (
+              <span key={name} className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5 text-[14px] font-semibold">
+                <FileAudio className="h-[18px] w-[18px] text-white/70" />
+                {name}
+              </span>
+            ))}
+          </div>
+          <ArrowDown className="h-5 w-5 text-white/60" />
+          <div className="flex w-full flex-col gap-1.5">
+            <SoundLine name="雨の音" />
+            <SoundLine name="ギター" />
+          </div>
+        </div>
+      </Panel>
+      <Panel title="音を共有する" body="一覧の音を長押しするか、左にスワイプします。録った音も取り込んだ音も、WAV ファイルで渡せます。">
+        <div className="flex flex-col gap-1.5" role="img" aria-label="一覧の音を左にスワイプして、共有のボタンを出した図">
+          <SoundLine name="手拍子" />
+          <div className="flex gap-1.5 overflow-hidden">
+            <SoundLine name="コップ" className="-ml-10 pl-12" />
+            <span className="flex h-12 w-14 shrink-0 items-center justify-center rounded-xl bg-[#0A84FF]">
+              <Share className="h-5 w-5" />
+            </span>
+            <span className="flex h-12 w-14 shrink-0 items-center justify-center rounded-xl bg-[#FF453A] text-[13px] font-bold">削除</span>
+          </div>
+          <SoundLine name="おはよう" />
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+function SoundLine({ name, className }: { name: string; className?: string }) {
+  return (
+    <div className={cn("flex h-12 min-w-0 flex-1 items-center justify-between gap-3 rounded-xl bg-white/10 px-4 text-[14px] font-bold", className)}>
+      <span className="truncate">{name}</span>
+      <span className="text-[12px] font-semibold text-white/70">NONE</span>
     </div>
   );
 }
@@ -137,6 +212,7 @@ export function SpokenPhrases() {
 const ACTIONS: { name: string; icon: LucideIcon }[] = [
   { name: "サウンドを鳴らす", icon: Volume2 },
   { name: "録音を始める", icon: Mic },
+  { name: "サウンドを取り込む", icon: FileDown },
   { name: "サウンドをパッドに割り当てる", icon: Grid2x2 },
   { name: "サウンドを削除", icon: Trash2 },
 ];

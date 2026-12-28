@@ -6,7 +6,7 @@ import { Faq, type FaqItem, MakerNote, Phrases, SafeAreaColor } from "@/componen
 import { AssignDemo } from "@/components/checkitout/AssignDemo";
 import { CheckitoutIcon } from "@/components/checkitout/CheckitoutIcon";
 import { EffectLab } from "@/components/checkitout/EffectLab";
-import { DeviceShapes, PlayingFigures, ShortcutActions, SpokenPhrases } from "@/components/checkitout/figures";
+import { DeviceShapes, PlayingFigures, ShortcutActions, SoundFileFigures, SpokenPhrases } from "@/components/checkitout/figures";
 import { CkBand, CkHeading, CkNav, CkPage, CkPillLink } from "@/components/checkitout/lp";
 import { Confetti, NeonPad } from "@/components/checkitout/neon";
 import { PadDemo } from "@/components/checkitout/PadDemo";
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  * チェケラ（CheckItOut リポジトリの iOS / iPadOS アプリ。Android 版もある）の紹介ページ。
  * 見た目はアプリに合わせる（ほぼ黒の地、光る 4 色のパッド、白い文字）。Apple の製品ページ風の app-lp の部品は使わない。
  * 機能の説明は iOS 版の実装（Checkitout/Views・Audio/VoiceEffect.swift・CheckitoutShortcuts.swift）に合わせる。機能を変えたらここも直す。
- * Android 版のソースは手元にないので、Android 版については「ある」ことだけを書き、機能が同じとは書かない。
+ * Android 版（CheckItOutAndroid リポジトリ）は機能が少ない。Android 版に無いものは FAQ の答えでそう断る。
  * 権利の都合で、アプリに入っている声のサンプルとロゴの書体・ロゴ画像は使わない。画面はすべて HTML で描き直す。
  */
 
@@ -28,10 +28,13 @@ const SUPPORT_URL = "/checkitout/support";
 const PRIVACY_URL = "/checkitout/privacy";
 
 const faq: FaqItem[] = [
-  { q: "録った音は、どこに保存されますか？", a: "お使いの端末の中にだけ保存されます。外へ送ることはありません。" },
-  { q: "最初から入っている音を消してしまいました", a: "アプリの中から戻す方法はありません。アプリを削除して入れ直すと最初の状態に戻りますが、自分で録音した音もすべて消えます。" },
-  { q: "Android でも使えますか？", a: "使えます。Android 版を Google Play で公開しています。" },
-  { q: "保存した音に、あとからエフェクトをかけられますか？", a: "エフェクトは、保存する前に選びます。保存したあとに変えたいときは、もう一度録音してください。" },
+  { q: "録った音は、どこに保存されますか？", a: "お使いの端末の中にだけ保存されます。開発者に届くことはありません。iPhone・iPad 版で音を共有したときだけ、選んだ相手やアプリに渡ります。" },
+  { q: "持っている音声ファイルも使えますか？", a: "iPhone・iPad 版で使えます。歯車のボタンから「ファイルから取り込む」を選び、MP3 や WAV などの音声ファイルを選んでください。録った音と同じように、パッドに置いて鳴らせます。" },
+  { q: "音をほかの人やアプリに渡せますか？", a: "iPhone・iPad 版で渡せます。一覧の音を長押しするか、左にスワイプして、共有を選んでください。録った音と取り込んだ音を、WAV ファイルで渡せます。最初から入っている音は渡せません。" },
+  { q: "キーボードで演奏できますか？", a: "iPad にキーボードをつなぐと演奏できます。1234・QWER・ASDF・ZXCV の 16 個のキーが、画面のパッドと同じ並びになります。" },
+  { q: "保存した音に、あとからエフェクトをかけられますか？", a: "かけられません。エフェクトは、録音してから保存するまでの間に選びます。取り込んだ音にもかけられません。" },
+  { q: "最初から入っている音を消してしまいました", a: "アプリの中から戻す方法はありません。アプリを削除して入れ直すと最初の状態に戻りますが、録った音と取り込んだ音はすべて消えます。残したい音は、先に共有から「ファイル」に保存しておくと、入れ直したあとに取り込めます。" },
+  { q: "Android でも使えますか？", a: "使えます。Android 版を Google Play で公開しています。録音して 16 個のパッドで鳴らせますが、エフェクト、音の取り込みと共有、キーボードでの演奏、Siri は iPhone・iPad 版だけの機能です。" },
 ];
 
 export const viewport: Viewport = { themeColor: APP_BACKGROUND };
@@ -176,6 +179,11 @@ export default function CheckitoutPage() {
             </CkHeading>
             <AssignDemo />
           </div>
+        </CkBand>
+
+        <CkBand glow="blue">
+          <CkHeading title={["持っている音を足せる。", "録った音を渡せる。"]} />
+          <SoundFileFigures />
         </CkBand>
 
         <CkBand glow="red" side="left">
