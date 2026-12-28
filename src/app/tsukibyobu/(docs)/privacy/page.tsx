@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 /**
  * 月屏風のプライバシーポリシー。
  * 根拠: アプリが自分で通信するのは「音の箱」と「屏風の棚」の購入と復元を StoreKit 経由で App Store に問い合わせる時だけで、保存するのは表示と音の設定だけという実装。
+ * 年齢の範囲は App/AgeRangeRequest.swift（1.9.1 だけは、たずねたことを端末に残す）。
  * アプリで扱うデータを変えたら、ここも直す。App Store Connect の App Privacy の回答とも食い違わせない。
  */
-const EFFECTIVE_DATE = "2026-10-29";
+const EFFECTIVE_DATE = "2026-12-28";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function TsukibyobuPrivacyPage() {
 
       <h2>端末の中にだけ保存する情報</h2>
       <p>選んだ場所・季節・音の入り切りと、音の箱で選んだ楽器・曲・場所の音の設定を、本アプリの領域の中に保存します。クラウドで同期することはありません。</p>
+      <p>バージョン 1.9.1 で年齢の範囲をたずねた端末には、たずねたことの記録も残ります。答えは含みません。</p>
       <p>
         ただし、端末のバックアップの設定によっては、iCloud バックアップやコンピュータへのバックアップに含まれることがあります。
       </p>
@@ -37,6 +39,11 @@ export default function TsukibyobuPrivacyPage() {
       <h2>アプリ内課金</h2>
       <p>
         「音の箱」と「屏風の棚」の購入と復元は、Apple の App Store が行います。お支払いの情報は Apple が扱い、開発者には届きません。購入済みかどうかは、本アプリが App Store に問い合わせて確かめます。
+      </p>
+
+      <h2>年齢の確認</h2>
+      <p>
+        年齢の確認が法律で決まっている地域では、起動したときに、Apple の仕組みで年齢の範囲をたずねます（バージョン 1.9.1 以降）。答えは保存せず、開発者や第三者にも送信しません。答えによって、使える機能が変わることもありません。
       </p>
 
       <h2>お問い合わせでお送りいただく情報</h2>

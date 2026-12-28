@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const EFFECTIVE_DATE = "2026-11-06";
+const EFFECTIVE_DATE = "2026-12-28";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 /**
@@ -61,13 +61,18 @@ export default function PatchdayPrivacyPage() {
       </p>
       <p>iCloud との同期は Apple が行い、Apple のプライバシーポリシーに従います。</p>
 
-      <h2>4. お子さまの利用</h2>
+      <h2>4. 年齢の確認</h2>
+      <p>
+        年齢の確認が法律で決まっている地域では、起動したときに、Apple の仕組みで年齢の範囲をたずねます（バージョン 1.3.1 以降）。答えは保存せず、開発者や第三者にも送信しません。答えによって、使える機能が変わることもありません。
+      </p>
+
+      <h2>5. お子さまの利用</h2>
       <p>本アプリは個人情報を収集しないため、年齢にかかわらず個人情報を取得することはありません。</p>
 
-      <h2>5. このポリシーの変更</h2>
+      <h2>6. このポリシーの変更</h2>
       <p>本アプリの機能の変更などに合わせて、このポリシーを改めることがあります。重要な変更がある場合は、このページでお知らせします。</p>
 
-      <h2>6. お問い合わせ</h2>
+      <h2>7. お問い合わせ</h2>
       <p>
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
