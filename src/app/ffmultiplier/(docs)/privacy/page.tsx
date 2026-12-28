@@ -5,10 +5,11 @@ import type { Metadata } from "next";
  * FFMultiply リポジトリの docs/privacy_policy.html（広告を入れる前の版）を、いまのアプリの実装に合わせて書き直したもの。
  * Android 版（FFMultiplierAndroid）の data/RankingService.kt と ads/ も同じ内容で扱う。
  * 根拠: Services/RankingService.swift（ランキングに送るもの、匿名認証の識別子）、Services/AdManager.swift と App/FFMultiplyApp.swift（広告・ATT）、
- * Services/ScoreStore.swift と Model/ScoreEntry.swift（端末内の記録）、Views/*.swift の UserDefaults（名前など）。
+ * Services/ScoreStore.swift と Model/ScoreEntry.swift（端末内の記録）、Views/*.swift の UserDefaults（名前など）、
+ * Services/AgeSignal.swift と Android 版の ads/AgeSignal.kt（年齢の範囲。答えなかったことを端末に残すのは iPhone 版 2.7.2 だけ）。
  * アプリで扱うデータを変えたら、ここも直す。
  */
-const EFFECTIVE_DATE = "2026-11-15";
+const EFFECTIVE_DATE = "2026-12-28";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function FFMultiplierPrivacyPage() {
         <li>遊んだ結果の点数と、遊んだ日時（「LOCAL SCORE」に表示する記録）</li>
         <li>「SETTINGS」で入力したユーザー名</li>
         <li>遊び方の説明を表示したかどうか</li>
+        <li>年齢の範囲を答えなかったことの記録（iPhone 版 2.7.2 でたずねた端末だけ）</li>
       </ul>
       <p>ただし、点数とユーザー名は、次のオンラインランキングに登録するときに送ります。</p>
 
@@ -74,6 +76,11 @@ export default function FFMultiplierPrivacyPage() {
           Google のパートナーのサイトやアプリでの情報の使用について
         </a>
         をご覧ください。
+      </p>
+
+      <h2>年齢の確認</h2>
+      <p>
+        年齢の確認が法律で決まっている地域では、起動したときに、iPhone 版は Apple、Android 版は Google の仕組みで、年齢の範囲をたずねることがあります（どちらもバージョン 2.7.2 以降）。18 歳未満と分かった方には広告を表示せず、iPhone 版ではトラッキングの許可も求めません。答えは保存せず、開発者や第三者にも送信しません。広告のほかに、使える機能が変わることはありません。
       </p>
 
       <h2>シェア</h2>
