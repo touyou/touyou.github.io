@@ -47,6 +47,14 @@ export default function PatchdayPrivacyPage() {
         iPhone・iPad ではアプリを削除すると端末内のデータも消えます。Mac ではアプリをゴミ箱に入れても、端末内のデータ（~/Library/Containers と ~/Library/Group Containers の中）が残ることがあります。iCloud に保存された進み具合とメモは、iOS / macOS の設定の「iCloud」› 「アカウントのストレージを管理」から削除できます。
       </p>
 
+      <p>このほかに、次のものを端末内にだけ保存し、同期しません。</p>
+      <ul>
+        <li>「学ぶ」で解き終えたステップ</li>
+        <li>初めて開いた日、脆弱性を対応済みにした回数、レビューをお願いしたバージョン（お願いを出す時期を決めるため）</li>
+        <li>新機能のお知らせを最後に確認したバージョン</li>
+        <li>支援の取引の番号（送った回数を表示するため）</li>
+      </ul>
+
       <h2>3. 通信する先</h2>
       <p>本アプリが通信するのは、次の公開された情報源だけです。通信は端末から直接行い、開発者を経由しません。</p>
       <ul>
@@ -60,6 +68,7 @@ export default function PatchdayPrivacyPage() {
         詳細画面の「情報源で詳しく見る」を押したときは、ブラウザで情報源のページ（jvn.jp、jvndb.jvn.jp、www.cisa.gov、nvd.nist.gov、nodejs.org、msrc.microsoft.com、www.oracle.com）を開きます。
       </p>
       <p>iCloud との同期は Apple が行い、Apple のプライバシーポリシーに従います。</p>
+      <p>「開発を支援する」から送る支援の支払いは、Apple が処理します。開発者が、カード番号などの支払いの情報を受け取ることはありません。</p>
 
       <h2>4. 年齢の確認</h2>
       <p>
