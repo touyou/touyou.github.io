@@ -6,6 +6,7 @@ import type { Metadata } from "next";
  * Android 版（FFMultiplierAndroid）の data/RankingService.kt と ads/ も同じ内容で扱う。
  * 根拠: Services/RankingService.swift（ランキングに送るもの、匿名認証の識別子）、Services/AdManager.swift と App/FFMultiplyApp.swift（広告・ATT）、
  * Services/ScoreStore.swift と Model/ScoreEntry.swift（端末内の記録）、Views/*.swift の UserDefaults（名前など）、
+ * Services/ReviewPrompt.swift と Views/WhatsNewSheet.swift（レビューとお知らせの記録。Android 版には無い）、
  * Services/AgeSignal.swift と Android 版の ads/AgeSignal.kt（年齢の範囲。答えなかったことを端末に残すのは iPhone 版 2.7.2 だけ）。
  * アプリで扱うデータを変えたら、ここも直す。
  */
@@ -38,6 +39,8 @@ export default function FFMultiplierPrivacyPage() {
         <li>遊んだ結果の点数と、遊んだ日時（「LOCAL SCORE」に表示する記録）</li>
         <li>「SETTINGS」で入力したユーザー名</li>
         <li>遊び方の説明を表示したかどうか</li>
+        <li>初めて開いた日、ハイスコアを更新した回数、レビューをお願いしたバージョン（お願いを出す時期を決めるため。iPhone 版だけ）</li>
+        <li>新機能のお知らせを最後に確認したバージョン（iPhone 版だけ）</li>
         <li>年齢の範囲を答えなかったことの記録（iPhone 版 2.7.2 でたずねた端末だけ）</li>
       </ul>
       <p>ただし、点数とユーザー名は、次のオンラインランキングに登録するときに送ります。</p>
