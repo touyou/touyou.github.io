@@ -4,7 +4,9 @@ import type { Metadata } from "next";
  * チェケラのプライバシーポリシー。iOS 版について書いてあることは、すべて iOS 版の実装（CheckItOut リポジトリ）で確かめたもの。
  * - マイク：Checkitout/Audio/AudioEngine.swift の Recorder（録音は一時フォルダの temp.wav → 保存で Documents/<UUID>.wav に移す）
  * - 一覧：Checkitout/Model/SoundData.swift（SwiftData。entitlements がなく CloudKit 同期はしない）
- * - 削除：Checkitout/Services/SoundLibraryService.swift の delete（録音ファイルも消す）
+ * - 取り込み：Checkitout/Audio/SoundFileImporter.swift（選んだファイルの写しを WAV にして Documents に保存。元のファイルは変えない）
+ * - 共有：Checkitout/Intents/SoundEntity.swift（一時フォルダに名前を付けた写しを作って渡す。最初から入っている音は渡さない）
+ * - 削除：Checkitout/Services/SoundLibraryService.swift の delete（録音や取り込んだ音のファイルも消す）
  * - エフェクト：Checkitout/Audio/VoiceEffect.swift（端末の中で処理し、一時フォルダの temp-effect.wav に書き出す）
  * - 年齢の範囲：Services/AgeRangeRequest.swift、チップ：Services/TipJar.swift、レビューの記録：Services/ReviewPrompt.swift
  * - Siri：CheckitoutShortcuts.swift（音の名前を updateAppShortcutParameters でシステムに渡す）
@@ -14,7 +16,7 @@ import type { Metadata } from "next";
  * Android 版（dev.touyou.checkitoutandroid）のソースは手元にないため、録音を端末の中にだけ保存し、通信や広告・解析の SDK がない点は
  * 開発者の確認（2026-10-08）に基づいて「iOS 版と同じ」と書いている。操作の名前（REC / SAVE など）や一時ファイルの扱いは iOS 版の実装の話なので、そう断っている。
  */
-const EFFECTIVE_DATE = "2026-12-27";
+const EFFECTIVE_DATE = "2026-12-28";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
@@ -33,12 +35,12 @@ export default function CheckitoutPrivacyPage() {
 
       <p>このポリシーは、App Store で配信している iPhone・iPad 版と、Google Play で配信している Android 版のチェケラを対象としています。</p>
       <p>
-        チェケラは、あなたが録音した音と、その名前・パッドへの割り当てを、お使いの端末の中にのみ保存します。開発者がその内容を受け取ったり、閲覧したりすることはありません。
+        チェケラは、あなたが録音した音や取り込んだ音と、その名前・パッドへの割り当てを、お使いの端末の中にのみ保存します。開発者がその内容を受け取ったり、閲覧したりすることはありません。
       </p>
       <ul>
         <li>アカウント登録はありません</li>
         <li>広告、アクセス解析、トラッキングの仕組みは組み込んでいません</li>
-        <li>録音した音や一覧を、開発者のサーバーや第三者へ送信することはありません</li>
+        <li>音や一覧を、アプリが開発者のサーバーや第三者へ送信することはありません</li>
       </ul>
 
       <h2>マイクの使用</h2>
@@ -50,23 +52,31 @@ export default function CheckitoutPrivacyPage() {
         マイクの許可は、iPhone・iPad では「設定」›「プライバシーとセキュリティ」›「マイク」から、Android では端末の「設定」のアプリの権限から、いつでも取り消せます。取り消しても、録音以外の機能はそのまま使えます。
       </p>
 
+      <h2>音の取り込みと共有（iPhone・iPad 版）</h2>
+      <p>
+        ファイルから取り込むときは、あなたが選んだ音声ファイルだけを読み、写しを WAV にしてアプリの中に保存します。元のファイルは変えません。
+      </p>
+      <p>
+        共有を選んだときは、その音のファイルを、あなたが選んだ相手やアプリに渡します。渡した先での扱いは、その相手やアプリによります。
+      </p>
+
       <h2>端末に保存するもの</h2>
       <ul>
-        <li>保存した録音（音声ファイル）</li>
+        <li>保存した録音と、取り込んだ音の写し（音声ファイル）</li>
         <li>音の名前、割り当てたパッド、一覧での並び順</li>
       </ul>
       <p>
         これらはアプリの領域の中に保存され、クラウドで同期することはありません。ただし、端末のバックアップの設定によっては、iCloud バックアップや Google のバックアップ、コンピュータへのバックアップに含まれることがあります。
       </p>
       <p>
-        iPhone・iPad 版では、録音したあと保存しなかった音や、聞きくらべるために作ったエフェクト付きの音が、アプリの一時フォルダに残ることがあります。これらは、次に同じ操作をしたときに上書きされます。
+        iPhone・iPad 版では、録音したあと保存しなかった音や、聞きくらべるために作ったエフェクト付きの音が、アプリの一時フォルダに残ることがあります。これらは、次に同じ操作をしたときに上書きされます。音を共有するときに作る写しも、一時フォルダに残ることがあります。
       </p>
       <p>iPhone・iPad 版では、このほかに次の情報を端末の中に保存します。</p>
       <ul>
         <li>「触れた瞬間に鳴らす」の設定</li>
         <li>初めて開いた日、音を保存した回数、レビューをお願いしたバージョン（お願いを出す時期を決めるため）</li>
         <li>新機能のお知らせを最後に確認したバージョン</li>
-        <li>年齢の範囲をたずねたことの記録（もう一度たずねないため。答えは含みません）</li>
+        <li>年齢の範囲をたずねたことの記録（バージョン 1.6.1 で使った端末だけ。答えは含みません）</li>
         <li>チップの取引の番号（送った回数を表示するため）</li>
       </ul>
       <p>iPhone・iPad 版を以前のバージョンから更新した場合は、最初の起動時に、それまでの一覧を端末の中で新しい形式に移し、古い形式のデータを削除します。</p>
@@ -86,7 +96,7 @@ export default function CheckitoutPrivacyPage() {
 
       <h2>データの削除</h2>
       <p>
-        アプリの一覧で音を削除すると、その音の録音ファイルも端末から削除されます（iPhone・iPad 版では、一覧で左にスワイプして削除します）。アプリを端末から削除すると、録音した音と一覧はすべて削除されます。
+        アプリの一覧で音を削除すると、その音のファイル（録音、または取り込んだ写し）も端末から削除されます（iPhone・iPad 版では、一覧で左にスワイプして削除します）。共有した先のファイルと、取り込む前の元のファイルは消えません。アプリを端末から削除すると、アプリの中の音と一覧はすべて削除されます。
       </p>
 
       <h2>このポリシーの変更</h2>
