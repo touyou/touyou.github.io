@@ -28,7 +28,7 @@ export default function CheckitoutTermsPage() {
       <h2>2. 録音した音と取り込んだ音</h2>
       <ul>
         <li>本アプリで録音した音や、本アプリに取り込んだ音の権利は、利用者や元の音の権利者にあり、開発者は受け取りません</li>
-        <li>これらの音は端末の中にだけ保存します。利用者が共有した音は、選んだ相手やアプリに渡ります。アプリや端末のデータを削除すると音も消えるため、必要な音は利用者自身で管理してください</li>
+        <li>これらの音は端末の中にだけ保存します（端末のバックアップには含まれることがあります）。利用者が共有した音は、選んだ相手やアプリに渡ります。アプリや端末のデータを削除すると音も消えるため、必要な音は利用者自身で管理してください</li>
       </ul>
 
       <h2>3. 禁止事項</h2>
@@ -80,7 +80,7 @@ export default function CheckitoutTermsPage() {
         <h2>2. Your Recordings and Imported Sounds</h2>
         <ul>
           <li>Rights in sounds you record or import stay with you or the original rights holders; the developer does not acquire them</li>
-          <li>These sounds are stored only on your device. A sound you share goes to the person or app you choose. Your sounds are lost if you delete the App or the device data, so please keep copies of anything you need</li>
+          <li>These sounds are stored only on your device, though your device backups may include them. A sound you share goes to the person or app you choose. Your sounds are lost if you delete the App or the device data, so please keep copies of anything you need</li>
         </ul>
 
         <h2>3. Prohibited Conduct</h2>
