@@ -52,7 +52,7 @@ const FACTS: [string, ReactNode][] = [
 export const viewport: Viewport = { themeColor: "#F5F5F9" };
 
 export const metadata: Metadata = {
-  title: "Programming Quiz — 3 択で腕だめし、プログラミングの知識",
+  title: "Programming Quiz｜3 択で腕だめし、プログラミングの知識",
   description: `プログラミング言語の由来、iPhone アプリ開発、アルゴリズムの ${TOTAL_QUESTIONS} 問から、1 回 ${QUESTIONS_PER_GAME} 問の 3 択クイズに挑戦できる iPhone・iPad アプリ。好きなテーマで AI に問題をつくってもらうこともできます。`,
   // 紹介画像は public/og/programming-quiz.png（ページの絵を 1200×630 で撮ったもの）
   openGraph: {
@@ -157,14 +157,14 @@ export default function ProgrammingQuizPage() {
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
             <div className="flex flex-col gap-10 rounded-[32px] bg-[#F5F5F9] p-6 sm:p-10">
               <h2 className="text-[clamp(26px,3.4vw,34px)] font-bold leading-[1.25] tracking-tight">
-                <Phrases phrases={["Siri に話しかけて、", "すぐ 1 問目。"]} />
+                <Phrases phrases={["Siri に頼んでも", "始められます。"]} />
               </h2>
               <ShortcutList />
             </div>
             <div className="flex flex-col gap-10 rounded-[32px] bg-[#F5F5F9] p-6 sm:p-10">
               <div className="flex flex-col gap-3">
                 <h2 className="text-[clamp(26px,3.4vw,34px)] font-bold leading-[1.25] tracking-tight">
-                  <Phrases phrases={["横長の画面では、", "問題と選択肢が左右に。"]} />
+                  <Phrases phrases={["横長の画面では、", "問題と選択肢が左右に並びます。"]} />
                 </h2>
                 <p className="text-[15px] leading-[1.8] text-neutral-600">iOS・iPadOS 27.1 以降</p>
               </div>

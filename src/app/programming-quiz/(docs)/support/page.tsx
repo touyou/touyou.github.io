@@ -4,7 +4,7 @@ const CONTACT_EMAIL = "contact@touyou.dev";
 
 /** Programming Quiz のサポート。答えはアプリの実装（QuizLiT リポジトリ）と、画面の日本語表記に合わせる */
 export const metadata: Metadata = {
-  title: "サポート — Programming Quiz",
+  title: "サポート｜Programming Quiz",
   description: "Programming Quiz のよくある質問とお問い合わせ先。",
 };
 

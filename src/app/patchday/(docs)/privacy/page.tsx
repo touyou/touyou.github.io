@@ -8,7 +8,7 @@ const CONTACT_EMAIL = "contact@touyou.dev";
  * 通信先や保存するものを変えたら、ここも直す（Patchday の AGENTS.md の規則 15）。
  */
 export const metadata: Metadata = {
-  title: "プライバシーポリシー — Patchday",
+  title: "プライバシーポリシー｜Patchday",
   description: "Patchday が保存するものと、通信する先。",
 };
 

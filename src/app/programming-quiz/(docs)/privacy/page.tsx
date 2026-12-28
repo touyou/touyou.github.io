@@ -10,7 +10,7 @@ const UPDATED_DATE = "2026-12-27";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
-  title: "プライバシーポリシー — Programming Quiz",
+  title: "プライバシーポリシー｜Programming Quiz",
   description: "Programming Quiz が扱う情報と、広告・AI 出題でのデータの扱い。",
 };
 

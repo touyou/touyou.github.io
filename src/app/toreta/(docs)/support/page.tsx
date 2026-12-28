@@ -4,7 +4,7 @@ const CONTACT_EMAIL = "contact@touyou.dev";
 
 /** Toreta（iOS アプリ）のサポート。手順のボタン名はアプリの表記に合わせる。 */
 export const metadata: Metadata = {
-  title: "サポート — Toreta",
+  title: "サポート｜Toreta",
   description: "Toreta のよくある質問とお問い合わせ先。",
 };
 

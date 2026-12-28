@@ -12,7 +12,7 @@ const EFFECTIVE_DATE = "2026-11-15";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
-  title: "プライバシーポリシー — FFMultiplier",
+  title: "プライバシーポリシー｜FFMultiplier",
   description: "FFMultiplier が扱う情報と、その使い道。",
 };
 

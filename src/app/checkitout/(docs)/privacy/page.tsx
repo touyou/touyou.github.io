@@ -16,11 +16,11 @@ import type { Metadata } from "next";
  * Android 版（dev.touyou.checkitoutandroid）のソースは手元にないため、録音を端末の中にだけ保存し、通信や広告・解析の SDK がない点は
  * 開発者の確認（2026-10-08）に基づいて「iOS 版と同じ」と書いている。操作の名前（REC / SAVE など）や一時ファイルの扱いは iOS 版の実装の話なので、そう断っている。
  */
-const EFFECTIVE_DATE = "2026-12-27";
+const EFFECTIVE_DATE = "2026-12-28";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
-  title: "プライバシーポリシー — チェケラ",
+  title: "プライバシーポリシー｜チェケラ",
   description: "チェケラが扱う情報と、その保存場所。",
 };
 

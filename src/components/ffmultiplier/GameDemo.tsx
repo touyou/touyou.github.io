@@ -18,7 +18,7 @@ const DURATION_SECONDS = 30;
 /** 始める前に見せておく問題。サーバーとブラウザで同じものを描くため、乱数は使わない */
 const SAMPLE: Problem = { left: 10, right: 7 };
 
-type Feedback = { id: number; ok: boolean; message: string };
+type Feedback = { id: number; ok: boolean; message: string; detail?: string };
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -109,16 +109,16 @@ export function GameDemo() {
     } else {
       setScore((s) => s + POINTS_FAILED);
       setCombo(0);
-      setFeedback({ id: answered, ok, message: `${question} は ${answer} です。${-POINTS_FAILED} 点減りました。` });
+      setFeedback({ id: answered, ok, detail: `${question} = ${answer}`, message: `${question} は ${answer} です。${-POINTS_FAILED} 点減りました。` });
     }
     setAnswered((n) => n + 1);
     setInput("");
     setProblem((current) => nextProblem(current));
 
-    // アプリと同じく、答えるたびに accepted / failed を少しだけ出す
+    // アプリと同じく、答えるたびに accepted / failed を少しだけ出す。間違えたときは正しい答えを添え、少し長く出す
     setToastVisible(true);
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToastVisible(false), 700);
+    toastTimer.current = setTimeout(() => setToastVisible(false), ok ? 700 : 1200);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -142,7 +142,7 @@ export function GameDemo() {
     : (feedback?.message ?? "");
 
   return (
-    <div className="flex w-full flex-col items-center gap-5" onKeyDown={onKeyDown}>
+    <div className="flex w-full flex-col items-center gap-4" onKeyDown={onKeyDown}>
       {/* iPhone。中身が増えても枠からはみ出さないよう overflow-hidden にする */}
       <div className="relative aspect-[9/19.5] w-full max-w-[300px] shrink-0 overflow-hidden rounded-[52px] border-[11px] border-[#1d1d1f] bg-[#1d1d1f] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35)]">
         <div
@@ -221,12 +221,12 @@ export function GameDemo() {
               <span
                 key={feedback.id}
                 className={cn(
-                  "rounded-full px-4 py-1.5 text-[13px] font-bold text-white shadow-lg",
-                  feedback.ok ? "bg-[#85BF5D]" : "bg-[#B33737]",
+                  "flex flex-col items-center gap-0.5 rounded-2xl bg-[#333333] px-5 py-2 text-[13px] font-bold text-white shadow-lg",
                   "motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-90 motion-safe:duration-150",
                 )}
               >
                 {feedback.ok ? "accepted" : "failed"}
+                {feedback.detail && <span className="text-[17px] text-[#9AD071]">{feedback.detail}</span>}
               </span>
             </div>
           )}
@@ -237,7 +237,7 @@ export function GameDemo() {
               <div className="flex w-full flex-col items-center gap-4 rounded-[24px] bg-[#F9F8F5] px-5 py-6 text-center text-[#1d1d1f]">
                 {finished ? (
                   <>
-                    <span className="text-[17px] font-bold">Result</span>
+                    <span className="text-[17px] font-bold">結果</span>
                     <span className="flex w-full justify-center rounded-2xl bg-[#111111] py-4 text-[#85BF5D]">
                       <SevenSeg text={String(score)} label={`${score} 点`} className="text-[44px]" />
                     </span>

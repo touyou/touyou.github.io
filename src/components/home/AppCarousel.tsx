@@ -153,7 +153,7 @@ const ARTS: Record<AppArt, { background: string; text: "light" | "dark"; render:
     text: "light",
     render: (
       // アプリと同じ画素の屏風絵（富士と湖の秋）
-      <Image src="/tsukibyobu/places/fuji-autumn.jpg" alt="" fill sizes="280px" className="object-cover object-top" />
+      <Image src="/tsukibyobu/byobu/fuji-autumn.webp" alt="" fill sizes="280px" className="object-cover object-top" />
     ),
   },
   patchday: {

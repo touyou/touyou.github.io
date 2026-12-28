@@ -4,7 +4,7 @@ const CONTACT_EMAIL = "contact@touyou.dev";
 
 /** Patchday のサポート。手順のボタン名はアプリの表記に合わせる。 */
 export const metadata: Metadata = {
-  title: "サポート — Patchday",
+  title: "サポート｜Patchday",
   description: "Patchday のよくある質問とお問い合わせ先。",
 };
 

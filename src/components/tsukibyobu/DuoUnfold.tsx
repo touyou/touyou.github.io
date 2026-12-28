@@ -57,7 +57,7 @@ export function DuoUnfold() {
 
   const device = (
     <div className="flex w-full flex-col items-center gap-6">
-      <div className="w-full max-w-[min(600px,calc((100svh-12rem)*1.37))] [perspective:1400px]">
+      <div className="w-full max-w-[min(720px,calc((100svh-12rem)*1.37))] [perspective:1400px]">
         <div className="relative flex justify-center [transform-style:preserve-3d] [transform:rotateX(8deg)]">
           {/* 床に落ちる影。ひらくほど横に広がる。浮いて見えないように足元へ置く */}
           <div
@@ -106,7 +106,7 @@ export function DuoUnfold() {
           ))}
         </div>
       </div>
-      <p className="flex items-baseline gap-4 font-sans text-[13px] tracking-[0.1em] text-[#8E8BA0]">
+      <p className="flex items-baseline gap-4 font-sans text-[13px] tracking-[0.1em] text-[#A9A6BA]">
         <span className="tabular-nums">{Math.round(angle)}°</span>
         <span className="font-['Hiragino_Mincho_ProN','Yu_Mincho','YuMincho','Noto_Serif_JP',serif] text-[15px] text-[#ECE9DF]">{phaseName(angle)}</span>
       </p>

@@ -7,7 +7,7 @@ const CONTACT_EMAIL = "contact@touyou.dev";
  * Android 版のソースは手元にないので、操作の説明は iPhone・iPad 版のものとして書く。
  */
 export const metadata: Metadata = {
-  title: "サポート — チェケラ",
+  title: "サポート｜チェケラ",
   description: "チェケラのよくある質問とお問い合わせ先。",
 };
 
