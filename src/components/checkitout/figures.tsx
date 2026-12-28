@@ -127,7 +127,7 @@ export function SoundFileFigures() {
         <div className="flex flex-col gap-1.5" role="img" aria-label="一覧の音を左にスワイプして、共有のボタンを出した図">
           <SoundLine name="手拍子" />
           <div className="flex gap-1.5 overflow-hidden">
-            <SoundLine name="コップ" className="-ml-10 pl-12" />
+            <SoundLine name="コップ" className="-ml-10 flex-1 shrink pl-14" />
             <span className="flex h-12 w-14 shrink-0 items-center justify-center rounded-xl bg-[#0A84FF]">
               <Share className="h-5 w-5" />
             </span>
@@ -142,7 +142,7 @@ export function SoundFileFigures() {
 
 function SoundLine({ name, className }: { name: string; className?: string }) {
   return (
-    <div className={cn("flex h-12 min-w-0 flex-1 items-center justify-between gap-3 rounded-xl bg-white/10 px-4 text-[14px] font-bold", className)}>
+    <div className={cn("flex h-12 min-w-0 shrink-0 items-center justify-between gap-3 rounded-xl bg-white/10 px-4 text-[14px] font-bold", className)}>
       <span className="truncate">{name}</span>
       <span className="text-[12px] font-semibold text-white/70">NONE</span>
     </div>
