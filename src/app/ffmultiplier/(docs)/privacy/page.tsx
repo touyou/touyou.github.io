@@ -10,7 +10,7 @@ import type { Metadata } from "next";
  * Services/AgeSignal.swift と Android 版の ads/AgeSignal.kt（年齢の範囲。答えなかったことを端末に残すのは iPhone 版 2.7.2 だけ）。
  * アプリで扱うデータを変えたら、ここも直す。
  */
-const EFFECTIVE_DATE = "2026-12-28";
+const EFFECTIVE_DATE = "2027-01-02";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
@@ -72,6 +72,9 @@ export default function FFMultiplierPrivacyPage() {
       </p>
       <p>
         Android 版では、広告 ID をもとに選ばれた広告が表示されることがあります。広告 ID は、Android の「設定」から再設定・削除できます（項目の名前は端末によって異なります）。欧州経済領域・英国など、広告の同意が必要な地域では、初めて起動したときに同意を求め、本アプリの「SETTINGS」の「PRIVACY SETTINGS」から同意の内容を変えられます。
+      </p>
+      <p>
+        広告の同意で選んだ内容は、Google の仕組みが端末に保存し、広告を表示するときに Google に渡します（欧州など、同意をたずねる地域だけです）。
       </p>
       <p>
         広告の表示や効果の測定、不正の防止のため、Google AdMob は端末や通信に関する情報（IP アドレス、OS の種類など）と、広告の表示やタップの記録を取得することがあります。Google による情報の扱いは、
