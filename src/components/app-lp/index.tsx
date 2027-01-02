@@ -266,9 +266,9 @@ export function MakerNote({
  * サポート・プライバシーポリシーのような文書ページの枠。
  * App Store の審査担当が確認する経路なので、装飾は見出しと本文の書体・色までに抑え、「見出し → 本文」が機械的に読める構造に保つ。
  */
-export function DocsShell({ nav, footer, children }: { nav: ReactNode; footer: ReactNode; children: ReactNode }) {
+export function DocsShell({ nav, footer, children, lang }: { nav: ReactNode; footer: ReactNode; children: ReactNode; lang?: Lang }) {
   return (
-    <AppPage>
+    <AppPage lang={lang}>
       {nav}
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl px-6 py-16 text-[17px] leading-[1.9] text-neutral-700 [&_a]:text-[#0066CC] [&_a]:underline-offset-4 hover:[&_a]:underline [&_h1]:mb-3 [&_h1]:text-[clamp(32px,6vw,44px)] [&_h1]:font-bold [&_h1]:leading-tight [&_h1]:tracking-tight [&_h1]:text-[#1d1d1f] [&_h2]:mb-3 [&_h2]:mt-14 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-[#1d1d1f] [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-[#1d1d1f] [&_li]:mb-1.5 [&_p]:mb-4 [&_strong]:text-[#1d1d1f] [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 outline-none">
         {children}
