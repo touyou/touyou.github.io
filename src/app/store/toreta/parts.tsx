@@ -1,6 +1,8 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { createContext, type CSSProperties, useContext } from "react";
+
+import type { Lang } from "../intento/strip";
 
 import { cn } from "@/lib/utils";
 
@@ -8,6 +10,9 @@ import { cn } from "@/lib/utils";
  * Toreta のストア画像で繰り返し使う意匠。アプリのアイコン（傾いた 2 枚のカード）と、
  * アプリのサンプルのカード（「スターライト・クロニクル」の絵柄）を CSS で描く。
  */
+
+/** 帯や 1 枚絵の言語。カードの名前や知らせの文言を切り替える（帯の外側で Provider に渡す） */
+export const ToretaLang = createContext<Lang>("ja");
 
 /** 夜空の地に使う色。アイコンの青（#2F6BF2）と、スクショのアクセント（インディゴ #5146D9）から取る */
 export const INK = { top: "#1A1748", bottom: "#0B0A24", gold: "#F2C14E", text: "#F5F4FF", sub: "#B9B5E8" } as const;
@@ -49,13 +54,13 @@ type SymbolName = keyof typeof SYMBOLS;
 
 /** スクショに写っているサンプルのカード。名前・番号・レアリティはアプリのダミーデータのまま */
 export const CARDS = {
-  bell: { name: "時計塔のベル", no: "SC01-001", rarity: "SR", symbol: "snow", art: ["#E9EEFF", "#8E9BD8", "#5B66B8"], frame: "#9A7CF0" },
-  luka: { name: "琥珀のルカ", no: "SC01-003", rarity: "R", symbol: "bolt", art: ["#FFF4B8", "#E8C04A", "#6E6A86"], frame: "#7B6BEA" },
-  mina: { name: "夜明けのミナ", no: "SC01-004", rarity: "C", symbol: "moon", art: ["#C9B8FF", "#7E5CE6", "#3B2A9E"], frame: "#6C5CE0" },
-  kai: { name: "森番のカイ", no: "SC01-006", rarity: "C", symbol: "drop", art: ["#C8F0FF", "#4FB3E8", "#2364B8"], frame: "#5AA5E6" },
-  rei: { name: "灯火のレイ", no: "SC01-007", rarity: "C", symbol: "leaf", art: ["#E2F7D2", "#7CC48A", "#2E7D5B"], frame: "#5FB07A" },
-  shion: { name: "風渡りのシオン", no: "SC01-002", rarity: "C", symbol: "sparkle", art: ["#FFE1F4", "#E07AC0", "#7B3FA8"], frame: "#D46AB4" },
-} as const satisfies Record<string, { name: string; no: string; rarity: string; symbol: SymbolName; art: readonly string[]; frame: string }>;
+  bell: { name: "時計塔のベル", nameEn: "Clocktower Belle", no: "SC01-001", rarity: "SR", symbol: "snow", art: ["#E9EEFF", "#8E9BD8", "#5B66B8"], frame: "#9A7CF0" },
+  luka: { name: "琥珀のルカ", nameEn: "Golden Luca", no: "SC01-003", rarity: "R", symbol: "bolt", art: ["#FFF4B8", "#E8C04A", "#6E6A86"], frame: "#7B6BEA" },
+  mina: { name: "夜明けのミナ", nameEn: "Daybreak Mina", no: "SC01-004", rarity: "C", symbol: "moon", art: ["#C9B8FF", "#7E5CE6", "#3B2A9E"], frame: "#6C5CE0" },
+  kai: { name: "森番のカイ", nameEn: "Woodland Kai", no: "SC01-006", rarity: "C", symbol: "drop", art: ["#C8F0FF", "#4FB3E8", "#2364B8"], frame: "#5AA5E6" },
+  rei: { name: "灯火のレイ", nameEn: "Torchlight Ray", no: "SC01-007", rarity: "C", symbol: "leaf", art: ["#E2F7D2", "#7CC48A", "#2E7D5B"], frame: "#5FB07A" },
+  shion: { name: "風渡りのシオン", nameEn: "Windborne Sion", no: "SC01-002", rarity: "C", symbol: "sparkle", art: ["#FFE1F4", "#E07AC0", "#7B3FA8"], frame: "#D46AB4" },
+} as const satisfies Record<string, { name: string; nameEn: string; no: string; rarity: string; symbol: SymbolName; art: readonly string[]; frame: string }>;
 export type CardName = keyof typeof CARDS;
 
 /**
@@ -64,6 +69,7 @@ export type CardName = keyof typeof CARDS;
  */
 export function TCard({ card, width, blur = 0, plain = false, className, style }: { card: CardName; width: number; blur?: number; plain?: boolean; className?: string; style?: CSSProperties }) {
   const c = CARDS[card];
+  const name = useContext(ToretaLang) === "en" ? c.nameEn : c.name;
   const u = width / 100;
   return (
     <div
@@ -90,8 +96,8 @@ export function TCard({ card, width, blur = 0, plain = false, className, style }
         </svg>
         {!plain && (
           <div className="absolute inset-x-0 bottom-0 bg-[#1C1840]/90 text-white" style={{ padding: `${3.5 * u}px ${5 * u}px ${3 * u}px` }}>
-            <div className="text-center font-bold leading-none" style={{ fontSize: 8.4 * u }}>
-              {c.name}
+            <div className="whitespace-nowrap text-center font-bold leading-none" style={{ fontSize: (name === c.nameEn ? 7.4 : 8.4) * u }}>
+              {name}
             </div>
             <div className="flex justify-between font-semibold leading-none opacity-80" style={{ fontSize: 4.6 * u, marginTop: 2.6 * u }}>
               <span>{c.no}</span>
@@ -152,15 +158,16 @@ export function Viewfinder({ width, height, stroke }: { width: number; height: n
 /** 読み取ったカードの知らせ。アプリの読み取り画面と同じく、番号・名前・所持枚数と「追加」を出す */
 export function ScanResult({ card, owned, zoom = 1 }: { card: CardName; owned: number; zoom?: number }) {
   const c = CARDS[card];
+  const en = useContext(ToretaLang) === "en";
   return (
     <div className="flex items-center gap-3 rounded-[22px] bg-white/95 py-3 pl-3 pr-3 text-[#1d1d1f] shadow-[0_24px_50px_-16px_rgba(5,4,25,0.7)]" style={{ zoom }}>
       <TCard card={card} width={38} plain style={{ boxShadow: "none" }} />
       <div className="flex flex-col gap-0.5 pr-2">
         <span className="text-[11px] font-semibold text-neutral-500">{c.no}</span>
-        <span className="whitespace-nowrap text-[15px] font-bold leading-tight">{c.name}</span>
-        <span className="text-[11px] font-medium text-neutral-500">所持 {owned} 枚</span>
+        <span className="whitespace-nowrap text-[15px] font-bold leading-tight">{en ? c.nameEn : c.name}</span>
+        <span className="text-[11px] font-medium text-neutral-500">{en ? `Own ${owned}` : `所持 ${owned} 枚`}</span>
       </div>
-      <span className="flex items-center gap-1 whitespace-nowrap rounded-full bg-[#5146D9] px-3.5 py-2 text-[13px] font-bold text-white">＋ 追加</span>
+      <span className="flex items-center gap-1 whitespace-nowrap rounded-full bg-[#5146D9] px-3.5 py-2 text-[13px] font-bold text-white">{en ? "+ Add" : "＋ 追加"}</span>
     </div>
   );
 }

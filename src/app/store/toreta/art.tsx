@@ -1,7 +1,7 @@
 "use client";
 
-import { At, Device } from "../intento/strip";
-import { Backlight, INK, NightSky, TCard, ToretaIcon } from "./parts";
+import { At, Device, type Lang } from "../intento/strip";
+import { Backlight, INK, NightSky, TCard, ToretaIcon, ToretaLang } from "./parts";
 import type { ToretaShots } from "./strip";
 
 /**
@@ -13,30 +13,40 @@ export const ART = { header: { w: 1920, h: 823 }, search: { w: 1920, h: 1280 } }
 export type ArtKind = keyof typeof ART;
 const HEADER_SAFE = { x: 548, y: 246, w: 824, h: 331 };
 
-const COPY = {
-  header: "集めたカードを、ひと目で。",
-  headerSub: "公式カードリストから取り込んで、所持枚数を記録",
-  search: ["持っているカードを、", "シリーズごとに。"],
-  searchSub: "取り込み・読み取り・トレード・デッキまで",
+const COPY: Record<Lang, { header: string; headerSub: string; search: string[]; searchSub: string }> = {
+  ja: {
+    header: "集めたカードを、ひと目で。",
+    headerSub: "公式カードリストから取り込んで、所持枚数を記録",
+    search: ["持っているカードを、", "シリーズごとに。"],
+    searchSub: "取り込み・読み取り・トレード・デッキまで",
+  },
+  en: {
+    header: "Your collection at a glance.",
+    headerSub: "Import official card lists and track what you own",
+    search: ["Track your cards,", "series by series."],
+    searchSub: "Import, scan, trade, and build decks",
+  },
 };
 
-export function ToretaStoreArt({ kind, shots }: { kind: ArtKind; shots: ToretaShots }) {
+export function ToretaStoreArt({ kind, lang, shots }: { kind: ArtKind; lang: Lang; shots: ToretaShots }) {
   const { w, h } = ART[kind];
   return (
-    <div
-      data-store-strip={`${w}x${h}x1`}
-      lang="ja"
-      className="relative overflow-hidden font-[-apple-system,BlinkMacSystemFont,'Hiragino_Sans','Hiragino_Kaku_Gothic_ProN','Noto_Sans_JP',sans-serif] antialiased [&_*]:!animate-none [&_*]:!transition-none"
-      style={{ width: w, height: h, background: `linear-gradient(180deg, ${INK.top}, ${INK.bottom})`, color: INK.text }}
-    >
-      <style>{"nextjs-portal{display:none!important}body{margin:0}"}</style>
-      {kind === "header" ? <HeaderScene shots={shots} /> : <SearchScene shots={shots} />}
-    </div>
+    <ToretaLang.Provider value={lang}>
+      <div
+        data-store-strip={`${w}x${h}x1`}
+        lang={lang}
+        className="relative overflow-hidden font-[-apple-system,BlinkMacSystemFont,'Hiragino_Sans','Hiragino_Kaku_Gothic_ProN','Noto_Sans_JP',sans-serif] antialiased [&_*]:!animate-none [&_*]:!transition-none"
+        style={{ width: w, height: h, background: `linear-gradient(180deg, ${INK.top}, ${INK.bottom})`, color: INK.text }}
+      >
+        <style>{"nextjs-portal{display:none!important}body{margin:0}"}</style>
+        {kind === "header" ? <HeaderScene copy={COPY[lang]} shots={shots} /> : <SearchScene copy={COPY[lang]} shots={shots} />}
+      </div>
+    </ToretaLang.Provider>
   );
 }
 
 /** ヘッダー: 見出しは中央に中央揃え。左はカードの扇、右は端末。傾きは左右で逆にする */
-function HeaderScene({ shots }: { shots: ToretaShots }) {
+function HeaderScene({ copy, shots }: { copy: (typeof COPY)[Lang]; shots: ToretaShots }) {
   const s = HEADER_SAFE;
   return (
     <>
@@ -51,9 +61,9 @@ function HeaderScene({ shots }: { shots: ToretaShots }) {
       <At x={s.x} y={s.y} w={s.w} z={30} className="flex flex-col items-center justify-center gap-6 text-center" >
         <div className="flex flex-col items-center justify-center gap-6" style={{ height: s.h }}>
           <ToretaIcon size={64} />
-          <h1 className="whitespace-nowrap text-[62px] font-bold leading-none tracking-[-0.01em] [font-feature-settings:'palt']">{COPY.header}</h1>
+          <h1 className="whitespace-nowrap text-[62px] font-bold leading-none tracking-[-0.01em] [font-feature-settings:'palt']">{copy.header}</h1>
           <p className="text-[24px] font-semibold" style={{ color: INK.sub }}>
-            {COPY.headerSub}
+            {copy.headerSub}
           </p>
         </div>
       </At>
@@ -82,7 +92,7 @@ function HeaderScene({ shots }: { shots: ToretaShots }) {
 }
 
 /** 検索結果: 左に見出し（左端をそろえる）、右に端末 1 台と、その後ろにカードの扇 */
-function SearchScene({ shots }: { shots: ToretaShots }) {
+function SearchScene({ copy, shots }: { copy: (typeof COPY)[Lang]; shots: ToretaShots }) {
   return (
     <>
       <NightSky
@@ -99,14 +109,14 @@ function SearchScene({ shots }: { shots: ToretaShots }) {
           <span className="text-[36px] font-bold">Toreta</span>
         </div>
         <h1 className="whitespace-nowrap text-[96px] font-bold leading-[1.18] tracking-[-0.01em] [font-feature-settings:'palt']">
-          {COPY.search.map((line) => (
+          {copy.search.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
         </h1>
         <p className="text-[36px] font-semibold" style={{ color: INK.sub }}>
-          {COPY.searchSub}
+          {copy.searchSub}
         </p>
       </At>
       <At x={1090} y={640} rotate={-16} z={4}>

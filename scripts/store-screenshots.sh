@@ -10,6 +10,7 @@
 # アプリの画面は実機のスクショを使う。IntentTodo なら先に Mac で ./scripts/capture_screenshots.sh を回し、
 # その Screenshots/ を SHOTS で渡す（既定は隣にクローンした ../IntentTodo/Screenshots）。
 # 月屏風は Tsukibyobu の docs/app-store/screenshots/raw/{iphone,duo-open}/<lang>/01.png〜04.png（既定は ../Tsukibyobu）。
+# Toreta は Toreta の ./scripts/capture_screenshots.sh の Screenshots/（既定は ../Toreta/Screenshots）。
 # 出力は StoreImages/<app>/{iphone,ipad,duo-open}/<lang>/01.png〜（gitignore）。
 
 set -euo pipefail
@@ -23,6 +24,8 @@ case "$APP" in
   tsukibyobu) DEFAULT_SHOTS=../Tsukibyobu/docs/app-store/screenshots/raw COUNT=4 IPAD=0 ;;
   # GRAPHICA の iPad の帯は横向き（2752x2064）
   graphica) DEFAULT_SHOTS=../_store-screenshots/Graphica COUNT=6 IPAD=1 IPAD_FRAME=1376x1032 ;;
+  # Toreta は iPhone 専用なので iPad の帯は無い。スクショは Toreta の ./scripts/capture_screenshots.sh の書き出し先
+  toreta) DEFAULT_SHOTS=../Toreta/Screenshots COUNT=6 IPAD=0 ;;
   *) DEFAULT_SHOTS=../IntentTodo/Screenshots COUNT=6 IPAD=1 ;;
 esac
 SHOTS="${SHOTS:-$DEFAULT_SHOTS}"
