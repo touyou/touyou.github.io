@@ -6,7 +6,7 @@ import type { Metadata } from "next";
  * Private Cloud Compute（AI 出題）、Apple の年齢確認で、開発者のサーバーは無い。実装を変えたらここも直す。
  */
 const EFFECTIVE_DATE = "2026-10-08";
-const UPDATED_DATE = "2026-12-27";
+const UPDATED_DATE = "2027-01-02";
 const CONTACT_EMAIL = "contact@touyou.dev";
 
 export const metadata: Metadata = {
@@ -84,7 +84,8 @@ export default function ProgrammingQuizPrivacyPage() {
       <ul>
         <li>初めて開いた日、よい成績を取った回数、レビューをお願いしたバージョン（お願いを出す時期を決めるため）</li>
         <li>新機能のお知らせを最後に表示したバージョン</li>
-        <li>年齢の範囲を答えなかったことの記録（もう一度たずねないため）</li>
+        <li>年齢の範囲を答えなかったことの記録（バージョン 2.5.1 でたずねた端末だけ。2.5.2 からは保存も利用もしません）</li>
+        <li>広告の同意で選んだ内容（欧州など、同意をたずねる地域だけ。Google の仕組みが端末に保存します）</li>
       </ul>
       <p>
         選んだジャンル、回答、結果、AI 出題のテーマは保存しません。アプリを閉じると残りません。トラッキングの許可の選択は iOS・iPadOS が管理します。Google Mobile Ads SDK は、広告の表示のために端末内にデータを保存することがあります。
