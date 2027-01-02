@@ -2,13 +2,13 @@
 
 import type { ReactNode } from "react";
 
-import { At, type Bezels, Device } from "../intento/strip";
-import { Backlight, type CardName, INK, NightSky, ScanResult, ShotCrop, TCard, ToretaIcon, Viewfinder } from "./parts";
+import { At, type Bezels, Device, type Lang } from "../intento/strip";
+import { Backlight, type CardName, INK, NightSky, ScanResult, ShotCrop, TCard, ToretaIcon, ToretaLang, Viewfinder } from "./parts";
 
 /**
  * Toreta の App Store のスクリーンショット 6 枚を、横に 1 枚つながった絵として描く（開発サーバーでだけ開ける）。
- * Toreta は iPhone 専用で日本語だけなので、iPhone（440×956 を 3 倍）と、開いた iPhone Duo（1467×1032 を 1.94477 倍）を持つ。
- * 地は夜空の紺で、アプリのサンプルのカードを画像の境目にまたがせて置き、並べたときに 1 本の流れに見せる。
+ * Toreta は iPhone 専用なので、iPhone（440×956 を 3 倍）と、開いた iPhone Duo（1467×1032 を 1.94477 倍）を持つ。
+ * 日本語と英語（`lang`）を持つ。地は夜空の紺で、アプリのサンプルのカードを画像の境目にまたがせて置き、並べたときに 1 本の流れに見せる。
  * 端末とカードの傾きは画像ごとに左右を交互にし、端末の画像と絵の画像（集め具合・読み取り）も交互に並べる。
  */
 
@@ -29,21 +29,33 @@ export type ToretaShots = {
 };
 
 // 見出しの上の小さな札は、どの画像でも同じ位置・同じ色で繰り返す（1 枚目だけはアイコンとアプリ名）
-const COPY: { tag: string; lines: [string, string] }[] = [
-  { tag: "Toreta", lines: ["持っているカードを、", "シリーズごとに記録。"] },
-  { tag: "集め具合", lines: ["何種そろったか、", "レアリティごとに。"] },
-  { tag: "取り込み", lines: ["公式のカードリストを", "URL から取り込み。"] },
-  { tag: "読み取り", lines: ["カメラにかざして、", "番号を読み取る。"] },
-  { tag: "トレード", lines: ["ゆずる・もとめるを", "画像にして書き出し。"] },
-  { tag: "デッキ", lines: ["デッキの足りない分を", "「ねらい」にまとめて。"] },
-];
+const COPY: Record<Lang, { tag: string; lines: [string, string] }[]> = {
+  ja: [
+    { tag: "Toreta", lines: ["持っているカードを、", "シリーズごとに記録。"] },
+    { tag: "集め具合", lines: ["何種そろったか、", "レアリティごとに。"] },
+    { tag: "取り込み", lines: ["公式のカードリストを", "URL から取り込み。"] },
+    { tag: "読み取り", lines: ["カメラにかざして、", "番号を読み取る。"] },
+    { tag: "トレード", lines: ["ゆずる・もとめるを", "画像にして書き出し。"] },
+    { tag: "デッキ", lines: ["デッキの足りない分を", "「ねらい」にまとめて。"] },
+  ],
+  en: [
+    { tag: "Toreta", lines: ["Track your cards,", "series by series."] },
+    { tag: "Progress", lines: ["See what you own,", "rarity by rarity."] },
+    { tag: "Import", lines: ["Import card lists", "from official sites."] },
+    { tag: "Scan", lines: ["Point the camera", "at a card number."] },
+    { tag: "Trade", lines: ["Turn your trades", "into one image."] },
+    { tag: "Decks", lines: ["Send missing cards", "to your wishlist."] },
+  ],
+};
+
+const URL_LABEL: Record<Lang, string> = { ja: "公式カードリストの URL", en: "Official card list URL" };
 
 const TITLE = { iphone: { size: 34, tag: 15, top: 64, inset: 28, icon: 30 }, duoInner: { size: 58, tag: 22, top: 78, inset: 88, icon: 44 } } as const;
 
-function Title({ device, index }: { device: ToretaDevice; index: number }) {
+function Title({ device, lang, index }: { device: ToretaDevice; lang: Lang; index: number }) {
   const { size, tag, top, inset, icon } = TITLE[device];
   const { w } = FRAME[device];
-  const { tag: label, lines } = COPY[index];
+  const { tag: label, lines } = COPY[lang][index];
   return (
     <div className="absolute z-30 flex flex-col" style={{ left: index * w + inset, top, width: w - inset * 2, gap: size * 0.42 }}>
       <div className="flex items-center font-bold tracking-[0.04em]" style={{ height: icon, gap: tag * 0.6, fontSize: tag, color: INK.gold }}>
@@ -73,7 +85,7 @@ function Title({ device, index }: { device: ToretaDevice; index: number }) {
   );
 }
 
-export function ToretaStoreStrip({ device, shots, bezels = {} }: { device: ToretaDevice; shots: ToretaShots; bezels?: Bezels }) {
+export function ToretaStoreStrip({ device, lang, shots, bezels = {} }: { device: ToretaDevice; lang: Lang; shots: ToretaShots; bezels?: Bezels }) {
   const { w, h } = FRAME[device];
   // 光の位置は iPhone の帯で決め、Duo の帯の大きさに引き伸ばす
   const sx = w / FRAME.iphone.w;
@@ -87,20 +99,22 @@ export function ToretaStoreStrip({ device, shots, bezels = {} }: { device: Toret
     { x: 2440, y: 440, c: "#2F6BF2" },
   ].map((g) => ({ x: g.x * sx, y: g.y * sy, rx: 260 * sx, ry: 220 * sy, c: g.c, o: 0.55 }));
   return (
-    <div
-      data-store-strip={`${w}x${h}x${FRAMES}`}
-      lang="ja"
-      className="relative overflow-hidden font-[-apple-system,BlinkMacSystemFont,'Hiragino_Sans','Hiragino_Kaku_Gothic_ProN','Noto_Sans_JP',sans-serif] antialiased [&_*]:!animate-none [&_*]:!transition-none"
-      style={{ width: w * FRAMES, height: h, background: `linear-gradient(180deg, ${INK.top}, ${INK.bottom})` }}
-    >
-      {/* 開発サーバーのインジケータを写さない */}
-      <style>{"nextjs-portal{display:none!important}body{margin:0}"}</style>
-      <NightSky glows={glows} id={`toreta-grain-${device}`} />
-      {device === "iphone" ? <IphoneScene shots={shots} /> : <DuoOpenScene shots={shots} bezels={bezels} />}
-      {COPY.map((_, i) => (
-        <Title key={i} device={device} index={i} />
-      ))}
-    </div>
+    <ToretaLang.Provider value={lang}>
+      <div
+        data-store-strip={`${w}x${h}x${FRAMES}`}
+        lang={lang}
+        className="relative overflow-hidden font-[-apple-system,BlinkMacSystemFont,'Hiragino_Sans','Hiragino_Kaku_Gothic_ProN','Noto_Sans_JP',sans-serif] antialiased [&_*]:!animate-none [&_*]:!transition-none"
+        style={{ width: w * FRAMES, height: h, background: `linear-gradient(180deg, ${INK.top}, ${INK.bottom})` }}
+      >
+        {/* 開発サーバーのインジケータを写さない */}
+        <style>{"nextjs-portal{display:none!important}body{margin:0}"}</style>
+        <NightSky glows={glows} id={`toreta-grain-${device}`} />
+        {device === "iphone" ? <IphoneScene lang={lang} shots={shots} /> : <DuoOpenScene lang={lang} shots={shots} bezels={bezels} />}
+        {COPY[lang].map((_, i) => (
+          <Title key={i} device={device} lang={lang} index={i} />
+        ))}
+      </div>
+    </ToretaLang.Provider>
   );
 }
 
@@ -114,7 +128,7 @@ function Card({ x, y, w, rotate, card, blur, z = 5 }: { x: number; y: number; w:
 }
 
 /** 公式カードリストの URL を貼る欄。取り込みの画像で使う */
-function UrlField({ zoom = 1 }: { zoom?: number }) {
+function UrlField({ lang, zoom = 1 }: { lang: Lang; zoom?: number }) {
   return (
     <div className="flex items-center gap-2.5 whitespace-nowrap rounded-full bg-white/95 py-2.5 pl-3 pr-5 text-[#1d1d1f] shadow-[0_24px_50px_-16px_rgba(5,4,25,0.7)]" style={{ zoom }}>
       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#5146D9]">
@@ -123,7 +137,7 @@ function UrlField({ zoom = 1 }: { zoom?: number }) {
         </svg>
       </span>
       <span className="flex flex-col leading-tight">
-        <span className="text-[10px] font-semibold text-neutral-500">公式カードリストの URL</span>
+        <span className="text-[10px] font-semibold text-neutral-500">{URL_LABEL[lang]}</span>
         <span className="text-[14px] font-semibold">https://…/cardlist/</span>
       </span>
     </div>
@@ -154,13 +168,21 @@ function ScanScene({ x, y, cardW, rotate, resultX, resultY, zoom, children }: { 
 }
 
 // コレクションの画面の上にある「集め具合」の枠（何種そろったか・レアリティごと・ねらいのカード）の位置。実機のスクショの画素で測った
-const SUMMARY = {
-  iphone: { srcW: 1320, srcH: 2868, x: 46, y: 681, w: 1229, h: 644, radius: 62 },
-  duo: { srcW: 2853, srcH: 2007, x: 1006, y: 303, w: 1550, h: 645, radius: 62 },
-} as const;
+const SUMMARY: Record<Lang, Record<"iphone" | "duo", Crop>> = {
+  ja: {
+    iphone: { srcW: 1320, srcH: 2868, x: 46, y: 681, w: 1229, h: 644, radius: 62 },
+    duo: { srcW: 2853, srcH: 2007, x: 1006, y: 303, w: 1550, h: 645, radius: 62 },
+  },
+  // 英語の画面は枠が少し低い。iPhone はシリーズ名が 1 行に収まって枠が上がり、Duo は左の一覧が広くて枠が右に寄る
+  en: {
+    iphone: { srcW: 1320, srcH: 2868, x: 46, y: 579, w: 1229, h: 636, radius: 62 },
+    duo: { srcW: 2853, srcH: 2007, x: 1126, y: 303, w: 1430, h: 636, radius: 62 },
+  },
+};
+type Crop = { srcW: number; srcH: number; x: number; y: number; w: number; h: number; radius: number };
 
 /** 集め具合の絵: 1 枚目の画面の「集め具合」の枠を拡大して浮かせ、横にレアリティの違うカード（SR・R・C）を扇に並べる */
-function SummaryScene({ src, crop, x, y, width, rotate, cards }: { src: string; crop: (typeof SUMMARY)[keyof typeof SUMMARY]; x: number; y: number; width: number; rotate: number; cards: { x: number; y: number; w: number; rotate: number; card: CardName; z: number }[] }) {
+function SummaryScene({ src, crop, x, y, width, rotate, cards }: { src: string; crop: Crop; x: number; y: number; width: number; rotate: number; cards: { x: number; y: number; w: number; rotate: number; card: CardName; z: number }[] }) {
   const h = (width * crop.h) / crop.w;
   return (
     <>
@@ -175,7 +197,7 @@ function SummaryScene({ src, crop, x, y, width, rotate, cards }: { src: string; 
   );
 }
 
-function IphoneScene({ shots }: { shots: ToretaShots }) {
+function IphoneScene({ lang, shots }: { lang: Lang; shots: ToretaShots }) {
   const W = FRAME.iphone.w;
   const DW = 300;
   return (
@@ -191,7 +213,7 @@ function IphoneScene({ shots }: { shots: ToretaShots }) {
       {/* 2. 集め具合: 1 枚目の画面の上の枠を拡大する。見出しと左端をそろえる */}
       <SummaryScene
         src={shots.collection}
-        crop={SUMMARY.iphone}
+        crop={SUMMARY[lang].iphone}
         x={W + 28}
         y={262}
         width={384}
@@ -211,7 +233,7 @@ function IphoneScene({ shots }: { shots: ToretaShots }) {
         <Device src={shots.series} kind="iphone" width={DW} />
       </At>
       <At x={2 * W + 26} y={232} rotate={2} z={20}>
-        <UrlField zoom={1.05} />
+        <UrlField lang={lang} zoom={1.05} />
       </At>
       {/* 取り込んだカードが、画面の下から手前にこぼれる */}
       <Card x={2 * W + 110} y={640} w={124} rotate={-10} card="kai" z={12} />
@@ -246,7 +268,7 @@ function IphoneScene({ shots }: { shots: ToretaShots }) {
  * 開いた Duo（横向き）の 6 枚。見出しは左上、端末は右に置く。閉じた形は取り込み（3 枚目）でだけ使い、
  * 開いた形と同じ画面を並べて見せることはしない
  */
-function DuoOpenScene({ shots, bezels }: { shots: ToretaShots; bezels: Bezels }) {
+function DuoOpenScene({ lang, shots, bezels }: { lang: Lang; shots: ToretaShots; bezels: Bezels }) {
   const W = FRAME.duoInner.w;
   const OW = 900;
   const ox = W - OW - 60;
@@ -263,7 +285,7 @@ function DuoOpenScene({ shots, bezels }: { shots: ToretaShots; bezels: Bezels })
       {/* 2. 集め具合: 開いた形の画面の枠を拡大する。見出しと左端をそろえ、右にカードの扇 */}
       <SummaryScene
         src={shots.duoOpenCollection!}
-        crop={SUMMARY.duo}
+        crop={SUMMARY[lang].duo}
         x={W + 88}
         y={380}
         width={940}
@@ -277,7 +299,7 @@ function DuoOpenScene({ shots, bezels }: { shots: ToretaShots; bezels: Bezels })
 
       {/* 3. 取り込み: 閉じた形で、取り込んだシリーズの一覧 */}
       <At x={2 * W + 88} y={330} rotate={2} z={20}>
-        <UrlField zoom={1.7} />
+        <UrlField lang={lang} zoom={1.7} />
       </At>
       <Card x={2 * W + 150} y={600} w={170} rotate={-10} card="kai" z={6} />
       <Card x={2 * W + 330} y={640} w={170} rotate={6} card="rei" z={7} />
